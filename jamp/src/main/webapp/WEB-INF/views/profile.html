@@ -1,0 +1,68 @@
+<div class="row" style="width: 100%">
+<h2 style="color:black;text-align: center;width: 100%;">User Profile</h2>
+<div class="col-xl-4 col-lg-4 col-md-2"></div>
+<div class="col-xl-4 col-lg-4 col-md-8" style="text-align: center">
+<form id="editProfile" style="margin-bottom: 0px;padding-left:20px">
+			<div style="color:black;text-align: left"><label>First Name</label></div>
+			<div style="display: inline-flex;width: 100%">
+			<input id="firstNameEditEle" type="text" disabled required class="form-control" placeholder="First Name">
+			<i class="fa fa-edit" style="font-size: 20px;color: black;width:5%" onclick="enableElement('firstNameEditEle')"></i>
+			</div>
+			<div style="color:black;text-align: left"><label>Last Name</label></div>
+			<div style="display: inline-flex;width: 100%">
+			<input id="lastNameEditEle" type="text" disabled class="form-control" placeholder="Last Name">
+			<i class="fa fa-edit" style="font-size: 20px;color: black;width:5%" onclick="enableElement('lastNameEditEle')"></i>
+			</div>
+			<div style="color:black;text-align: left"><label>Company Name</label></div>
+			<div style="display: inline-flex;width: 100%">
+			<input id="companyNameEditEle" type="text" disabled class="form-control" placeholder="Company Name">
+			<i class="fa fa-edit" style="font-size: 20px;color: black;width:5%" onclick="enableElement('companyNameEditEle')"></i>
+			</div>
+			<div style="color:black;text-align: left"><label>Mobile No.</label></div>
+			<div style="display: inline-flex;width: 100%">
+			<input id="mobNoEditEle" type="text" disabled class="form-control" placeholder="Mobile No.">
+			<i class="fa fa-edit" style="font-size: 20px;color: black;width:5%" onclick="enableElement('mobNoEditEle')"></i>
+			</div>
+			<div style="color:black;text-align: left"><label>GST No.</label></div>
+			<div style="display: inline-flex;width: 100%">
+			<input id="gstNoEditEle" type="text" disabled class="form-control" placeholder="GST No.">
+			<i class="fa fa-edit" style="font-size: 20px;color: black;width:5%" onclick="enableElement('gstNoEditEle')"></i>
+			</div>
+			<input id="updateProfileBtn" disabled class="btn btn-success" type="button" style="margin: 20px" onclick="confirmEdit()" value="Save"/>
+		</form>
+		<div id="errorMsg" style="color:red;font-size:20px;padding-left:20px"></div>
+</div>
+<div class="col-xl-4 col-lg-4 col-md-2"></div>
+</div>
+<script>
+function enableElement(element){
+	$("#"+element).attr("disabled",false);
+	$("#updateProfileBtn").attr("disabled",false);
+}
+function confirmEdit(){
+	var obj = new Object();
+	obj.firstName=$("#firstNameEditEle").val();
+	obj.lastName=$("#lastNameEditEle").val();
+	if(obj.firstName==""){
+		$("#errorMsg").html("Please provide First Name");
+		return;
+	}
+	obj.companyName=$("#companyNameEditEle").val();
+	obj.mobileNo=$("#mobNoEditEle").val();
+	obj.gstNo=$("#gstNoEditEle").val();
+	$.ajax({
+		url:"updateProfile",
+		data:JSON.stringify(obj),
+		method:"PUT",
+		contentType:"application/json",
+		success:function(data){
+			$("#profileTitle").html(data.firstName+" "+data.lastName)
+			window.location.href="/"
+		},
+		error:function(xhr,data){
+			debugger;
+		}
+	})
+}
+
+</script>

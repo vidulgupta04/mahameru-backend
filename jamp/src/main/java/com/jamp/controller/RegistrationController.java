@@ -1,0 +1,53 @@
+package com.jamp.controller;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.validation.Valid;
+import javax.websocket.server.PathParam;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.jamp.dto.RegistrationProfileDTO;
+import com.jamp.dto.UserProfileDTO;
+import com.jamp.service.RegistrationService;
+
+@RestController
+public class RegistrationController {
+	
+	@Autowired
+	private RegistrationService register;
+	
+
+	@SuppressWarnings({ "unchecked", "rawtypes" })
+	@PostMapping("/register")
+	private ResponseEntity<HttpStatus> registerUser(@RequestBody @Valid RegistrationProfileDTO profile) {
+		try {
+			register.create(profile);
+			return new ResponseEntity<HttpStatus>(HttpStatus.OK);
+		}catch(Exception e) {
+			System.out.println("--------------------------------------------------------");
+			System.out.println("[LOG] - {User Profile Creation} (error) :"+e.getMessage());
+			System.out.println("--------------------------------------------------------");
+			return new ResponseEntity(e.getMessage(),HttpStatus.BAD_REQUEST);
+		}
+	}
+	
+	@GetMapping("/verifyUserName")
+	private ResponseEntity<?> verifyUserName(@PathParam("userName")String userName) {
+		return new ResponseEntity<>(register.verifyUser(userName),HttpStatus.OK);
+	}
+	@GetMapping("/editProfile")
+	private ResponseEntity<?> editProfile(HttpServletRequest request) throws Exception {
+		return new ResponseEntity<>(register.editProfile(request),HttpStatus.OK);
+	}
+	@PutMapping("/updateProfile")
+	private ResponseEntity<?> updateProfile(@RequestBody UserProfileDTO userProfile, HttpServletRequest request) throws Exception {
+		return new ResponseEntity<>(register.updateProfile(request, userProfile),HttpStatus.OK);
+	}
+}

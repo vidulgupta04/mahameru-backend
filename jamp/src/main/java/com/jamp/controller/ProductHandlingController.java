@@ -1,0 +1,62 @@
+package com.jamp.controller;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.validation.Valid;
+import javax.websocket.server.PathParam;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.jamp.dto.CartDetailsDTO;
+import com.jamp.dto.ProductDetailsDTO;
+import com.jamp.service.CartHandlingService;
+import com.jamp.service.ProductHandlingService;
+
+@RestController
+public class ProductHandlingController {
+	
+	@Autowired
+	ProductHandlingService productService;
+	
+	@Autowired
+	CartHandlingService cartHandlingService;
+	
+	@SuppressWarnings({ "unchecked", "rawtypes" })
+	@PostMapping("/addProduct")
+	public ResponseEntity addProductDetails(@RequestBody @Valid ProductDetailsDTO productDetailsDTO) {
+		try {
+			productService.addProductDetails(productDetailsDTO);
+			return new ResponseEntity<HttpStatus>(HttpStatus.OK);
+		}catch(Exception e) {
+			System.out.println("--------------------------------------------------------");
+			System.out.println("[LOG] - {Adding Product Details} (error) :"+e.getMessage());
+			System.out.println("--------------------------------------------------------");
+			return new ResponseEntity(e.getMessage(),HttpStatus.BAD_REQUEST);
+		}
+	}
+	
+	@SuppressWarnings({ "rawtypes", "unchecked" })
+	@GetMapping("/getProduct")
+	public ResponseEntity getProductDetails(@PathParam("title")String title,@PathParam("quantity") int quantity) {
+		return new ResponseEntity(productService.getProductDetails(title,quantity), HttpStatus.OK);
+	}
+	
+	@PutMapping("/addProductToCart")
+	public ResponseEntity addProductToCart(HttpServletRequest request,@RequestBody CartDetailsDTO cartDetailDTO) {
+		try {
+			cartHandlingService.updateCart(request, cartDetailDTO);
+			return new ResponseEntity<HttpStatus>(HttpStatus.OK);
+		}catch(Exception e) {
+			System.out.println("--------------------------------------------------------");
+			System.out.println("[LOG] - {Adding Product Details} (error) :"+e.getMessage());
+			System.out.println("--------------------------------------------------------");
+			return new ResponseEntity(e.getMessage(),HttpStatus.BAD_REQUEST);
+		}
+	}
+}

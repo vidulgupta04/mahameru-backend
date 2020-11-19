@@ -1,0 +1,60 @@
+<div id="navbar" style="height: 100%;float: right;position: fixed;right: 0px;z-index: 89;background: #36b5ff;display: none">
+<div id="gap" style="height: 40px"></div>
+<div id="userDetails">
+	<div id="loginRequest" style="display: inline-flex;border-bottom: 1px solid gray;border-top: 1px solid gray;width: 100%">
+	<div style="padding: 12px;margin: 12px;background: mediumspringgreen;box-shadow: 0px 0px 10px 2px gray;font-weight: bold;width: 50%" onclick="openBlackDropForLogin()">Login</div>
+	<div style="padding:12px;margin: 12px;background: orange;box-shadow: 0px 0px 10px 2px gray;font-weight: bold;width: 50%;" onclick="openBlackDropForRegister()">Register</div>
+	</div>
+	<div id="userProfile" style="display: inline-flex;width: 100%;margin: 10px;padding: 10px;display: none">
+	
+	</div>
+	<div id="navigator" style="width: 100%">
+	<h4 style="text-align: center;">Browse</h4>
+	<ul style="list-style-type: none;padding-left: 10px">
+	<li style="margin: 10px;">Home</li>
+	<li style="margin: 10px">Feeds</li>
+	</ul>
+	</div>
+</div>
+</div>
+<script>
+$(document).ready(function(){
+	$.ajax({
+		async:false,
+		url:"userAuthVerify",
+		method:"GET",
+		contentType:"application/json",
+		success:function(data){
+			var content;
+				content = '<div style="height: 30px;width: 30px;border:2px solid black;border-radius: 20px;text-align: center;">' 
+				+'<i class="fa fa-user" style="font-size: 20px;margin:5px;" aria-hidden="true"></i> </div> <div style="padding-left: 10px">'
+				+'<h4 id="profileTitle" style="margin: 0px">'+data.firstName +' '+data.lastName+'</h4> <a onclick="editProfile()"><h6 style="margin: 0px"><u>Edit profile</u></h6></a></div>';
+				$("#loginRequest").hide();
+				$("#userProfile").css("display","inline-flex");
+				$("#userProfile").html(content);
+		},
+		error:function(xhr,data){
+			debugger;
+		}
+	})
+});
+function editProfile(){
+	$("#content").load("/view/profile.html");
+	$.ajax({
+		url:"editProfile",
+		method:"GET",
+		contentType:"application/json",
+		success:function(data){
+			showNavbar();
+			$("#firstNameEditEle").val(data.firstName);
+			$("#lastNameEditEle").val(data.lastName);
+			$("#companyNameEditEle").val(data.companyName);
+			$("#mobNoEditEle").val(data.mobileNo);
+			$("#gstNoEditEle").val(data.gstNo);
+		},
+		error:function(xhr,data){
+			debugger;
+		}
+	})
+}
+</script>

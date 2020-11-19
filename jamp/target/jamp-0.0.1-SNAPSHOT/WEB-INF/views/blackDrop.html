@@ -1,0 +1,198 @@
+<div id="blackDrop" style="position: absolute;top:0px;background: #00000090;height: 100%;width: 100%;z-index: 91;display: none;">
+	<div style="width: 100%;float: right;" onclick="closeBlackDrop()"><i class="fa fa-times" style="font-size: 40px;color: white;float: right;"></i></div>
+	<div class="row" style="position: relative;top: 20px;margin: auto;background: white;border-radius: 5px;width:80%">
+	<div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" style="text-align: center;height: 350px;overflow: auto">
+		<div id="loginForm" style="display: none;margin-bottom: 0px">
+		<h2 style="color:black"> Login Credentials</h2>
+			<div style="color:black;text-align: left"><label>Username</label></div>
+			<input id="userNameLoginEle" type="text" class="form-control" placeholder="Username">
+			<div style="color:black;text-align: left"><label>Password</label></div>
+			<input id="passWordLoginEle" type="password" class="form-control" placeholder="password">
+			<div style="display: inline-flex;">
+			<button class="btn btn-success" style="margin: 20px" onclick="loginUser()">Login</button>
+			<!-- <div id="my-signin2" style="margin: 20px"></div> -->
+			</div>
+		</div>
+		<form id="registerForm" style="display: none;margin-bottom: 0px">
+		<h2 style="color:black">Registration Form</h2>
+			<div style="color:black;text-align: left"><label>Username</label></div>
+			<input id="userNameRegEle" type="text" required class="form-control" placeholder="Username">
+			<div style="color:black;text-align: left"><label>Password</label></div>
+			<input id="passWordRegEle" type="password" required class="form-control" placeholder="password">
+			<div id="formComp" style="display: none">
+			<div style="color:black;text-align: left"><label>First Name</label></div>
+			<input id="firstNameRegEle" type="text" required class="form-control" placeholder="First Name">
+			<div style="color:black;text-align: left"><label>Last Name</label></div>
+			<input id="lastNameRegEle" type="text" class="form-control" placeholder="Last Name">
+			<div style="color:black;text-align: left"><label>Company Name</label></div>
+			<input id="companyNameRegEle" type="text" class="form-control" placeholder="Company Name">
+			<div style="color:black;text-align: left"><label>Mobile No.</label></div>
+			<input id="mobNoRegEle" type="text" class="form-control" placeholder="Mobile No.">
+			<div style="color:black;text-align: left"><label>GST No.</label></div>
+			<input id="gstNoRegEle" type="text" class="form-control" placeholder="GST No.">
+			<input id="completeReg" class="btn btn-success" type="submit" style="margin: 20px" onclick="completeRegisteration()" value="Register"/>
+			</div>
+			<input id="initiatReg" class="btn btn-success" type="button" style="margin: 20px" onclick="registerUser()" value="Register"/>
+		</form>
+		<div id="errorMsg" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none"></div>
+		<div id="my-signin2" style="margin:0px 20px;display: inline-flex;"></div>
+	</div>
+	<div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" style="background-image: url('resources/images/ad-1.jpg');background-size: cover;height: 350px">
+	</div>
+	</div>
+</div>
+<script>
+function openBlackDropForLogin(){
+	$("#blackDrop").show();
+	$("#loginForm").show();
+	$("#registerForm").hide();
+}
+function openBlackDropForRegister(){
+	$("#blackDrop").show();
+	$("#registerForm").show();
+	$("#loginForm").hide();
+}
+function closeBlackDrop(){
+	$("#blackDrop").hide();
+}
+function loginUser(googleAccount,registerLogin,userName,password){
+	var obj = new Object;
+	if(googleAccount==null && registerLogin==null){
+		obj.username=$("#userNameLoginEle").val();
+		obj.password=$("#passWordLoginEle").val();
+	}else if(googleAccount==null && registerLogin){
+		obj.username=userName;
+		obj.password=password;
+	}else{
+		obj.username=googleAccount.getEmail();
+		obj.password=googleAccount.getId();
+	}
+	$.ajax({
+		async:false,
+		data:JSON.stringify(obj),
+		url:"login",
+		method:"POST",
+		contentType:"application/json",
+		success:function(data){
+			var content;
+			if(googleAccount==null){
+				content = '<div style="height: 30px;width: 30px;border:2px solid black;border-radius: 20px;text-align: center;">' 
+				+'<i class="fa fa-user" style="font-size: 20px;margin:5px;" aria-hidden="true"></i> </div> <div style="padding-left: 10px">'
+				+'<h4 style="margin: 0px">'+data.firstName +' '+data.lastName+'</h4> <a onclick="editProfile('+data.id+')"><h6 style="margin: 0px"><u>Edit profile</u></h6></a></div>';
+			}else{
+				content = '<div style="height: 30px;width: 30px;border:2px solid black;border-radius: 20px;text-align: center;">' 
+					+'<img style="width:25px;height:25px;border-radius:15px" src='+googleAccount.getImageUrl()+'> </div> <div style="padding-left: 10px">'
+					+'<h4 style="margin: 0px">'+data.firstName +' '+data.lastName+'</h4> <a onclick="editProfile('+data.id+')"><h6 style="margin: 0px"><u>Edit profile</u></h6></a></div>';
+			}
+			$("#loginRequest").hide();
+			$("#userProfile").css("display","inline-flex");
+			$("#userProfile").html(content);
+			$("#blackDrop").hide();
+		},
+		error:function(xhr,data){
+			debugger;
+		}
+	})
+}
+
+function registerUser(){
+	var obj = new Object;
+	obj.username=$("#userNameRegEle").val();
+	obj.password=$("#passWordRegEle").val();
+	if(obj.username==""||obj.password==""){
+		$("#errorMsg").html("Please provide all inputs");
+		$("#errorMsg").slideDown(1000);
+		setTimeout(function(){ $("#errorMsg").slideUp(1000); }, 3000);
+		return;
+	}
+	if(verifyUserName(obj.username)){
+		$("#formComp").slideDown(1000);
+		$("#initiatReg").hide();
+	}else{
+		$("#errorMsg").html("Username already taken");
+		$("#errorMsg").slideDown(1000);
+		setTimeout(function(){ $("#errorMsg").slideUp(1000); }, 3000);
+	}
+	
+}
+
+function verifyUserName(username){
+	var response;
+	$.ajax({
+		async:false,
+		url:"verifyUserName?userName="+username,
+		method:"GET",
+		success:function(data){
+			response=data;
+		},
+		error:function(xhr,data){
+			debugger;
+		}
+	})
+	return response;
+}
+
+function completeRegisteration(googleAccount){
+	var obj = new Object;
+	if(googleAccount==null){
+		obj.username=$("#userNameRegEle").val();
+		obj.password=$("#passWordRegEle").val();
+		obj.firstName=$("#firstNameRegEle").val();
+		obj.lastName=$("#lastNameRegEle").val();
+		obj.companyName=$("#companyNameRegEle").val();
+		obj.mobileNo=$("#mobNoRegEle").val();
+		obj.gstNo=$("#gstNoRegEle").val();
+		obj.role=1;
+	}else{
+		obj.username=googleAccount.getEmail();
+		obj.password=googleAccount.getId();
+		obj.firstName=googleAccount.getGivenName();
+		obj.lastName=googleAccount.getFamilyName();
+		obj.role=1;
+		//googleAccount.getImageUrl();
+	}
+	$.ajax({
+		async:false,
+		data:JSON.stringify(obj),
+		url:"register",
+		method:"POST",
+		contentType:"application/json",
+		success:function(data){
+			debugger;
+			if(googleAccount==null){
+				loginUser(null,true,obj.username,obj.password);
+			}else{
+				loginUser(googleAccount);
+			}
+		},
+		error:function(xhr,data){
+			debugger;
+		}
+	})
+}
+
+function onSuccess(googleUser) {
+	var googleAccount=googleUser;
+	googleUser.disconnect();
+	if(verifyUserName(googleAccount.getBasicProfile().getEmail())){
+		completeRegisteration(googleAccount.getBasicProfile());
+	}else{
+		loginUser(googleAccount.getBasicProfile());
+	}
+    
+  }
+  function onFailure(error) {
+    console.log(error);
+  }
+  function renderButton() {
+    gapi.signin2.render('my-signin2', {
+      'scope': 'profile email',
+      'width': 200,
+      'height': 38,
+      'longtitle': true,
+      'theme': 'light',
+      'onsuccess': onSuccess,
+      'onfailure': onFailure
+    });
+  }
+</script>

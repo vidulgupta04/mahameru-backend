@@ -1,0 +1,124 @@
+package com.jamp.service.impl;
+
+import java.util.Date;
+import java.util.Optional;
+
+import javax.servlet.http.Cookie;
+import javax.servlet.http.HttpServletRequest;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.util.ObjectUtils;
+
+import com.jamp.dto.RegistrationProfileDTO;
+import com.jamp.dto.UserProfileDTO;
+import com.jamp.entity.Profile;
+import com.jamp.entity.Role;
+import com.jamp.entity.User;
+import com.jamp.mapper.UserProfileMapper;
+import com.jamp.repository.ProfileRepository;
+import com.jamp.repository.RoleRepository;
+import com.jamp.repository.UserRepository;
+import com.jamp.service.RegistrationService;
+
+@Service
+public class RegistrationServiceImpl implements RegistrationService {
+
+	@Autowired
+	UserRepository userRepo;
+	
+	@Autowired
+	ProfileRepository profileRepo;
+	
+	@Autowired
+	RoleRepository roleRepo;
+	
+	@Override
+	public void create(RegistrationProfileDTO profile) throws Exception{
+			Role userRole = roleRepo.findByRoleId(profile.getRole());
+			if(userRole == null) {
+				throw new Exception("Invalid Role ID");
+			}else {
+				Profile userProfile = new Profile();
+				userProfile.setFirstName(profile.getFirstName());
+				userProfile.setLastName(profile.getLastName());
+				userProfile.setCompanyName(profile.getCompanyName());
+				userProfile.setMobileNo(profile.getMobileNo());
+				userProfile.setGstNo(profile.getGstNo());
+				userProfile.setCreationTime(new Date().getTime());
+				userProfile=profileRepo.save(userProfile);
+				User user = new User();
+				user.setUsername(profile.getUsername());
+				user.setPassword(profile.getPassword());
+				user.setUserProfile(userProfile);
+				user.setRole(userRole);
+				user = userRepo.save(user);
+			}
+	}
+
+	@Override
+	public boolean verifyUser(String userName) {
+		try {
+			User user = userRepo.findByUsername(userName);
+			if(user==null) {
+				return true;
+			}
+			
+		}catch (Exception e) {
+			System.out.println("--------------------------------------------------------");
+			System.out.println("[LOG] - {User Profile Verification} (error) :"+e.getMessage());
+			System.out.println("--------------------------------------------------------");
+		}
+		return false;
+	}
+
+	@Override
+	public UserProfileDTO editProfile(HttpServletRequest request) throws Exception {
+		String userId=null;
+		try {
+			userId=getUserId(request);
+			if(ObjectUtils.isEmpty(userId)) {
+				throw new Exception("Invalid Cookie");
+			}else {
+				Optional<User> user = userRepo.findById(userId);
+				return UserProfileMapper.userProfileMapper(user.get().getUserProfile(),user.get().getRole().getRoleId());
+			}
+			
+		}catch (Exception e) {
+			throw new Exception("Server Error");
+		}
+	}
+
+	@Override
+	public UserProfileDTO updateProfile(HttpServletRequest request, UserProfileDTO userProfileDto) throws Exception {
+		String userId=null;
+		try {
+			userId=getUserId(request);
+			if(ObjectUtils.isEmpty(userId)) {
+				throw new Exception("Invalid Cookie");
+			}else {
+				Optional<User> user = userRepo.findById(userId);
+				Profile userProfile = user.get().getUserProfile();
+				userProfile.setFirstName(userProfileDto.getFirstName());
+				userProfile.setLastName(userProfileDto.getLastName());
+				userProfile.setCompanyName(userProfileDto.getCompanyName());
+				userProfile.setMobileNo(userProfileDto.getMobileNo());
+				userProfile.setGstNo(userProfileDto.getGstNo());
+				userProfile = profileRepo.save(userProfile);
+				return UserProfileMapper.userProfileMapper(user.get().getUserProfile(),user.get().getRole().getRoleId());
+			}
+		}catch(Exception e) {
+			throw new Exception("Server Error");
+		}
+	}
+	
+	public String getUserId(HttpServletRequest request) {
+		for(Cookie cookie : request.getCookies()) {
+			if(cookie.getName().equals("User-Auth")) {
+				return cookie.getValue().split("\\.")[0];
+			}
+		}
+		return null;
+	}
+
+}

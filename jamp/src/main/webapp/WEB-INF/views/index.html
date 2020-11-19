@@ -1,0 +1,55 @@
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+   <meta name="google-signin-client_id" content="167504926846-1a2vrajr4dm9mph7tvtbsqdpi48hjp4k.apps.googleusercontent.com">
+
+  <title>JAMP</title>
+  <link rel="shortcut icon" href="resources/images/logo.png">
+  <!-- Custom fonts for this template-->
+  <link href="resources/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+  <link href="resources/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+  <script src="resources/vendor/jquery/jquery.min.js"></script>
+  <script src="resources/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="resources/vendor/bootstrap/js/bootstrap.min.js"></script>
+</head>
+<body style="margin:0px;color: white">
+<div id="blackDropDiv"> 	</div>
+<div id="headerDiv"></div>
+<div id="navbarDiv"></div>
+<div style="height:45px"></div>
+<div id="content"></div>
+<script type="text/javascript">
+function showNavbar(){
+	if($("#navbar").css("display")=="none"){
+		$("#navbar").show();
+	}else{
+		$("#navbar").hide();	
+	}
+	//document.getElementById("navbar").style.display="block";
+}
+$(function(){
+    $("#blackDropDiv").load("view/blackDrop.html"); 
+    $("#headerDiv").load("view/header.html");
+    $("#navbarDiv").load("view/navbar.html");
+    /* $.ajax({
+		async:false,
+		url:"https://metals-api.com/api/latest?access_key=9t37yv8e229c2d4q0a0bdt4en0xfb9dei3n3e9f0d01hdmu9txz9z2d2b3g7",
+		method:"GET",
+		datatype:"jsonp",
+		success:function(data){
+			debugger;
+		},
+		error:function(xhr,data){
+			debugger;
+		}
+	}) */
+});
+</script>
+<script src="https://apis.google.com/js/platform.js?onload=renderButton" async defer></script>
+</body>
+
+</html>
