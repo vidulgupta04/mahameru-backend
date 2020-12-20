@@ -54,7 +54,7 @@ public class ProductHandlingController {
 			return new ResponseEntity(cartHandlingService.getCart(request), HttpStatus.OK);
 		}catch(Exception e) {
 			System.out.println("--------------------------------------------------------");
-			System.out.println("[LOG] - {Adding Product Details} (error) :"+e.getMessage());
+			System.out.println("[LOG] - {Get Cart Details} (error) :" + e.getStackTrace());
 			System.out.println("--------------------------------------------------------");
 			return new ResponseEntity(e.getMessage(),HttpStatus.BAD_REQUEST);
 		}

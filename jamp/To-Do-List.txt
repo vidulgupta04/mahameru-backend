@@ -38,3 +38,14 @@ P1-2,P2-2 (Success/Pending)
 X --- stale (close)
 -----------CLEAR CART/Retain CART-----------------
 Multiple checkout handling
+
+
+
+
+
+ENUM INFO
+
+Product - Status 0/1
+order - status 0-initiate 1-Success 2-pending 3-failed 4-closed
+
+Exception Message handling

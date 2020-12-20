@@ -36,6 +36,7 @@ public class LoginController {
 		}catch (Exception e) {
 			System.out.println("--------------------------------------------------------");
 			System.out.println("[LOG] - {User Profile Creation} (error) :"+e.getMessage());
+			e.printStackTrace();
 			System.out.println("--------------------------------------------------------");
 			return new ResponseEntity(e.getMessage(),HttpStatus.BAD_REQUEST);
 		}

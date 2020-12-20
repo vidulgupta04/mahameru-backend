@@ -74,7 +74,8 @@ public class CartHandlingServiceImpl implements CartHandlingService {
 	@Override
 	public List<ProductDetailsDTO> getCart(HttpServletRequest request) throws Exception {
 		String userId = null;
-		Set<CartDetailsDTO> cartDetails = new HashSet<>();
+		Set<CartDetailsDTO> cartDetails = new HashSet<>(); 
+		User updateUserEntity = null;
 		List<ProductDetailsDTO> productDetails = new ArrayList<ProductDetailsDTO>();
 		if (ObjectUtils.isEmpty(request.getCookies())) {
 			throw new Exception("User Invalid");
@@ -86,15 +87,23 @@ public class CartHandlingServiceImpl implements CartHandlingService {
 		}
 		Optional<User> user = userRepo.findById(userId);
 		if (user.isPresent()) {
-			cartDetails = user.get().getCart();
+			updateUserEntity = user.get();
+			cartDetails = updateUserEntity.getCart();
 		}
 		if (!cartDetails.isEmpty()) {
+			List<CartDetailsDTO> staleItems = new ArrayList<CartDetailsDTO>();
 			for (CartDetailsDTO cartItem : cartDetails) {
 				Optional<Product> product = productDetailsRepo.findById(cartItem.getProductID());
 				if (product.isPresent()) {
 					ProductDetailsDTO productDTO = ProductDetailsMapper.productEntityToDTOMapper(product.get());
-					if (cartItem.getQuantity() > productDTO.getQuantity()) {
+					if(cartItem.getQuantity()==0 || productDTO.getQuantity()==0) {
+						productDTO.setCartStatus(-1);
+						staleItems.add(cartItem);
+					}
+					//Front-End manipulation
+					else if (cartItem.getQuantity() > productDTO.getQuantity()) {
 						productDTO.setCartStatus(1);
+						cartItem.setQuantity(productDTO.getQuantity());
 					} else {
 						productDTO.setQuantity(cartItem.getQuantity());
 						productDTO.setCartStatus(0);
@@ -102,6 +111,8 @@ public class CartHandlingServiceImpl implements CartHandlingService {
 					productDetails.add(productDTO);
 				}
 			}
+			cartDetails.removeAll(staleItems);
+			userRepo.save(updateUserEntity);
 		}
 		return productDetails;
 	}
