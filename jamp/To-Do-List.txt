@@ -8,7 +8,7 @@ Order handling :
 
 There should be 2 tables just like product...where once the user checkouts a table named order_in_process gets a entry with all the cart items and 
 once we process the third-party payment throw order_in_process ID it will be cloned into order_confirmed table with same ID and only then the product quantity will be reduced
-If the user leaves the entry at checkout ot payment fails i.e. any error occurs in the confirmation, the user have to complete it in 10 mins or the entry will be removed.
+If the user leaves the entry at checkout and payment fails i.e. any error occurs in the confirmation, the user have to complete it in 10 mins or the entry will be removed.
 COD to be treated separately
 
 order_in_process : 
@@ -23,3 +23,18 @@ Setup react and see how it is to be sync-d with springs
 
 
 Change all product_details repo to product_approval repo
+
+CART->PAY NOW-> success/transID -> ORDER
+
+Product 1 - 10
+Product 2 - 2
+
+Vidul -> P1-2,P2-2 (cart)
+
+PAY 
+
+vidul
+P1-2,P2-2 (Success/Pending)
+X --- stale (close)
+-----------CLEAR CART/Retain CART-----------------
+Multiple checkout handling

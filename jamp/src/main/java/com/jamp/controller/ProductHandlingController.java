@@ -47,6 +47,20 @@ public class ProductHandlingController {
 		return new ResponseEntity(productService.getProductDetails(title,quantity), HttpStatus.OK);
 	}
 	
+	@SuppressWarnings({ "rawtypes", "unchecked" })
+	@GetMapping("/getCartDetails")
+	public ResponseEntity getCartDetails(HttpServletRequest request) {
+		try {
+			return new ResponseEntity(cartHandlingService.getCart(request), HttpStatus.OK);
+		}catch(Exception e) {
+			System.out.println("--------------------------------------------------------");
+			System.out.println("[LOG] - {Adding Product Details} (error) :"+e.getMessage());
+			System.out.println("--------------------------------------------------------");
+			return new ResponseEntity(e.getMessage(),HttpStatus.BAD_REQUEST);
+		}
+	}
+	
+	@SuppressWarnings({ "rawtypes", "unchecked" })
 	@PutMapping("/addProductToCart")
 	public ResponseEntity addProductToCart(HttpServletRequest request,@RequestBody CartDetailsDTO cartDetailDTO) {
 		try {

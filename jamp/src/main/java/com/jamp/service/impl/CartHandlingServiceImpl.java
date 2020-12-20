@@ -14,8 +14,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
 import com.jamp.dto.CartDetailsDTO;
+import com.jamp.dto.ProductDetailsDTO;
 import com.jamp.entity.Product;
 import com.jamp.entity.User;
+import com.jamp.mapper.ProductDetailsMapper;
 import com.jamp.repository.ProductDetailsRepository;
 import com.jamp.repository.UserRepository;
 import com.jamp.service.CartHandlingService;
@@ -50,7 +52,7 @@ public class CartHandlingServiceImpl implements CartHandlingService {
 			userDetails = user.get();
 			Optional<Product> product = productDetailsRepo.findById(cartDetailsDTO.getProductID());
 			if (product.isPresent()) {
-				//List<CartDetailsDTO> listOfCart = null;
+				// List<CartDetailsDTO> listOfCart = null;
 				Set<CartDetailsDTO> setOfCart = null;
 				setOfCart = userDetails.getCart();
 				if (ObjectUtils.isEmpty(setOfCart)) {
@@ -59,9 +61,8 @@ public class CartHandlingServiceImpl implements CartHandlingService {
 				for (CartDetailsDTO cartItems : setOfCart) {
 					if (cartItems.getProductID().equals(product.get().get_id())) {
 						cartItems.setQuantity(cartItems.getQuantity() + cartDetailsDTO.getQuantity());
-					}
-					else {
-						setOfCart.add(cartDetailsDTO);		
+					} else {
+						setOfCart.add(cartDetailsDTO);
 					}
 				}
 				userDetails.setCart(setOfCart);
@@ -70,4 +71,38 @@ public class CartHandlingServiceImpl implements CartHandlingService {
 		}
 	}
 
+	@Override
+	public List<ProductDetailsDTO> getCart(HttpServletRequest request) throws Exception {
+		String userId = null;
+		Set<CartDetailsDTO> cartDetails = new HashSet<>();
+		List<ProductDetailsDTO> productDetails = new ArrayList<ProductDetailsDTO>();
+		if (ObjectUtils.isEmpty(request.getCookies())) {
+			throw new Exception("User Invalid");
+		}
+		for (Cookie cookie : request.getCookies()) {
+			if (cookie.getName().equals("User-Auth")) {
+				userId = registrationService.getUserId(request);
+			}
+		}
+		Optional<User> user = userRepo.findById(userId);
+		if (user.isPresent()) {
+			cartDetails = user.get().getCart();
+		}
+		if (!cartDetails.isEmpty()) {
+			for (CartDetailsDTO cartItem : cartDetails) {
+				Optional<Product> product = productDetailsRepo.findById(cartItem.getProductID());
+				if (product.isPresent()) {
+					ProductDetailsDTO productDTO = ProductDetailsMapper.productEntityToDTOMapper(product.get());
+					if (cartItem.getQuantity() > productDTO.getQuantity()) {
+						productDTO.setCartStatus(1);
+					} else {
+						productDTO.setQuantity(cartItem.getQuantity());
+						productDTO.setCartStatus(0);
+					}
+					productDetails.add(productDTO);
+				}
+			}
+		}
+		return productDetails;
+	}
 }
