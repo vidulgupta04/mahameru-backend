@@ -24,7 +24,7 @@ Setup react and see how it is to be sync-d with springs
 
 Change all product_details repo to product_approval repo
 
-CART->PAY NOW-> success/transID -> ORDER
+#CART->PAY NOW-> success/transID -> ORDER
 
 Product 1 - 10
 Product 2 - 2
@@ -36,7 +36,7 @@ PAY
 vidul
 P1-2,P2-2 (Success/Pending)
 X --- stale (close)
------------CLEAR CART/Retain CART-----------------
+#-----------CLEAR CART/Retain CART-----------------
 Multiple checkout handling
 
 
@@ -49,3 +49,7 @@ Product - Status 0/1
 order - status 0-initiate 1-Success 2-pending 3-failed 4-closed
 
 Exception Message handling
+
+
+
+Logistics Handling

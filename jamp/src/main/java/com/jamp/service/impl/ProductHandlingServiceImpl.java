@@ -2,9 +2,12 @@ package com.jamp.service.impl;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.ObjectUtils;
 
 import com.jamp.dto.ProductDetailsDTO;
 import com.jamp.entity.Product;
@@ -32,6 +35,26 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 		listOfProducts.add(productDetailsRepo.findByTitleAndQuantity(title, quantity));
 		productDTO = ProductDetailsMapper.productEntityToDTOMapper(listOfProducts.get(0));
 		return productDTO;
+	}
+
+	@Override
+	//Mapping Product ID & Quantity
+	public void increaseQuantity(Map<String, Integer> productDetails) {
+		List<String> productIds = new ArrayList<String>();
+		if(!ObjectUtils.isEmpty(productDetails)) {
+			for(String productID : productDetails.keySet()) {
+				productIds.add(productID);
+			}
+			List<Product> listOfProducts = productDetailsRepo.findBy_id(productIds);
+			System.out.println("LIST :: "+listOfProducts);
+			if(!ObjectUtils.isEmpty(listOfProducts)) {
+				for(Product product : listOfProducts) {
+					product.setQuantity(product.getQuantity() + productDetails.get(product.get_id()));
+				}
+				productDetailsRepo.saveAll(listOfProducts);
+			}
+		}
+		
 	}
 	
 	

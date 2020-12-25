@@ -15,8 +15,22 @@ public class OrderManagementMapper {
 			order.setCart(dto.getCart());
 			order.setTotalAmount(dto.getTotalAmount());
 			order.setStatus(dto.getStatus());
+			order.setOrderDate(dto.getOrderDate());
 		}
 		return order;
+	}
+	
+	public static OrderDetailsDTO entityToDTOMapper(Order orderEntity) {
+		OrderDetailsDTO dto = new OrderDetailsDTO();
+		if(!ObjectUtils.isEmpty(orderEntity)) {
+			dto.setUserID(orderEntity.getUserID());
+			dto.setTransID(orderEntity.getTransID());
+			dto.setCart(orderEntity.getCart());
+			dto.setTotalAmount(orderEntity.getTotalAmount());
+			dto.setStatus(orderEntity.getStatus());
+			dto.setOrderDate(orderEntity.getOrderDate());
+		}
+		return dto;
 	}
 
 }

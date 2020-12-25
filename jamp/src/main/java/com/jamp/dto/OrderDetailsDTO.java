@@ -9,6 +9,7 @@ public class OrderDetailsDTO {
 	private Set<CartDetailsDTO> cart;
 	private float totalAmount;
 	private int Status;
+	private long orderDate;
 	public String getUserID() {
 		return userID;
 	}
@@ -38,5 +39,11 @@ public class OrderDetailsDTO {
 	}
 	public void setStatus(int status) {
 		Status = status;
+	}
+	public long getOrderDate() {
+		return orderDate;
+	}
+	public void setOrderDate(long orderDate) {
+		this.orderDate = orderDate;
 	}
 }
