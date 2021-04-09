@@ -1,0 +1,31 @@
+Product
+
+title
+description
+quantity
+price
+characterstics
+
+
+
+
+Product 1 - 10
+Product 2 - 2
+
+
+
+Vidul -> P1-2,P2-2 (cart)
+
+PAY
+
+vidul
+P1-2,P2-2 (Success/Pending)
+
+X --- stale (close)
+
+
+
+"title" : "Product 1","categoryDetails" : {"Color" : "Multi-Color","Size" : {"Length" : "35cm","Breadth" : "35cm"},"Material" : "Cotton","Addons" : "Gotta,  Peacock feather, tealight stand"},"description" : "Adding 1st product","quantity" : 2,"price" : 10.5,"_class" : "com.jamp.entity.Product"
+
+
+"username" : "vidulgupta@gmail.com","password" : "107342818555548305443","userProfile" : DBRef("profile", ObjectId("5f9852f80724ad1721973a7c")),"role" : DBRef("role", ObjectId("5ee261d2fb3e977ae5770c82")),"cart" : [{"productID" : "5f9854320724ad1721973a82","quantity" : 0},{"productID" : "5f9854320724ad1721973a82","quantity" : 0}],"_class" : "com.jamp.entity.User"
