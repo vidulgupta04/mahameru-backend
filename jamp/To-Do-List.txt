@@ -53,3 +53,12 @@ Exception Message handling
 
 
 Logistics Handling
+
+
+TO BE DONE AFTER REWVIEW
+1. User email id if not signed in with google
+2. Login logic revisit
+3. barcode
+4. reserved quantity
+5. object id for product for similar kind
+6. data analysis of sales
