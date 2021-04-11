@@ -23,8 +23,8 @@ export default class testpage extends Component {
 
     loginuser = () => {
         var obj = new Object;
-        obj.username = "vidulgupta@gmail.com";
-        obj.password = "107342818555548305443";
+        obj.username = "akshay1232";
+        obj.password = "asd";
         let data = JSON.stringify(obj);
 
         axios.post('http://localhost:8080/login', data, {
