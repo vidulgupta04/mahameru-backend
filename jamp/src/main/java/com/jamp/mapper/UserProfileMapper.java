@@ -35,6 +35,11 @@ public class UserProfileMapper {
 			}else {
 				userProfileDTO.setGstNo("");
 			}
+			if(!StringUtils.isEmpty(userProfile.getEmail())) {
+				userProfileDTO.setEmail(userProfile.getEmail());
+			}else {
+				userProfileDTO.setEmail("");
+			}
 			userProfileDTO.setVerified(userProfile.isVerified());
 			userProfileDTO.setRoleId(roleID);
 			return userProfileDTO;

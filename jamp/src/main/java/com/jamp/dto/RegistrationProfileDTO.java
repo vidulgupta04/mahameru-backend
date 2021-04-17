@@ -10,6 +10,7 @@ public class RegistrationProfileDTO {
 	private String companyName;
 	private String mobileNo;
 	private String gstNo;
+	private String email;
 	@NotNull @NotBlank(message = "User Name is required")
 	private String username;
 	@NotNull @NotBlank(message = "Password is required")
@@ -45,6 +46,12 @@ public class RegistrationProfileDTO {
 	}
 	public void setGstNo(String gstNo) {
 		this.gstNo = gstNo;
+	}
+	public String getEmail() {
+		return email;
+	}
+	public void setEmail(String email) {
+		this.email = email;
 	}
 	public String getUsername() {
 		return username;
