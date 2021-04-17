@@ -1,4 +1,4 @@
-<div id="blackDrop" style="position: absolute;top:0px;background: #00000090;height: 100%;width: 100%;z-index: 91;display: none;">
+<div id="blackDrop" style="position: absolute;top:0px;background: #00000090;height: 1000;width: 100%;z-index: 91;display: none;">
 	<div style="width: 100%;float: right;" onclick="closeBlackDrop()"><i class="fa fa-times" style="font-size: 40px;color: white;float: right;"></i></div>
 	<div class="row" style="position: relative;top: 20px;margin: auto;background: white;border-radius: 5px;width:80%">
 	<div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" style="text-align: center;height: 350px;overflow: auto">
@@ -24,20 +24,21 @@
 			<input id="firstNameRegEle" type="text" required class="form-control" placeholder="First Name">
 			<div style="color:black;text-align: left"><label>Last Name</label></div>
 			<input id="lastNameRegEle" type="text" class="form-control" placeholder="Last Name">
-			<div style="color:black;text-align: left"><label>Company Name</label></div>
-			<input id="companyNameRegEle" type="text" class="form-control" placeholder="Company Name">
+			<div style="color:black;text-align: left"><label>Farm Name/Address</label></div>
+			<input id="companyNameRegEle" type="text" class="form-control" placeholder="Farm Name & Address">
 			<div style="color:black;text-align: left"><label>Mobile No.</label></div>
-			<input id="mobNoRegEle" type="text" class="form-control" placeholder="Mobile No.">
-			<div style="color:black;text-align: left"><label>GST No.</label></div>
-			<input id="gstNoRegEle" type="text" class="form-control" placeholder="GST No.">
-			<input id="completeReg" class="btn btn-success" type="submit" style="margin: 20px" onclick="completeRegisteration()" value="Register"/>
+			<input id="mobNoRegEle" type="tel" class="form-control" required placeholder="Mobile No.">
+			<div style="color:black;text-align: left"><label>Email ID</label></div>
+			<input id="emailRegEle" type="text" class="form-control" required placeholder="Email ID">
+			<input id="completeReg" class="btn btn-success" type="button" style="margin: 20px" onclick="completeRegisteration()" value="Register"/>
 			</div>
 			<input id="initiatReg" class="btn btn-success" type="button" style="margin: 20px" onclick="registerUser()" value="Register"/>
 		</form>
 		<div id="errorMsg" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none"></div>
 		<div id="my-signin2" style="margin:0px 20px;display: inline-flex;"></div>
 	</div>
-	<div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" style="background-image: url('resources/images/ad-1.jpg');background-size: cover;height: 350px">
+	<div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" style="padding:15px">
+	<img src="resources/images/ad-2.jpg" style="width:100%;height:315px;">
 	</div>
 	</div>
 </div>
@@ -137,17 +138,38 @@ function completeRegisteration(googleAccount){
 	if(googleAccount==null){
 		obj.username=$("#userNameRegEle").val();
 		obj.password=$("#passWordRegEle").val();
+		if($("#firstNameRegEle").val()==""){
+			$("#errorMsg").html("Please provide first name");
+			$("#errorMsg").slideDown(1000);
+			setTimeout(function(){ $("#errorMsg").slideUp(1000); }, 3000);
+			return;
+		}
 		obj.firstName=$("#firstNameRegEle").val();
 		obj.lastName=$("#lastNameRegEle").val();
 		obj.companyName=$("#companyNameRegEle").val();
-		obj.mobileNo=$("#mobNoRegEle").val();
-		obj.gstNo=$("#gstNoRegEle").val();
+		if(!$("#mobNoRegEle").intlTelInput("isValidNumber")){
+			$("#errorMsg").html("Invalid mobile number");
+			$("#errorMsg").slideDown(1000);
+			setTimeout(function(){ $("#errorMsg").slideUp(1000); }, 3000);
+			return;
+		}
+		obj.mobileNo=$("#mobNoRegEle").intlTelInput("getNumber");
+		var regex="^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$";
+		if($("#emailRegEle").val().match(regex) == null){
+			$("#errorMsg").html("Invalid email ID");
+			$("#errorMsg").slideDown(1000);
+			setTimeout(function(){ $("#errorMsg").slideUp(1000); }, 3000);
+			return;
+		}
+		obj.email=$("#emailRegEle").val();
+		//obj.gstNo=$("#gstNoRegEle").val();
 		obj.role=1;
 	}else{
 		obj.username=googleAccount.getEmail();
 		obj.password=googleAccount.getId();
 		obj.firstName=googleAccount.getGivenName();
 		obj.lastName=googleAccount.getFamilyName();
+		obj.email=googleAccount.getEmail();
 		obj.role=1;
 		//googleAccount.getImageUrl();
 	}
@@ -158,7 +180,6 @@ function completeRegisteration(googleAccount){
 		method:"POST",
 		contentType:"application/json",
 		success:function(data){
-			debugger;
 			if(googleAccount==null){
 				loginUser(null,true,obj.username,obj.password);
 			}else{
@@ -195,4 +216,12 @@ function onSuccess(googleUser) {
       'onfailure': onFailure
     });
   }
+  
+  $("#mobNoRegEle").intlTelInput({
+      allowDropdown:true,
+      autoHideDialCode:true,
+      initialCountry:"AE",
+      preferredCountries: ["ae","in"],
+      separateDialCode:true
+    });
 </script>

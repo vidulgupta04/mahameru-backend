@@ -45,6 +45,7 @@ public class RegistrationServiceImpl implements RegistrationService {
 				userProfile.setCompanyName(profile.getCompanyName());
 				userProfile.setMobileNo(profile.getMobileNo());
 				userProfile.setGstNo(profile.getGstNo());
+				userProfile.setEmail(profile.getEmail());
 				userProfile.setCreationTime(new Date().getTime());
 				userProfile=profileRepo.save(userProfile);
 				User user = new User();
@@ -104,6 +105,7 @@ public class RegistrationServiceImpl implements RegistrationService {
 				userProfile.setCompanyName(userProfileDto.getCompanyName());
 				userProfile.setMobileNo(userProfileDto.getMobileNo());
 				userProfile.setGstNo(userProfileDto.getGstNo());
+				userProfile.setEmail(userProfileDto.getEmail());
 				userProfile = profileRepo.save(userProfile);
 				return UserProfileMapper.userProfileMapper(user.get().getUserProfile(),user.get().getRole().getRoleId());
 			}

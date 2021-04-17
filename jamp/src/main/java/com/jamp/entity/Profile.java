@@ -12,6 +12,7 @@ public class Profile {
 	private String companyName;
 	private String mobileNo;
 	private String gstNo;
+	private String email;
 	private Long creationTime; 
 	private boolean isVerified = false;
 	public String get_id() {
@@ -49,6 +50,12 @@ public class Profile {
 	}
 	public void setGstNo(String gstNo) {
 		this.gstNo = gstNo;
+	}
+	public String getEmail() {
+		return email;
+	}
+	public void setEmail(String email) {
+		this.email = email;
 	}
 	public Long getCreationTime() {
 		return creationTime;

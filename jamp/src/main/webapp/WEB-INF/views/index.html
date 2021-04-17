@@ -2,25 +2,55 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1.0,user-scalable=0,shrink-to-fit=yes"> 
   <meta name="description" content="">
   <meta name="author" content="">
    <meta name="google-signin-client_id" content="167504926846-1a2vrajr4dm9mph7tvtbsqdpi48hjp4k.apps.googleusercontent.com">
-
-  <title>JAMP</title>
+  <title>Farmbook</title>
   <link rel="shortcut icon" href="resources/images/logo.png">
   <!-- Custom fonts for this template-->
   <link href="resources/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
   <link href="resources/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/css/intlTelInput.min.css" integrity="sha256-xpVuhxDPR39wFEQDha4W7kuMx+z9Av3dTS8MbH/RWEU=" crossorigin="anonymous" />
   <script src="resources/vendor/jquery/jquery.min.js"></script>
   <script src="resources/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="resources/vendor/bootstrap/js/bootstrap.min.js"></script>
+  <style>
+   .goog-te-banner-frame{
+  		display:none !important;
+  		height:0px !important;
+  } 
+  .goog-tooltip {
+    display: none !important;
+}
+.goog-tooltip:hover {
+    display: none !important;
+}
+.goog-text-highlight {
+    background-color: transparent !important;
+    border: none !important; 
+    box-shadow: none !important;
+}
+.iti.iti--allow-dropdown.iti--separate-dial-code{
+	width:100%;
+	color:black;
+}
+  .a-nav{
+  	color:white;
+  	text-decoration:none !important;
+  }
+  .a-nav:hover{
+  color:white;
+  }
+  .body-fix{
+  	top: 0px !important;
+  }
+  </style>
 </head>
-<body style="margin:0px;color: white">
+<body class="body-fix" style="margin:0px;color: white;">
 <div id="blackDropDiv"> 	</div>
-<div id="headerDiv"></div>
+<div id="headerDiv" style="height: 37px"></div>
 <div id="navbarDiv"></div>
-<div style="height:45px"></div>
 <div id="content"></div>
 <script type="text/javascript">
 function showNavbar(){
@@ -35,6 +65,7 @@ $(function(){
     $("#blackDropDiv").load("view/blackDrop.html"); 
     $("#headerDiv").load("view/header.html");
     $("#navbarDiv").load("view/navbar.html");
+    $("#content").load("view/content.html");
     /* $.ajax({
 		async:false,
 		url:"https://metals-api.com/api/latest?access_key=9t37yv8e229c2d4q0a0bdt4en0xfb9dei3n3e9f0d01hdmu9txz9z2d2b3g7",
@@ -50,6 +81,10 @@ $(function(){
 });
 </script>
 <script src="https://apis.google.com/js/platform.js?onload=renderButton" async defer></script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/js/intlTelInput-jquery.min.js" integrity="sha256-EfJSwi/WrHIzumjUmRZ25gVg2GRTTVpqkps8CNtcnLI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/js/intlTelInput.min.js" integrity="sha256-QQRUO4QtEKgzJoMMdtkBecbAQkssGCNGBnniwoShRCQ=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/js/utils.min.js" integrity="sha256-ExU5Nn6loL4heLikw79Dc3sUnDaOpg0Kox8NJWXeveQ=" crossorigin="anonymous"></script>
 </body>
 
 </html>

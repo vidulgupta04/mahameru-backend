@@ -1,8 +1,7 @@
-<div id="navbar" style="height: 100%;float: right;position: fixed;right: 0px;z-index: 89;background: #36b5ff;display: none">
-<div id="gap" style="height: 40px"></div>
+<div id="navbar" style="height: 100%;float: right;position: fixed;right: 0px;z-index: 89;background: #36ff4f;display: none">
 <div id="userDetails">
 	<div id="loginRequest" style="display: inline-flex;border-bottom: 1px solid gray;border-top: 1px solid gray;width: 100%">
-	<div style="padding: 12px;margin: 12px;background: mediumspringgreen;box-shadow: 0px 0px 10px 2px gray;font-weight: bold;width: 50%" onclick="openBlackDropForLogin()">Login</div>
+	<div style="padding: 12px;margin: 12px;background: deepskyblue;box-shadow: 0px 0px 10px 2px gray;font-weight: bold;width: 50%" onclick="openBlackDropForLogin()">Login</div>
 	<div style="padding:12px;margin: 12px;background: orange;box-shadow: 0px 0px 10px 2px gray;font-weight: bold;width: 50%;" onclick="openBlackDropForRegister()">Register</div>
 	</div>
 	<div id="userProfile" style="display: inline-flex;width: 100%;margin: 10px;padding: 10px;display: none">
@@ -11,10 +10,19 @@
 	<div id="navigator" style="width: 100%">
 	<h4 style="text-align: center;">Browse</h4>
 	<ul style="list-style-type: none;padding-left: 10px">
-	<li style="margin: 10px;">Home</li>
+	<li style="margin: 10px;"><a class="a-nav" href="/">Home</a></li>
 	<li style="margin: 10px">Feeds</li>
 	</ul>
 	</div>
+<div id="google_translate_element" style="margin-left:10px"></div>
+	<script type="text/javascript">
+		function googleTranslateElementInit() {
+			new google.translate.TranslateElement(
+				{pageLanguage: 'en'},
+				'google_translate_element'
+			);
+		}
+	</script>
 </div>
 </div>
 <script>
@@ -25,16 +33,19 @@ $(document).ready(function(){
 		method:"GET",
 		contentType:"application/json",
 		success:function(data){
+			response=data;
+			if(data=!null && data!=""){
 			var content;
 				content = '<div style="height: 30px;width: 30px;border:2px solid black;border-radius: 20px;text-align: center;">' 
 				+'<i class="fa fa-user" style="font-size: 20px;margin:5px;" aria-hidden="true"></i> </div> <div style="padding-left: 10px">'
-				+'<h4 id="profileTitle" style="margin: 0px">'+data.firstName +' '+data.lastName+'</h4> <a onclick="editProfile()"><h6 style="margin: 0px"><u>Edit profile</u></h6></a></div>';
+				+'<h4 id="profileTitle" style="margin: 0px">'+response.firstName +' '+response.lastName+'</h4> <a onclick="editProfile()"><h6 style="margin: 0px"><u>Edit profile</u></h6></a></div>';
 				$("#loginRequest").hide();
 				$("#userProfile").css("display","inline-flex");
 				$("#userProfile").html(content);
+			}
 		},
 		error:function(xhr,data){
-			debugger;
+			//debugger;
 		}
 	})
 });
@@ -50,7 +61,7 @@ function editProfile(){
 			$("#lastNameEditEle").val(data.lastName);
 			$("#companyNameEditEle").val(data.companyName);
 			$("#mobNoEditEle").val(data.mobileNo);
-			$("#gstNoEditEle").val(data.gstNo);
+			$("#emailEditEle").val(data.email);
 		},
 		error:function(xhr,data){
 			debugger;

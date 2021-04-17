@@ -1,2 +1,9 @@
 
 jamp/target/*
+jamp/target/m2e-wtp/web-resources/META-INF/maven/com/jamp/pom.properties
+jamp/target/m2e-wtp/web-resources/META-INF/maven/com/jamp/pom.properties
+jamp/target/classes/com/jamp/service/impl/RegistrationServiceImpl.class
+jamp/target/classes/com/jamp/mapper/UserProfileMapper.class
+jamp/target/classes/com/jamp/entity/Profile.class
+jamp/target/classes/com/jamp/dto/UserProfileDTO.class
+jamp/target/classes/com/jamp/dto/RegistrationProfileDTO.class

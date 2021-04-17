@@ -9,6 +9,7 @@ public class UserProfileDTO {
 	private String companyName;
 	private String mobileNo;
 	private String gstNo;
+	private String email;
 	private boolean isVerified = false;
 	private int roleId;
 	private List<ProductDetailsDTO> cart;
@@ -41,6 +42,12 @@ public class UserProfileDTO {
 	}
 	public void setGstNo(String gstNo) {
 		this.gstNo = gstNo;
+	}
+	public String getEmail() {
+		return email;
+	}
+	public void setEmail(String email) {
+		this.email = email;
 	}
 	public boolean isVerified() {
 		return isVerified;

@@ -13,9 +13,9 @@
 			<input id="lastNameEditEle" type="text" disabled class="form-control" placeholder="Last Name">
 			<i class="fa fa-edit" style="font-size: 20px;color: black;width:5%" onclick="enableElement('lastNameEditEle')"></i>
 			</div>
-			<div style="color:black;text-align: left"><label>Company Name</label></div>
+			<div style="color:black;text-align: left"><label>Farm Name/Address</label></div>
 			<div style="display: inline-flex;width: 100%">
-			<input id="companyNameEditEle" type="text" disabled class="form-control" placeholder="Company Name">
+			<input id="companyNameEditEle" type="text" disabled class="form-control" placeholder="Farm Name & Address">
 			<i class="fa fa-edit" style="font-size: 20px;color: black;width:5%" onclick="enableElement('companyNameEditEle')"></i>
 			</div>
 			<div style="color:black;text-align: left"><label>Mobile No.</label></div>
@@ -23,14 +23,14 @@
 			<input id="mobNoEditEle" type="text" disabled class="form-control" placeholder="Mobile No.">
 			<i class="fa fa-edit" style="font-size: 20px;color: black;width:5%" onclick="enableElement('mobNoEditEle')"></i>
 			</div>
-			<div style="color:black;text-align: left"><label>GST No.</label></div>
+			<div style="color:black;text-align: left"><label>Email</label></div>
 			<div style="display: inline-flex;width: 100%">
-			<input id="gstNoEditEle" type="text" disabled class="form-control" placeholder="GST No.">
-			<i class="fa fa-edit" style="font-size: 20px;color: black;width:5%" onclick="enableElement('gstNoEditEle')"></i>
+			<input id="emailEditEle" type="text" disabled class="form-control" placeholder="Email ID">
+			<i class="fa fa-edit" style="font-size: 20px;color: black;width:5%" onclick="enableElement('emailEditEle')"></i>
 			</div>
 			<input id="updateProfileBtn" disabled class="btn btn-success" type="button" style="margin: 20px" onclick="confirmEdit()" value="Save"/>
 		</form>
-		<div id="errorMsg" style="color:red;font-size:20px;padding-left:20px"></div>
+		<div id="errorMsgEdit" style="color:red;font-size:20px;padding-left:20px"></div>
 </div>
 <div class="col-xl-4 col-lg-4 col-md-2"></div>
 </div>
@@ -40,16 +40,26 @@ function enableElement(element){
 	$("#updateProfileBtn").attr("disabled",false);
 }
 function confirmEdit(){
+	debugger;
 	var obj = new Object();
 	obj.firstName=$("#firstNameEditEle").val();
 	obj.lastName=$("#lastNameEditEle").val();
 	if(obj.firstName==""){
-		$("#errorMsg").html("Please provide First Name");
+		$("#errorMsgEdit").html("Please provide First Name");
+		$("#errorMsgEdit").slideDown(1000);
+		setTimeout(function(){ $("#errorMsgEdit").slideUp(1000); }, 3000);	
 		return;
 	}
 	obj.companyName=$("#companyNameEditEle").val();
 	obj.mobileNo=$("#mobNoEditEle").val();
-	obj.gstNo=$("#gstNoEditEle").val();
+	var regex="^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$";
+	if($("#emailEditEle").val().match(regex) == null){
+		$("#errorMsgEdit").html("Invalid email ID");
+		$("#errorMsgEdit").slideDown(1000);
+		setTimeout(function(){ $("#errorMsgEdit").slideUp(1000); }, 3000);
+		return;
+	}
+	obj.email=$("#emailEditEle").val();
 	$.ajax({
 		url:"updateProfile",
 		data:JSON.stringify(obj),

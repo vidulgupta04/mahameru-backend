@@ -53,3 +53,5 @@ Exception Message handling
 
 
 Logistics Handling
+
+Filters on the basis of pre-result filtered
