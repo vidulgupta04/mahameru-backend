@@ -29,9 +29,9 @@ public class ProductHandlingController {
 	
 	@SuppressWarnings({ "unchecked", "rawtypes" })
 	@PostMapping("/addProduct")
-	public ResponseEntity addProductDetails(@RequestBody @Valid ProductDetailsDTO productDetailsDTO) {
+	public ResponseEntity addProductDetails(HttpServletRequest request,@RequestBody @Valid ProductDetailsDTO productDetailsDTO) {
 		try {
-			productService.addProductDetails(productDetailsDTO);
+			productService.addProductDetails(request,productDetailsDTO);
 			return new ResponseEntity<HttpStatus>(HttpStatus.OK);
 		}catch(Exception e) {
 			System.out.println("--------------------------------------------------------");

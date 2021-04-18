@@ -1,4 +1,4 @@
-<div id="blackDrop" style="position: absolute;top:0px;background: #00000090;height: 1000;width: 100%;z-index: 91;display: none;">
+<div id="blackDrop" style="position: absolute;top:0px;background: #00000090;height: 1400;width: 100%;z-index: 91;display: none;">
 	<div style="width: 100%;float: right;" onclick="closeBlackDrop()"><i class="fa fa-times" style="font-size: 40px;color: white;float: right;"></i></div>
 	<div class="row" style="position: relative;top: 20px;margin: auto;background: white;border-radius: 5px;width:80%">
 	<div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" style="text-align: center;height: 350px;overflow: auto">
@@ -34,6 +34,46 @@
 			</div>
 			<input id="initiatReg" class="btn btn-success" type="button" style="margin: 20px" onclick="registerUser()" value="Register"/>
 		</form>
+		<form id="filterForm" style="display: none;margin-bottom: 0px">
+		<h2 style="color:black">Filters</h2>
+			<div style="color:black;text-align: left"><label>Crop Name</label></div>
+			<input id="filterCropNameEle" type="text" class="form-control" placeholder="Crop Name">
+			<div style="color:black;text-align: left"><label>Pin Code</label></div>
+			<input id="filterPincodeEle" type="text" class="form-control" placeholder="Pin Code">
+			<input id="applyFilterEle" class="btn btn-success" type="button" style="margin: 20px" onclick="registerUser()" value="Filter"/>
+		</form>
+		<form id="addCropForm" style="display: none;margin-bottom: 0px">
+		<h2 style="color:black">Add Your Crop</h2>
+			<div style="color:black;text-align: left"><label>Crop Name</label></div>
+			<input id="addCropNameEle" type="text" class="form-control" placeholder="Crop Name">
+			<div style="color:black;text-align: left"><label>Description</label></div>
+			<textarea id="addCropDescEle" class="form-control" placeholder="A little info about your crop..."></textarea>
+			<div style="color:black;text-align: left"><label>Colored Crop</label></div>
+			<select id="addCropColorSpecsEle" class="form-control">
+				<option hidden='true' selected>Select</option>
+				<option value="Yes">Yes</option>
+				<option value="No">No</option>
+			</select>
+			<div style="color:black;text-align: left"><label>Color</label></div>
+			<input id="addCropColorEle" type="text" class="form-control" placeholder="Color">
+			<div style="color:black;text-align: left"><label>*Please specify colored crop</label></div>
+			<div style="color:black;text-align: left"><label>Farm Name/Address</label></div>
+			<input id="addCropAddressEle" type="text" class="form-control" placeholder="Farm Name & Address">
+			<div style="color:black;text-align: left"><label>State</label></div>
+			<input id="addCropStateEle" type="tel" class="form-control" placeholder="State/District">
+			<div style="color:black;text-align: left"><label>Pin Code</label></div>
+			<input id="addCropPinCodeEle" type="tel" class="form-control" placeholder="Pin Code">
+			<div style="color:black;text-align: left"><label>Size of Field</label></div>
+			<input id="addCropSizeEle" type="text" class="form-control" placeholder="Field Size">
+			<div style="color:black;text-align: left"><label>*Please specify with unit in acres or bigah</label></div>
+			<div style="color:black;text-align: left"><label>Poly-housed?</label></div>
+			<select id="addCropGrowSpecsEle" class="form-control">
+			<option hidden='true' selected>Select</option>
+				<option value="Yes">Yes</option>
+				<option value="No">No</option>
+			</select>
+			<input id="addCropButton" class="btn btn-success" type="button" style="margin: 20px" onclick="completeRegisteration()" value="Add Crop"/>
+		</form>
 		<div id="errorMsg" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none"></div>
 		<div id="my-signin2" style="margin:0px 20px;display: inline-flex;"></div>
 	</div>
@@ -47,11 +87,31 @@ function openBlackDropForLogin(){
 	$("#blackDrop").show();
 	$("#loginForm").show();
 	$("#registerForm").hide();
+	$("#filterForm").hide();
+	$("#addCropForm").hide();
 }
 function openBlackDropForRegister(){
 	$("#blackDrop").show();
 	$("#registerForm").show();
 	$("#loginForm").hide();
+	$("#filterForm").hide();
+	$("#addCropForm").hide();
+}
+function openBlackDropForFilter(){
+	$("#blackDrop").show();
+	$("#registerForm").hide();
+	$("#loginForm").hide();
+	$("#filterForm").show();
+	$("#my-signin2").hide();
+	$("#addCropForm").hide();
+}
+function openBlackDropForAddCrop(){
+	$("#blackDrop").show();
+	$("#registerForm").hide();
+	$("#loginForm").hide();
+	$("#filterForm").hide();
+	$("#my-signin2").hide();
+	$("#addCropForm").show();
 }
 function closeBlackDrop(){
 	$("#blackDrop").hide();
