@@ -54,5 +54,22 @@ public class ProductDetailsMapper {
 		return products;
 		
 	}
+	public static List<ProductDetailsDTO> productEntityToDtoListMapper(List<Product> productList) {
+		List<ProductDetailsDTO> products = new ArrayList<>();
+		if(!ObjectUtils.isEmpty(productList)) {
+			for(Product productEntity : productList) {
+				ProductDetailsDTO product = new ProductDetailsDTO();
+				product.set_id(productEntity.get_id());
+				product.setTitle(productEntity.getTitle());
+				product.setDescription(productEntity.getDescription());
+				product.setQuantity(productEntity.getQuantity());
+				product.setPrice(productEntity.getPrice());
+				product.setCategoryDetails(productEntity.getCategoryDetails());
+				products.add(product);
+			}
+		}
+		return products;
+		
+	}
 }
 

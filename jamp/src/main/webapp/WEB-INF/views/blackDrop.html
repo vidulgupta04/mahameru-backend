@@ -8,6 +8,7 @@
 			<input id="userNameLoginEle" type="text" class="form-control" placeholder="Username">
 			<div style="color:black;text-align: left"><label>Password</label></div>
 			<input id="passWordLoginEle" type="password" class="form-control" placeholder="password">
+			<div id="errorMsgLogin" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none"></div>
 			<div style="display: inline-flex;">
 			<button class="btn btn-success" style="margin: 20px" onclick="loginUser()">Login</button>
 			<!-- <div id="my-signin2" style="margin: 20px"></div> -->
@@ -20,18 +21,19 @@
 			<div style="color:black;text-align: left"><label>Password</label></div>
 			<input id="passWordRegEle" type="password" required class="form-control" placeholder="password">
 			<div id="formComp" style="display: none">
-			<div style="color:black;text-align: left"><label>First Name</label></div>
-			<input id="firstNameRegEle" type="text" required class="form-control" placeholder="First Name">
-			<div style="color:black;text-align: left"><label>Last Name</label></div>
-			<input id="lastNameRegEle" type="text" class="form-control" placeholder="Last Name">
+			<div style="color:black;text-align: left"><label>Farmer Name</label></div>
+			<input id="firstNameRegEle" type="text" required class="form-control" placeholder="Farmer Name">
+			<!-- <div style="color:black;text-align: left"><label>Last Name</label></div>
+			<input id="lastNameRegEle" type="text" class="form-control" placeholder="Last Name"> -->
 			<div style="color:black;text-align: left"><label>Farm Name/Address</label></div>
 			<input id="companyNameRegEle" type="text" class="form-control" placeholder="Farm Name & Address">
 			<div style="color:black;text-align: left"><label>Mobile No.</label></div>
 			<input id="mobNoRegEle" type="tel" class="form-control" required placeholder="Mobile No.">
 			<div style="color:black;text-align: left"><label>Email ID</label></div>
 			<input id="emailRegEle" type="text" class="form-control" required placeholder="Email ID">
-			<input id="completeReg" class="btn btn-success" type="button" style="margin: 20px" onclick="completeRegisteration()" value="Register"/>
 			</div>
+			<div id="errorMsgReg" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none"></div>
+			<input id="completeReg" class="btn btn-success" type="button" style="margin: 20px;display: none" onclick="completeRegisteration()" value="Register"/>
 			<input id="initiatReg" class="btn btn-success" type="button" style="margin: 20px" onclick="registerUser()" value="Register"/>
 		</form>
 		<form id="filterForm" style="display: none;margin-bottom: 0px">
@@ -40,6 +42,7 @@
 			<input id="filterCropNameEle" type="text" class="form-control" placeholder="Crop Name">
 			<div style="color:black;text-align: left"><label>Pin Code</label></div>
 			<input id="filterPincodeEle" type="text" class="form-control" placeholder="Pin Code">
+			<div id="errorMsgFilter" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none"></div>
 			<input id="applyFilterEle" class="btn btn-success" type="button" style="margin: 20px" onclick="registerUser()" value="Filter"/>
 		</form>
 		<form id="addCropForm" style="display: none;margin-bottom: 0px">
@@ -65,16 +68,16 @@
 			<input id="addCropPinCodeEle" type="tel" class="form-control" placeholder="Pin Code">
 			<div style="color:black;text-align: left"><label>Size of Field</label></div>
 			<input id="addCropSizeEle" type="text" class="form-control" placeholder="Field Size">
-			<div style="color:black;text-align: left"><label>*Please specify with unit in acres or bigah</label></div>
+			<div style="color:black;text-align: left"><label>*Please specify with unit in Sq. Ft.</label></div>
 			<div style="color:black;text-align: left"><label>Poly-housed?</label></div>
 			<select id="addCropGrowSpecsEle" class="form-control">
 			<option hidden='true' selected>Select</option>
 				<option value="Yes">Yes</option>
 				<option value="No">No</option>
 			</select>
-			<input id="addCropButton" class="btn btn-success" type="button" style="margin: 20px" onclick="completeRegisteration()" value="Add Crop"/>
+			<div id="errorMsgProd" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none"></div>
+			<input id="addCropButton" class="btn btn-success" type="button" style="margin: 20px" onclick="addProduct()" value="Add Crop"/>
 		</form>
-		<div id="errorMsg" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none"></div>
 		<div id="my-signin2" style="margin:0px 20px;display: inline-flex;"></div>
 	</div>
 	<div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" style="padding:15px">
@@ -121,6 +124,12 @@ function loginUser(googleAccount,registerLogin,userName,password){
 	if(googleAccount==null && registerLogin==null){
 		obj.username=$("#userNameLoginEle").val();
 		obj.password=$("#passWordLoginEle").val();
+		if(obj.username == "" || obj.password==""){
+			$("#errorMsgLogin").html("Please provide all inputs");
+			$("#errorMsgLogin").slideDown(1000);
+			setTimeout(function(){ $("#errorMsgLogin").slideUp(1000); }, 3000);
+			return;
+		}
 	}else if(googleAccount==null && registerLogin){
 		obj.username=userName;
 		obj.password=password;
@@ -149,6 +158,7 @@ function loginUser(googleAccount,registerLogin,userName,password){
 			$("#userProfile").css("display","inline-flex");
 			$("#userProfile").html(content);
 			$("#blackDrop").hide();
+			$("#addBtn").show();
 		},
 		error:function(xhr,data){
 			debugger;
@@ -161,18 +171,19 @@ function registerUser(){
 	obj.username=$("#userNameRegEle").val();
 	obj.password=$("#passWordRegEle").val();
 	if(obj.username==""||obj.password==""){
-		$("#errorMsg").html("Please provide all inputs");
-		$("#errorMsg").slideDown(1000);
-		setTimeout(function(){ $("#errorMsg").slideUp(1000); }, 3000);
+		$("#errorMsgReg").html("Please provide all inputs");
+		$("#errorMsgReg").slideDown(1000);
+		setTimeout(function(){ $("#errorMsgReg").slideUp(1000); }, 3000);
 		return;
 	}
 	if(verifyUserName(obj.username)){
 		$("#formComp").slideDown(1000);
 		$("#initiatReg").hide();
+		$("#completeReg").show();
 	}else{
-		$("#errorMsg").html("Username already taken");
-		$("#errorMsg").slideDown(1000);
-		setTimeout(function(){ $("#errorMsg").slideUp(1000); }, 3000);
+		$("#errorMsgReg").html("Username already taken");
+		$("#errorMsgReg").slideDown(1000);
+		setTimeout(function(){ $("#errorMsgReg").slideUp(1000); }, 3000);
 	}
 	
 }
@@ -199,26 +210,26 @@ function completeRegisteration(googleAccount){
 		obj.username=$("#userNameRegEle").val();
 		obj.password=$("#passWordRegEle").val();
 		if($("#firstNameRegEle").val()==""){
-			$("#errorMsg").html("Please provide first name");
-			$("#errorMsg").slideDown(1000);
-			setTimeout(function(){ $("#errorMsg").slideUp(1000); }, 3000);
+			$("#errorMsgReg").html("Please provide first name");
+			$("#errorMsgReg").slideDown(1000);
+			setTimeout(function(){ $("#errorMsgReg").slideUp(1000); }, 3000);
 			return;
 		}
 		obj.firstName=$("#firstNameRegEle").val();
 		obj.lastName=$("#lastNameRegEle").val();
 		obj.companyName=$("#companyNameRegEle").val();
 		if(!$("#mobNoRegEle").intlTelInput("isValidNumber")){
-			$("#errorMsg").html("Invalid mobile number");
-			$("#errorMsg").slideDown(1000);
-			setTimeout(function(){ $("#errorMsg").slideUp(1000); }, 3000);
+			$("#errorMsgReg").html("Invalid mobile number");
+			$("#errorMsgReg").slideDown(1000);
+			setTimeout(function(){ $("#errorMsgReg").slideUp(1000); }, 3000);
 			return;
 		}
 		obj.mobileNo=$("#mobNoRegEle").intlTelInput("getNumber");
 		var regex="^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$";
 		if($("#emailRegEle").val().match(regex) == null){
-			$("#errorMsg").html("Invalid email ID");
-			$("#errorMsg").slideDown(1000);
-			setTimeout(function(){ $("#errorMsg").slideUp(1000); }, 3000);
+			$("#errorMsgReg").html("Invalid email ID");
+			$("#errorMsgReg").slideDown(1000);
+			setTimeout(function(){ $("#errorMsgReg").slideUp(1000); }, 3000);
 			return;
 		}
 		obj.email=$("#emailRegEle").val();
@@ -245,6 +256,72 @@ function completeRegisteration(googleAccount){
 			}else{
 				loginUser(googleAccount);
 			}
+		},
+		error:function(xhr,data){
+			debugger;
+		}
+	})
+}
+
+function addProduct(){
+	if($("#addCropNameEle").val()==""){
+		$("#errorMsgProd").html("Please provide name of crop");
+		$("#errorMsgProd").slideDown(1000);
+		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
+		return;
+	}
+	if($("#addCropColorSpecsEle").val()=="Select"){
+		$("#errorMsgProd").html("Please select color of crop, or select No");
+		$("#errorMsgProd").slideDown(1000);
+		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
+		return;
+	}
+	if($("#addCropColorSpecsEle").val()=="Yes" && $("#addCropColorEle").val()==""){
+		$("#errorMsgProd").html("Please provide color of the crop, or select No in colored crop");
+		$("#errorMsgProd").slideDown(1000);
+		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
+		return;
+	}
+	if($("#addCropPinCodeEle").val()==""){
+		$("#errorMsgProd").html("Please provide Pin code");
+		$("#errorMsgProd").slideDown(1000);
+		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
+		return;
+	}
+	if($("#addCropSizeEle").val()==""){
+		$("#errorMsgProd").html("Please provide size of the field");
+		$("#errorMsgProd").slideDown(1000);
+		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
+		return;
+	}
+	if($("#addCropGrowSpecsEle").val()=="Select"){
+		$("#errorMsgProd").html("Please select whether using Polyhouse or not");
+		$("#errorMsgProd").slideDown(1000);
+		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
+		return;
+	}
+	var category = {
+			"Colored-Crop" : $("#addCropColorSpecsEle").val(),
+			"Color" : $("#addCropColorEle").val(),
+			"Farm-Address" : $("#addCropAddressEle").val(),
+			"State" : $("#addCropStateEle").val(),
+			"Pin-Code" : $("#addCropPinCodeEle").val(),
+			"Size" : $("#addCropSizeEle").val(),
+			"Poly-House" : $("#addCropGrowSpecsEle").val()
+	}
+	var obj = new Object;
+	obj.title=$("#addCropNameEle").val();
+	obj.description=$("#addCropDescEle").val();
+	obj.categoryDetails=category;
+	$.ajax({
+		async:false,
+		data:JSON.stringify(obj),
+		url:"addProduct",
+		method:"POST",
+		contentType:"application/json",
+		success:function(data){
+			$("#blackDrop").hide();
+			window.location.reload();
 		},
 		error:function(xhr,data){
 			debugger;
@@ -280,7 +357,7 @@ function onSuccess(googleUser) {
   $("#mobNoRegEle").intlTelInput({
       allowDropdown:true,
       autoHideDialCode:true,
-      initialCountry:"AE",
+      initialCountry:"IN",
       preferredCountries: ["ae","in"],
       separateDialCode:true
     });

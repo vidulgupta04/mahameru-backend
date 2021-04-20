@@ -15,6 +15,7 @@ public class Product {
 	private String description;
 	private int quantity;
 	private float price;
+	private long submitDate;
 	public String get_id() {
 		return _id;
 	}
@@ -51,5 +52,10 @@ public class Product {
 	public void setCategoryDetails(Map<String, Object> categoryDetails) {
 		this.categoryDetails = categoryDetails;
 	}
-	
+	public long getSubmitDate() {
+		return submitDate;
+	}
+	public void setSubmitDate(long submitDate) {
+		this.submitDate = submitDate;
+	}
 }

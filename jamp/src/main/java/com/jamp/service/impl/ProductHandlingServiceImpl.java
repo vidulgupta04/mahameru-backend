@@ -1,6 +1,7 @@
 package com.jamp.service.impl;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -12,6 +13,7 @@ import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
 
 import com.jamp.dto.CartDetailsDTO;
@@ -36,11 +38,9 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 	@Autowired
 	ProductDetailsRepository productDetailsRepo;
 	
+	@Transactional
 	@Override
 	public void addProductDetails(HttpServletRequest request,ProductDetailsDTO productDetailsDTO) throws Exception {
-		Product newProduct = new Product();
-		newProduct = ProductDetailsMapper.productDtoToEntityMapper(productDetailsDTO);
-		productDetailsRepo.save(newProduct);
 		String userId = null;
 		User userDetails = null;
 		if (ObjectUtils.isEmpty(request.getCookies())) {
@@ -51,6 +51,10 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 				userId = registrationService.getUserId(request);
 			}
 		}
+		Product newProduct = new Product();
+		newProduct = ProductDetailsMapper.productDtoToEntityMapper(productDetailsDTO);
+		newProduct.setSubmitDate(new Date().getTime());
+		productDetailsRepo.save(newProduct);
 		Optional<User> user = userRepo.findById(userId);
 		if (user.isPresent()) {
 			userDetails = user.get();
@@ -96,6 +100,38 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 			}
 		}
 		
+	}
+
+	@Override
+	public List<ProductDetailsDTO> getAllProducts(HttpServletRequest request) throws Exception {
+		String userId = "";
+		User userDetails = null;
+		List<ProductDetailsDTO> listOfProducts = new ArrayList<ProductDetailsDTO>();
+		List<Product> listOfProductEntity = new ArrayList<Product>();
+		List<String> productIdList = new ArrayList<String>();
+		if (!ObjectUtils.isEmpty(request.getCookies())) {
+			for (Cookie cookie : request.getCookies()) {
+				if (cookie.getName().equals("User-Auth")) {
+					userId = registrationService.getUserId(request);
+				}
+			}	
+		}
+		Optional<User> user = userRepo.findById(userId);
+		if (user.isPresent()) {
+			userDetails = user.get();
+			Set<CartDetailsDTO> products = userDetails.getCart();
+			if(!products.isEmpty()) {
+				for(CartDetailsDTO product : products) {
+					productIdList.add(product.getProductID());
+				}
+				listOfProductEntity = productDetailsRepo.findBy_id(productIdList);
+				if(!listOfProductEntity.isEmpty()) {
+					listOfProducts.addAll(ProductDetailsMapper.productEntityToDtoListMapper(listOfProductEntity));
+				}
+			}
+		}
+		listOfProducts.addAll(ProductDetailsMapper.productEntityToDtoListMapper(productDetailsRepo.findAll()));
+		return listOfProducts;
 	}
 	
 	
