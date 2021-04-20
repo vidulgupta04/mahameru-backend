@@ -12,5 +12,5 @@ public interface ProductHandlingService {
 	public void addProductDetails(HttpServletRequest request,ProductDetailsDTO productDetailsDTO) throws Exception;
 	public ProductDetailsDTO getProductDetails(String title,int quantity);
 	public void increaseQuantity(Map<String, Integer> productDetails);
-	public List<ProductDetailsDTO> getAllProducts(HttpServletRequest request) throws Exception; 
+	public Map<String, Object> getAllProducts(HttpServletRequest request) throws Exception; 
 }

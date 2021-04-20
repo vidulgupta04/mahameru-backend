@@ -2,6 +2,7 @@ package com.jamp.service.impl;
 
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -12,6 +13,7 @@ import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
@@ -90,7 +92,7 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 			for(String productID : productDetails.keySet()) {
 				productIds.add(productID);
 			}
-			List<Product> listOfProducts = productDetailsRepo.findBy_id(productIds);
+			List<Product> listOfProducts = productDetailsRepo.findAllBy_idIn(productIds);
 			System.out.println("LIST :: "+listOfProducts);
 			if(!ObjectUtils.isEmpty(listOfProducts)) {
 				for(Product product : listOfProducts) {
@@ -103,9 +105,10 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 	}
 
 	@Override
-	public List<ProductDetailsDTO> getAllProducts(HttpServletRequest request) throws Exception {
+	public Map<String,Object> getAllProducts(HttpServletRequest request) throws Exception {
 		String userId = "";
 		User userDetails = null;
+		Map<String,Object> mapOfData = new HashMap<>();
 		List<ProductDetailsDTO> listOfProducts = new ArrayList<ProductDetailsDTO>();
 		List<Product> listOfProductEntity = new ArrayList<Product>();
 		List<String> productIdList = new ArrayList<String>();
@@ -124,14 +127,16 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 				for(CartDetailsDTO product : products) {
 					productIdList.add(product.getProductID());
 				}
-				listOfProductEntity = productDetailsRepo.findBy_id(productIdList);
+				listOfProductEntity = productDetailsRepo.findAllBy_idIn(productIdList);
 				if(!listOfProductEntity.isEmpty()) {
 					listOfProducts.addAll(ProductDetailsMapper.productEntityToDtoListMapper(listOfProductEntity));
 				}
 			}
 		}
-		listOfProducts.addAll(ProductDetailsMapper.productEntityToDtoListMapper(productDetailsRepo.findAll()));
-		return listOfProducts;
+		mapOfData.put("UserData", listOfProducts);
+		mapOfData.put("AllData", productDetailsRepo.findAll(PageRequest.of(0, 10)));
+		//listOfProducts.addAll(ProductDetailsMapper.productEntityToDtoListMapper(productDetailsRepo.findAll()));
+		return mapOfData;
 	}
 	
 	

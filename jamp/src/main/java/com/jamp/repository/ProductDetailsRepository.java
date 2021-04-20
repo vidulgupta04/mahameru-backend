@@ -8,5 +8,5 @@ import com.jamp.entity.Product;
 
 public interface ProductDetailsRepository extends MongoRepository<Product, String> {
 	public Product findByTitleAndQuantity(String title,int quantity);
-	List<Product> findBy_id(List<String> _id);
+	List<Product> findAllBy_idIn(List<String> _id);
 }

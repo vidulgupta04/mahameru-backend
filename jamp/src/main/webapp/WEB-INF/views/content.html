@@ -33,7 +33,6 @@ $(document).ready(function(){
 	if(document.cookie == ""){
 		$("#addBtn").hide();
 	}
-	var response;
 	$.ajax({
 		async:false,
 		url:"getAllProduct",
@@ -45,7 +44,6 @@ $(document).ready(function(){
 			debugger;
 		}
 	})
-	return response;
 	
 });
 function createCards(data){
@@ -53,10 +51,15 @@ function createCards(data){
 	if(data!=null || data!=""){
 		$("#upperCards").empty();
 		$("#lowerCards").empty();
-		for(var i = 0;i<data.length;i++){
-			content = '<div class="img-thumbnail" style="margin: 3px 10px;color:black"> <img src="resources/images/ad-2.jpg" style="height: 125px"> <div class="card">	<label>Crop Name : '+data[i].title+'</label>	<label>Size : '+data[i].categoryDetails.Size+'</label></div></div>';
+		if(data.UserData.length==0){
+			$("#upperCards").hide();	
+		}
+		for(var i = 0;i<data.UserData.length;i++){
+			content = '<div class="img-thumbnail" style="margin: 3px 10px;color:black"> <img src="resources/images/ad-2.jpg" style="height: 125px"> <div class="card">	<label>Crop Name : '+data.UserData[i].title+'</label>	<label>Size : '+data.UserData[i].categoryDetails.Size+'</label></div></div>';
 			$("#upperCards").append(content);
-			content = '<div class="row" style="width: 100%;margin:5px 0px;border: 1px solid #c7c6c6;"><div class="col-xl-3 col-lg-3 col-md-3 col-sm-1 col-xs-1"><img class="img-thumbnail" src="resources/images/ad-2.jpg" style="height :125px"></div><div class="col-xl-9 col-lg-9 col-md-9 col-sm-1 col-xs-1" style="color:black"><div class="card"><label>Crop Name : '+data[i].title+'</label><label>Size : '+data[i].categoryDetails.Size+'</label></div></div></div>';
+		}
+		for(var i=0;i<data.AllData.content.length;i++){
+			content = '<div class="row" style="width: 100%;margin:5px 0px;border: 1px solid #c7c6c6;"><div class="col-xl-3 col-lg-3 col-md-3 col-sm-1 col-xs-1"><img class="img-thumbnail" src="resources/images/ad-2.jpg" style="height :125px"></div><div class="col-xl-9 col-lg-9 col-md-9 col-sm-1 col-xs-1" style="color:black"><div class="card"><label>Crop Name : '+data.AllData.content[i].title+'</label><label>Size : '+data.AllData.content[i].categoryDetails.Size+'</label></div></div></div>';
 			$("#lowerCards").append(content);
 		}
 	}
