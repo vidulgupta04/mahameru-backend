@@ -40,7 +40,6 @@ function enableElement(element){
 	$("#updateProfileBtn").attr("disabled",false);
 }
 function confirmEdit(){
-	debugger;
 	var obj = new Object();
 	obj.firstName=$("#firstNameEditEle").val();
 	obj.lastName=$("#lastNameEditEle").val();
@@ -70,7 +69,8 @@ function confirmEdit(){
 			window.location.href="/"
 		},
 		error:function(xhr,data){
-			debugger;
+			window.alert("Profile details not updated. Please refresh and retry login. Or Contact Administrator.");
+			window.location.href="/";
 		}
 	})
 }

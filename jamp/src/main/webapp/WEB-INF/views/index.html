@@ -64,25 +64,12 @@ function showNavbar(){
 	}else{
 		$("#navbar").hide();	
 	}
-	//document.getElementById("navbar").style.display="block";
 }
 $(function(){
     $("#blackDropDiv").load("view/blackDrop.html"); 
     $("#headerDiv").load("view/header.html");
     $("#navbarDiv").load("view/navbar.html");
     $("#content").load("view/content.html");
-    /* $.ajax({
-		async:false,
-		url:"https://metals-api.com/api/latest?access_key=9t37yv8e229c2d4q0a0bdt4en0xfb9dei3n3e9f0d01hdmu9txz9z2d2b3g7",
-		method:"GET",
-		datatype:"jsonp",
-		success:function(data){
-			debugger;
-		},
-		error:function(xhr,data){
-			debugger;
-		}
-	}) */
 });
 $(document).click(function() {
     var container = $("#navbar");

@@ -45,7 +45,7 @@ $(document).ready(function(){
 			}
 		},
 		error:function(xhr,data){
-			//debugger;
+			window.alert("Please Login");
 		}
 	})
 });
@@ -64,7 +64,8 @@ function editProfile(){
 			$("#emailEditEle").val(data.email);
 		},
 		error:function(xhr,data){
-			debugger;
+			window.alert("Profile details not found. Please refresh and retry login. Or Contact Administrator.");
+			window.location.href="/";
 		}
 	})
 }
