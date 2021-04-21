@@ -45,10 +45,11 @@
 			<div id="errorMsgFilter" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none"></div>
 			<input id="applyFilterEle" class="btn btn-success" type="button" style="margin: 20px" onclick="registerUser()" value="Filter"/>
 		</form>
-		<form id="addCropForm" style="display: none;margin-bottom: 0px">
+		<form id="addCropForm" style="display: none;margin-bottom: 0px" autocomplete="off">
 		<h2 style="color:black">Add Your Crop</h2>
 			<div style="color:black;text-align: left"><label>Crop Name</label></div>
-			<input id="addCropNameEle" type="text" class="form-control" placeholder="Crop Name">
+			<input id="addCropNameEle" type="text" class="form-control" placeholder="Crop Name" list="cropName" oninput="populateDataList()">
+			<datalist id="cropName"></datalist>
 			<div style="color:black;text-align: left"><label>Description</label></div>
 			<textarea id="addCropDescEle" class="form-control" placeholder="A little info about your crop..."></textarea>
 			<div style="color:black;text-align: left"><label>Colored Crop</label></div>
@@ -75,6 +76,10 @@
 				<option value="Yes">Yes</option>
 				<option value="No">No</option>
 			</select>
+			<div style="color:black;text-align: left"><label>Date of Sowing</label></div>
+			<input id="addCropSowDateEle" type="date" class="form-control">
+			<div style="color:black;text-align: left"><label>Date of Harvesting</label></div>
+			<input id="addCropHarvestDateEle" type="date" class="form-control">
 			<div id="errorMsgProd" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none"></div>
 			<input id="addCropButton" class="btn btn-success" type="button" style="margin: 20px" onclick="addProduct()" value="Add Crop"/>
 		</form>
@@ -300,6 +305,12 @@ function addProduct(){
 		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
 		return;
 	}
+	if($("#addCropSowDateEle").val()==""){
+		$("#errorMsgProd").html("Please provide an approx. sowing date");
+		$("#errorMsgProd").slideDown(1000);
+		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
+		return;
+	}
 	var category = {
 			"Colored-Crop" : $("#addCropColorSpecsEle").val(),
 			"Color" : $("#addCropColorEle").val(),
@@ -307,13 +318,15 @@ function addProduct(){
 			"State" : $("#addCropStateEle").val(),
 			"Pin-Code" : $("#addCropPinCodeEle").val(),
 			"Size" : $("#addCropSizeEle").val(),
-			"Poly-House" : $("#addCropGrowSpecsEle").val()
+			"Poly-House" : $("#addCropGrowSpecsEle").val(),
+			"Sowing" : $("#addCropSowDateEle").val(),
+			"Harvesting" : $("#addCropHarvestDateEle").val()
 	}
 	var obj = new Object;
 	obj.title=$("#addCropNameEle").val();
 	obj.description=$("#addCropDescEle").val();
 	obj.categoryDetails=category;
-	$.ajax({
+	 $.ajax({
 		async:false,
 		data:JSON.stringify(obj),
 		url:"addProduct",
@@ -326,9 +339,17 @@ function addProduct(){
 		error:function(xhr,data){
 			debugger;
 		}
-	})
+	}) 
 }
-
+var populated = false;
+function populateDataList(){
+	if(!populated){
+		for(var i = 0;i<cropNames.length;i++){
+			$("#cropName").append('<option value='+cropNames[i]+'></option>');
+		}
+		populated=true;
+	}
+}
 function onSuccess(googleUser) {
 	var googleAccount=googleUser;
 	googleUser.disconnect();

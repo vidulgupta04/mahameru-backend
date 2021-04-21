@@ -39,6 +39,8 @@ $(document).ready(function(){
 		method:"GET",
 		success:function(data){
 			createCards(data);
+			cropNames=data.cropNames;
+			//createDataList(data);
 		},
 		error:function(xhr,data){
 			debugger;
@@ -48,7 +50,7 @@ $(document).ready(function(){
 });
 function createCards(data){
 	var content;
-	if(data!=null || data!=""){
+	if(data!=null && data!=""){
 		$("#upperCards").empty();
 		$("#lowerCards").empty();
 		if(data.UserData.length==0){
@@ -65,5 +67,14 @@ function createCards(data){
 	}
 	
 	
+}
+
+function createDataList(data){
+	if(data!=null && data!=""){
+		cropNames=data;
+		for(var i = 0;i<data.cropNames.length;i++){
+			$("#cropName").append('<option value='+data.cropNames[i]+'></option>');
+		}
+	}
 }
 </script>

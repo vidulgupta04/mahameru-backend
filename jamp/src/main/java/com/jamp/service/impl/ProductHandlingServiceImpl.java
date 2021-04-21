@@ -27,6 +27,7 @@ import com.jamp.repository.ProductDetailsRepository;
 import com.jamp.repository.UserRepository;
 import com.jamp.service.ProductHandlingService;
 import com.jamp.service.RegistrationService;
+import com.jamp.utility.CacheUtility;
 
 @Service
 public class ProductHandlingServiceImpl implements ProductHandlingService{
@@ -39,6 +40,9 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 	
 	@Autowired
 	ProductDetailsRepository productDetailsRepo;
+	
+	@Autowired
+	CacheUtility cacheUtil;
 	
 	@Transactional
 	@Override
@@ -104,6 +108,7 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 		
 	}
 
+	@SuppressWarnings("static-access")
 	@Override
 	public Map<String,Object> getAllProducts(HttpServletRequest request) throws Exception {
 		String userId = "";
@@ -135,6 +140,7 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 		}
 		mapOfData.put("UserData", listOfProducts);
 		mapOfData.put("AllData", productDetailsRepo.findAll(PageRequest.of(0, 10)));
+		mapOfData.put("cropNames",cacheUtil.getCropNames());
 		//listOfProducts.addAll(ProductDetailsMapper.productEntityToDtoListMapper(productDetailsRepo.findAll()));
 		return mapOfData;
 	}

@@ -7,3 +7,4 @@ jamp/target/classes/com/jamp/mapper/UserProfileMapper.class
 jamp/target/classes/com/jamp/entity/Profile.class
 jamp/target/classes/com/jamp/dto/UserProfileDTO.class
 jamp/target/classes/com/jamp/dto/RegistrationProfileDTO.class
+*.class
