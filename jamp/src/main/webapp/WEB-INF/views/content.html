@@ -1,5 +1,5 @@
 <div style="width:100%;height:100%;background: black">
-<div id="upperCards" class="row" style="width: 100%;height: 220px;background:  linear-gradient(0deg, rgb(34 195 69) 0%, rgb(45 253 176) 100%);box-shadow: inset 1px 1px 20px grey;margin:0px;flex-direction: column;overflow: auto;padding-top: 10px">
+<div id="upperCards" class="row" style="text-align:center; width: 100%;height: 250px;background:  linear-gradient(0deg, rgb(34 195 69) 0%, rgb(45 253 176) 100%);box-shadow: inset 1px 1px 20px grey;margin:0px;flex-direction: column;overflow: auto;padding-top: 10px">
 <div class="img-thumbnail" style="margin: 3px 10px;color:black">
 	<img src="resources/images/ad-2.jpg" style="height: 125px">
 	<div class="card">
@@ -8,12 +8,12 @@
 	</div>
 </div>
 </div>
-<div style="width:100%;height:800px;background: white;margin:0px">
+<div style="width:100%;height:800px;background: white;margin:0px;text-align:center;">
 <div class="row card" style="width: 100%;height:50px;margin:0px;align-items: center;">
 <input class="btn-primary main-btn" type="button" value="Filter" onclick="openBlackDropForFilter()"/>
 <input id="addBtn" class="btn-success main-btn" type="button" value="Add Crop" onclick="openBlackDropForAddCrop()"/>
 </div>
-<div id="lowerCards">
+<div id="lowerCards" style="padding-bottom: 50px">
 <div class="row" style="width: 100%;margin:5px 0px;border: 1px solid #c7c6c6;">
 <div class="col-xl-3 col-lg-3 col-md-3 col-sm-1 col-xs-1">
 	<img class="img-thumbnail" src="resources/images/ad-2.jpg" style="height :125px">
@@ -57,11 +57,15 @@ function createCards(data){
 			$("#upperCards").hide();	
 		}
 		for(var i = 0;i<data.UserData.length;i++){
-			content = '<div class="img-thumbnail" style="margin: 3px 10px;color:black"> <img src="resources/images/ad-2.jpg" style="height: 125px"> <div class="card">	<label>Crop Name : '+data.UserData[i].title+'</label>	<label>Size : '+data.UserData[i].categoryDetails.Size+'</label></div></div>';
+			var img = getCropImage(data.UserData[i]);
+			content = '<div class="img-thumbnail" style="margin: 3px 10px;color:black">';
+			content += '<div style="height: 16px;width: 100%;background: #c7b1b1a6;color: black;font-size: smaller;line-height: 16px;margin-bottom:2px">Sowing : '+new Date(data.UserData[i].categoryDetails.Sowing).toDateString()+'</div>';
+			content += '<img src='+img+' style="width:160px;height: 125px" onerror=this.src="resources/images/ad-2.jpg"> <div class="card" style="margin-top: 15px;">	<label>Crop Name : '+data.UserData[i].title+'</label>	<label>Size : '+data.UserData[i].categoryDetails.Size+'</label></div></div>';
 			$("#upperCards").append(content);
 		}
 		for(var i=0;i<data.AllData.content.length;i++){
-			content = '<div class="row" style="width: 100%;margin:5px 0px;border: 1px solid #c7c6c6;"><div class="col-xl-3 col-lg-3 col-md-3 col-sm-1 col-xs-1"><img class="img-thumbnail" src="resources/images/ad-2.jpg" style="height :125px"></div><div class="col-xl-9 col-lg-9 col-md-9 col-sm-1 col-xs-1" style="color:black"><div class="card"><label>Crop Name : '+data.AllData.content[i].title+'</label><label>Size : '+data.AllData.content[i].categoryDetails.Size+'</label></div></div></div>';
+			var img = getCropImage(data.AllData.content[i]);
+			content = '<div class="row" style="width: 100%;margin:5px 0px;border: 1px solid #c7c6c6;"><div class="col-xl-3 col-lg-3 col-md-3 col-sm-1 col-xs-1"><img class="img-thumbnail" src='+img+' style="width:160px;height :125px" onerror=this.src="resources/images/ad-2.jpg"></div><div class="col-xl-9 col-lg-9 col-md-9 col-sm-1 col-xs-1" style="color:black"><div class="card"><label>Crop Name : '+data.AllData.content[i].title+'</label><label>Size : '+data.AllData.content[i].categoryDetails.Size+'</label></div></div></div>';
 			$("#lowerCards").append(content);
 		}
 	}
@@ -75,6 +79,12 @@ function createDataList(data){
 		for(var i = 0;i<data.cropNames.length;i++){
 			$("#cropName").append('<option value='+data.cropNames[i]+'></option>');
 		}
+	}
+}
+
+function getCropImage(data){
+	if(data.title != ""){
+		return "resources/images/"+data.title.toLowerCase()+".jpg";
 	}
 }
 </script>
