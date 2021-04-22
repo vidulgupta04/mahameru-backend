@@ -1,4 +1,4 @@
-<div id="blackDrop" style="position: absolute;top:0px;background: #00000090;height: 100%;width: 100%;z-index: 91;display: none;">
+<div id="blackDrop" style="position: absolute;top:0px;background: #00000090; width: 100%;z-index: 91;display: none;">
 	<div style="width: 100%;float: right;" onclick="closeBlackDrop()"><i class="fa fa-times" style="font-size: 40px;color: white;float: right;"></i></div>
 	<div class="row" style="position: relative;top: 20px;margin: auto;background: white;border-radius: 5px;width:80%">
 	<div id="advertisement" class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" style="padding:15px">
@@ -101,6 +101,8 @@ function openBlackDropForLogin(){
 	$("#filterForm").hide();
 	$("#addCropForm").hide();
 	$("#advertisement").show();
+	$("#navbar").hide();
+	$("#blackDrop").css("height",document.body.offsetHeight);
 	document.getElementById("loginForm").reset();
 }
 function openBlackDropForRegister(){
@@ -110,6 +112,8 @@ function openBlackDropForRegister(){
 	$("#filterForm").hide();
 	$("#addCropForm").hide();
 	$("#advertisement").show();
+	$("#navbar").hide();
+	$("#blackDrop").css("height",document.body.offsetHeight);
 	document.getElementById("registerForm").reset();
 }
 function openBlackDropForFilter(){
@@ -120,6 +124,8 @@ function openBlackDropForFilter(){
 	$("#my-signin2").hide();
 	$("#addCropForm").hide();
 	$("#advertisement").hide();
+	$("#navbar").hide();
+	$("#blackDrop").css("height",document.body.offsetHeight);
 	document.getElementById("filterForm").reset();
 }
 function openBlackDropForAddCrop(){
@@ -130,6 +136,8 @@ function openBlackDropForAddCrop(){
 	$("#my-signin2").hide();
 	$("#addCropForm").show();
 	$("#advertisement").hide();
+	$("#navbar").hide();
+	$("#blackDrop").css("height",document.body.offsetHeight);
 	document.getElementById("addCropForm").reset();
 }
 function closeBlackDrop(){
