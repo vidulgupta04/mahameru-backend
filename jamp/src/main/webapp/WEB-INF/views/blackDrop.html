@@ -1,4 +1,4 @@
-<div id="blackDrop" style="position: absolute;top:0px;background: #00000090;height: 1400;width: 100%;z-index: 91;display: none;">
+<div id="blackDrop" style="position: absolute;top:0px;background: #00000090;height: 100%;width: 100%;z-index: 91;display: none;">
 	<div style="width: 100%;float: right;" onclick="closeBlackDrop()"><i class="fa fa-times" style="font-size: 40px;color: white;float: right;"></i></div>
 	<div class="row" style="position: relative;top: 20px;margin: auto;background: white;border-radius: 5px;width:80%">
 	<div id="advertisement" class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" style="padding:15px">
@@ -44,7 +44,7 @@
 			<div style="color:black;text-align: left"><label>Crop Name</label></div>
 			<input id="filterCropNameEle" type="text" class="form-control" placeholder="Crop Name">
 			<div style="color:black;text-align: left"><label>Pin Code</label></div>
-			<input id="filterPincodeEle" type="text" class="form-control" placeholder="Pin Code">
+			<input id="filterPincodeEle" type="number" class="form-control" placeholder="Pin Code">
 			<div id="errorMsgFilter" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none"></div>
 			<input id="applyFilterEle" class="btn btn-success" type="button" style="margin: 20px" onclick="registerUser()" value="Filter"/>
 		</form>
@@ -69,10 +69,13 @@
 			<div style="color:black;text-align: left"><label>State</label></div>
 			<input id="addCropStateEle" type="tel" class="form-control" placeholder="State/District">
 			<div style="color:black;text-align: left"><label>Pin Code</label></div>
-			<input id="addCropPinCodeEle" type="tel" class="form-control" placeholder="Pin Code">
+			<input id="addCropPinCodeEle" type="number" class="form-control" placeholder="Pin Code">
 			<div style="color:black;text-align: left"><label>Size of Field</label></div>
-			<input id="addCropSizeEle" type="text" class="form-control" placeholder="Field Size">
-			<div style="color:black;text-align: left"><label>*Please specify with unit in Sq. Ft.</label></div>
+			<div style="width: 100%;display: flex;"><input id="addCropSizeEle" type="number" class="form-control" style="width:80%" placeholder="Field Size"><div style="color:black;text-align: center;width: 20%"><label>Sq. Ft.</label></div></div>
+			<div style="color:black;text-align: left"><label>*Please specify in units Sq. Ft.</label></div>
+			<div style="color:black;text-align: left"><label>Approx. Yield</label></div>
+			<div style="width: 100%;display: flex;"><input id="addCropYieldEle" type="number" class="form-control" style="width:80%" placeholder="Approx. Yield"><div style="color:black;text-align: center;width: 20%"><label>Kgs.</label></div></div>
+			<div style="color:black;text-align: left"><label>*Please specify in unit Kgs.</label></div>
 			<div style="color:black;text-align: left"><label>Poly-housed?</label></div>
 			<select id="addCropGrowSpecsEle" class="form-control">
 			<option hidden='true' selected>Select</option>
@@ -302,6 +305,14 @@ function addProduct(){
 		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
 		return;
 	}
+	var a = /(^[1-9][0-9]{5}$)/;  
+    if (!a.test($("#addCropPinCodeEle").val()))   
+    {  
+    	$("#errorMsgProd").html("Please provide valid Pin code");
+		$("#errorMsgProd").slideDown(1000);
+		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
+		return;
+    } 
 	if($("#addCropSizeEle").val()==""){
 		$("#errorMsgProd").html("Please provide size of the field");
 		$("#errorMsgProd").slideDown(1000);
@@ -320,6 +331,12 @@ function addProduct(){
 		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
 		return;
 	}
+	if($("#addCropYieldEle").val()==""){
+		$("#errorMsgProd").html("Please provide an approx. yield value");
+		$("#errorMsgProd").slideDown(1000);
+		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
+		return;
+	}
 	var category = {
 			"Colored-Crop" : $("#addCropColorSpecsEle").val(),
 			"Color" : $("#addCropColorEle").val(),
@@ -327,6 +344,7 @@ function addProduct(){
 			"State" : $("#addCropStateEle").val(),
 			"Pin-Code" : $("#addCropPinCodeEle").val(),
 			"Size" : $("#addCropSizeEle").val(),
+			"Yield": $("#addCropYieldEle").val(),
 			"Poly-House" : $("#addCropGrowSpecsEle").val(),
 			"Sowing" : $("#addCropSowDateEle").val(),
 			"Harvesting" : $("#addCropHarvestDateEle").val()

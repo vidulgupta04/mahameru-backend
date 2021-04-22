@@ -128,7 +128,7 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 		if (user.isPresent()) {
 			userDetails = user.get();
 			Set<CartDetailsDTO> products = userDetails.getCart();
-			if(!products.isEmpty()) {
+			if(products!=null && !products.isEmpty()) {
 				for(CartDetailsDTO product : products) {
 					productIdList.add(product.getProductID());
 				}
