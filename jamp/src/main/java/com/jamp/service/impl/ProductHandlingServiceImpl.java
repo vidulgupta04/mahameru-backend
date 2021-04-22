@@ -139,7 +139,7 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 			}
 		}
 		mapOfData.put("UserData", listOfProducts);
-		mapOfData.put("AllData", productDetailsRepo.findAll(PageRequest.of(0, 10)));
+		mapOfData.put("AllData", productDetailsRepo.findAll());
 		mapOfData.put("cropNames",cacheUtil.getCropNames());
 		//listOfProducts.addAll(ProductDetailsMapper.productEntityToDtoListMapper(productDetailsRepo.findAll()));
 		return mapOfData;

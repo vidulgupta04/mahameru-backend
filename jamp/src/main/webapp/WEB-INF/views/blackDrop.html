@@ -1,4 +1,4 @@
-<div id="blackDrop" style="position: absolute;top:0px;background: #00000090; width: 100%;z-index: 91;display: none;">
+<div id="blackDrop" style="position: absolute;top:0px;background: #00000090; width: 100%;z-index: 91;display: none;overflow: auto;">
 	<div style="width: 100%;float: right;" onclick="closeBlackDrop()"><i class="fa fa-times" style="font-size: 40px;color: white;float: right;"></i></div>
 	<div class="row" style="position: relative;top: 20px;margin: auto;background: white;border-radius: 5px;width:80%">
 	<div id="advertisement" class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" style="padding:15px">
@@ -54,12 +54,12 @@
 			<input id="addCropNameEle" type="text" class="form-control" placeholder="Crop Name" list="cropName" oninput="populateDataList()">
 			<datalist id="cropName"></datalist>
 			<div style="color:black;text-align: left"><label>Description</label></div>
-			<textarea id="addCropDescEle" class="form-control" placeholder="A little info about your crop..."></textarea>
+			<textarea id="addCropDescEle" class="form-control" placeholder="A little info about your crop..." maxlength="30"></textarea>
 			<div style="color:black;text-align: left"><label>Colored Crop</label></div>
 			<select id="addCropColorSpecsEle" class="form-control">
 				<option hidden='true' selected>Select</option>
-				<option value="Yes">Yes</option>
-				<option value="No">No</option>
+				<option value=true>Yes</option>
+				<option value=false>No</option>
 			</select>
 			<div style="color:black;text-align: left"><label>Color</label></div>
 			<input id="addCropColorEle" type="text" class="form-control" placeholder="Color">
@@ -67,20 +67,20 @@
 			<div style="color:black;text-align: left"><label>Farm Name/Address</label></div>
 			<input id="addCropAddressEle" type="text" class="form-control" placeholder="Farm Name & Address">
 			<div style="color:black;text-align: left"><label>State</label></div>
-			<input id="addCropStateEle" type="tel" class="form-control" placeholder="State/District">
+			<input id="addCropStateEle" type="text" class="form-control" placeholder="State/District">
 			<div style="color:black;text-align: left"><label>Pin Code</label></div>
-			<input id="addCropPinCodeEle" type="number" class="form-control" placeholder="Pin Code">
+			<input id="addCropPinCodeEle" type="tel" class="form-control" placeholder="Pin Code">
 			<div style="color:black;text-align: left"><label>Size of Field</label></div>
-			<div style="width: 100%;display: flex;"><input id="addCropSizeEle" type="number" class="form-control" style="width:80%" placeholder="Field Size"><div style="color:black;text-align: center;width: 20%"><label>Sq. Ft.</label></div></div>
+			<div style="width: 100%;display: flex;"><input id="addCropSizeEle" type="tel" class="form-control" style="width:80%" placeholder="Field Size"><div style="color:black;text-align: center;width: 20%"><label>Sq. Ft.</label></div></div>
 			<div style="color:black;text-align: left"><label>*Please specify in units Sq. Ft.</label></div>
 			<div style="color:black;text-align: left"><label>Approx. Yield</label></div>
-			<div style="width: 100%;display: flex;"><input id="addCropYieldEle" type="number" class="form-control" style="width:80%" placeholder="Approx. Yield"><div style="color:black;text-align: center;width: 20%"><label>Kgs.</label></div></div>
+			<div style="width: 100%;display: flex;"><input id="addCropYieldEle" type="tel" class="form-control" style="width:80%" placeholder="Approx. Yield"><div style="color:black;text-align: center;width: 20%"><label>Kgs.</label></div></div>
 			<div style="color:black;text-align: left"><label>*Please specify in unit Kgs.</label></div>
 			<div style="color:black;text-align: left"><label>Poly-housed?</label></div>
 			<select id="addCropGrowSpecsEle" class="form-control">
 			<option hidden='true' selected>Select</option>
-				<option value="Yes">Yes</option>
-				<option value="No">No</option>
+				<option value=true>Yes</option>
+				<option value=false>No</option>
 			</select>
 			<div style="color:black;text-align: left"><label>Date of Sowing</label></div>
 			<input id="addCropSowDateEle" type="date" class="form-control">
@@ -289,6 +289,7 @@ function completeRegisteration(googleAccount){
 }
 
 function addProduct(){
+	debugger;
 	if($("#addCropNameEle").val()==""){
 		$("#errorMsgProd").html("Please provide name of crop");
 		$("#errorMsgProd").slideDown(1000);
@@ -301,7 +302,7 @@ function addProduct(){
 		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
 		return;
 	}
-	if($("#addCropColorSpecsEle").val()=="Yes" && $("#addCropColorEle").val()==""){
+	if($("#addCropColorSpecsEle").val()=="true" && $("#addCropColorEle").val()==""){
 		$("#errorMsgProd").html("Please provide color of the crop, or select No in colored crop");
 		$("#errorMsgProd").slideDown(1000);
 		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
@@ -339,6 +340,12 @@ function addProduct(){
 		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
 		return;
 	}
+	if($("#addCropHarvestDateEle").val()==""){
+		$("#errorMsgProd").html("Please provide an approx. harvesting date");
+		$("#errorMsgProd").slideDown(1000);
+		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
+		return;
+	}
 	if($("#addCropYieldEle").val()==""){
 		$("#errorMsgProd").html("Please provide an approx. yield value");
 		$("#errorMsgProd").slideDown(1000);
@@ -346,16 +353,16 @@ function addProduct(){
 		return;
 	}
 	var category = {
-			"Colored-Crop" : $("#addCropColorSpecsEle").val(),
-			"Color" : $("#addCropColorEle").val(),
-			"Farm-Address" : $("#addCropAddressEle").val(),
-			"State" : $("#addCropStateEle").val(),
-			"Pin-Code" : $("#addCropPinCodeEle").val(),
-			"Size" : $("#addCropSizeEle").val(),
-			"Yield": $("#addCropYieldEle").val(),
-			"Poly-House" : $("#addCropGrowSpecsEle").val(),
-			"Sowing" : $("#addCropSowDateEle").val(),
-			"Harvesting" : $("#addCropHarvestDateEle").val()
+			"colored_crop" : $("#addCropColorSpecsEle").val(),
+			"color" : $("#addCropColorEle").val(),
+			"farm_address" : $("#addCropAddressEle").val(),
+			"state" : $("#addCropStateEle").val(),
+			"pin_code" : $("#addCropPinCodeEle").val(),
+			"size" : $("#addCropSizeEle").val(),
+			"yield": $("#addCropYieldEle").val(),
+			"poly_house" : $("#addCropGrowSpecsEle").val(),
+			"sowing" : $("#addCropSowDateEle").val(),
+			"harvesting" : $("#addCropHarvestDateEle").val()
 	}
 	var obj = new Object;
 	obj.title=$("#addCropNameEle").val();

@@ -59,13 +59,49 @@ function createCards(data){
 		for(var i = 0;i<data.UserData.length;i++){
 			var img = getCropImage(data.UserData[i]);
 			content = '<div class="img-thumbnail" style="margin: 3px 10px;color:black">';
-			content += '<div style="height: 16px;width: 100%;background: #c7b1b1a6;color: black;font-size: smaller;line-height: 16px;margin-bottom:2px">Sowing : '+new Date(data.UserData[i].categoryDetails.Sowing).toDateString()+'</div>';
-			content += '<img src='+img+' style="width:160px;height: 125px" onerror=this.src="resources/images/ad-2.jpg"> <div class="card" style="margin-top: 15px;">	<label>Crop Name : '+data.UserData[i].title+'</label>	<label>Size : '+data.UserData[i].categoryDetails.Size+'</label></div></div>';
+			if(data.UserData[i].categoryDetails.sowing!=null && data.UserData[i].categoryDetails.sowing!=""){
+			content += '<div style="height: 16px;width: 100%;background: #c7b1b1a6;color: black;font-size: smaller;line-height: 16px;margin-bottom:2px">Sowing : '+new Date(data.UserData[i].categoryDetails.sowing).toDateString()+'</div>';
+			}else{
+				content += '<div style="height: 16px;width: 100%;"></div>';
+			}
+			content += '<img src='+img+' style="width:160px;height: 125px;margin:2px;" onerror=this.src="resources/images/ad-2.jpg">';
+			if(data.UserData[i].categoryDetails.harvesting!=null && data.UserData[i].categoryDetails.harvesting!=""){
+			content += '<div style="height: 16px;width: 100%;background: #b5c7b1a6;color: black;font-size: smaller;line-height: 16px;margin-bottom:2px">Harvesting : '+new Date(data.UserData[i].categoryDetails.harvesting).toDateString()+'</div>';
+			}
+			else{
+				content += '<div style="height: 16px;width: 100%;"></div>';
+			}
+			if(data.UserData[i].categoryDetails.colored_crop=="true"){
+				content += '<div class="card" style="font-size:12px;">	<label>'+data.UserData[i].categoryDetails.color +' '+data.UserData[i].title+'</label>';
+			}else{
+				content += '<div class="card" style="font-size:12px;">	<label>'+data.UserData[i].title+'</label>';
+			}
+			content += '<label>Size : '+data.UserData[i].categoryDetails.size+' Sq.ft.</label>';
+			content += '<label>Yield : '+data.UserData[i].categoryDetails.yield+' Kgs.</label></div></div>';
 			$("#upperCards").append(content);
 		}
-		for(var i=0;i<data.AllData.content.length;i++){
-			var img = getCropImage(data.AllData.content[i]);
-			content = '<div class="row" style="width: 100%;margin:5px 0px;border: 1px solid #c7c6c6;"><div class="col-xl-3 col-lg-3 col-md-3 col-sm-1 col-xs-1"><img class="img-thumbnail" src='+img+' style="width:160px;height :125px" onerror=this.src="resources/images/ad-2.jpg"></div><div class="col-xl-9 col-lg-9 col-md-9 col-sm-1 col-xs-1" style="color:black"><div class="card"><label>Crop Name : '+data.AllData.content[i].title+'</label><label>Size : '+data.AllData.content[i].categoryDetails.Size+'</label></div></div></div>';
+		for(var i=0;i<(data.AllData.length!=null?5:0);i++){
+			var img = getCropImage(data.AllData[i]);
+			content = '<div class="row" style="width: 100%;margin:5px 0px;border: 1px solid #c7c6c6;">';
+			content += '<div><img class="img-thumbnail" src='+img+' style="width:160px;height :125px" onerror=this.src="resources/images/ad-2.jpg"></div>';
+			content += '<div class="card" style="color:black;font-size:12px;">';
+			if(data.AllData[i].categoryDetails.colored_crop=="true"){
+				content += '<label>'+data.AllData[i].categoryDetails.color +' '+data.AllData[i].title+'</label>';
+			}else{
+				content += '<label>'+data.AllData[i].title+'</label>';
+			}
+			if(data.AllData[i].description!=null && data.AllData[i].description!=""){
+				content += '<label>Desc : '+data.AllData[i].description+'</label>';
+			}
+			content +='<label>Size : '+data.AllData[i].categoryDetails.size+'</label>';
+			content += '<label>Yield : '+data.AllData[i].categoryDetails.yield+' Kgs.</label>';
+			content += '<label>PIN Code : '+data.AllData[i].categoryDetails.pin_code+'</label>';
+			if(data.AllData[i].poly_house=="true"){
+				content += '<label>Polyhouse : Yes</label>';
+			}else{
+				content += '<label>Polyhouse : No</label>';
+			}
+			content += '<label>Submitted On : '+new Date(data.AllData[i].submitDate).toLocaleString()+'</label></div>';
 			$("#lowerCards").append(content);
 		}
 	}
