@@ -13,8 +13,8 @@
 <input class="btn-primary main-btn" type="button" value="Filter" onclick="openBlackDropForFilter()"/>
 <input id="addBtn" class="btn-success main-btn" type="button" value="Add Crop" onclick="openBlackDropForAddCrop()"/>
 </div>
-<div id="lowerCards" style="padding-bottom: 50px">
-<div class="row" style="width: 100%;margin:5px 0px;border: 1px solid #c7c6c6;">
+<div id="lowerCards" style="padding-bottom: 50px;overflow: auto;border:1px solid black;">
+<!-- <div class="row" style="width: 100%;margin:5px 0px;border: 1px solid #c7c6c6;">
 <div class="col-xl-3 col-lg-3 col-md-3 col-sm-1 col-xs-1">
 	<img class="img-thumbnail" src="resources/images/ad-2.jpg" style="height :125px">
 </div>
@@ -24,15 +24,18 @@
 	<label>Capsicum</label>
 	</div>
 </div>
-</div>
+</div> -->
+<table id="example" class="display" width="100%" style="overflow:auto;"></table>
 </div>
 </div>
 </div>
 <script>
 $(document).ready(function(){
+	var Tabledata;
 	if(document.cookie == ""){
 		$("#addBtn").hide();
 	}
+	debugger;
 	$.ajax({
 		async:false,
 		url:"getAllProduct",
@@ -41,18 +44,39 @@ $(document).ready(function(){
 			createCards(data);
 			cropNames=data.cropNames;
 			//createDataList(data);
+			Tabledata=data.AllData;
 		},
 		error:function(xhr,data){
 			window.alert("Server Error. Please refresh.");
 		}
 	})
-	
+	   $('#example').DataTable( {
+	        data: Tabledata,
+	        columns: [
+	            { data: "title" , title:"Crop Name" },
+	            { data: "description", title:"Desc." },
+	            { data: "categoryDetails.color", title:"Color" },
+	            { data: "categoryDetails.pin_code", title:"PIN Code" },
+	            { data: "categoryDetails.poly_house", title:"Poly Housed","render": function ( data ) {
+	                if(data=="true"){
+	                	return "Yes";
+	                }else{
+	                	return "No";
+	                }
+	            } },
+	            { data: "categoryDetails.size" , title:"Field Size (Sq.Ft.)"},
+	            { data: "categoryDetails.yield", title:"Approx Yield (Kgs.)" },
+	            { data : "submitDate" ,title:"Posted On", "render": function(data){
+	            	return new Date(data).toLocaleString('en-GB',{ hour12: true });
+	            }}
+	        ]
+	    } );
 });
 function createCards(data){
 	var content;
 	if(data!=null && data!=""){
 		$("#upperCards").empty();
-		$("#lowerCards").empty();
+		//$("#lowerCards").empty();
 		if(data.UserData.length==0){
 			$("#upperCards").hide();	
 		}
@@ -102,7 +126,7 @@ function createCards(data){
 				content += '<label>Polyhouse : No</label>';
 			}
 			content += '<label>Submitted On : '+new Date(data.AllData[i].submitDate).toLocaleString()+'</label></div>';
-			$("#lowerCards").append(content);
+			//$("#lowerCards").append(content);
 		}
 	}
 	
