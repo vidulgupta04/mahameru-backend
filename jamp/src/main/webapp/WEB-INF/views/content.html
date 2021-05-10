@@ -25,7 +25,7 @@
 	</div>
 </div>
 </div> -->
-<table id="example" class="display" width="100%" style="overflow:auto;"></table>
+<table id="example" class="display zoom-div" width="100%" style="overflow:auto;"></table>
 </div>
 </div>
 </div>
@@ -35,7 +35,7 @@ $(document).ready(function(){
 	if(document.cookie == ""){
 		$("#addBtn").hide();
 	}
-	debugger;
+	//getLocation();
 	$.ajax({
 		async:false,
 		url:"getAllProduct",
@@ -72,6 +72,30 @@ $(document).ready(function(){
 	        ]
 	    } );
 });
+function getLocation() {
+	  if (navigator.geolocation) {
+	    navigator.geolocation.getCurrentPosition(showPosition);
+	  } else { 
+	    x.innerHTML = "Geolocation is not supported by this browser.";
+	  }
+	}
+function showPosition(position) {
+	  var latlong=position.coords.latitude +","+ position.coords.longitude;
+      var mapLink = "https://maps.googleapis.com/maps/api/staticmap?center="+latlong+"&zoom=16&size=400x300&output=embed";
+      $.ajax({
+  		async:false,
+  		url:"http://maps.googleapis.com/maps/api/geocode/json?latlng="+latlong+"&sensor=true",
+  		method:"GET",
+  		success:function(data){
+  		debugger;
+  		},
+  		error:function(xhr,data){
+  			window.alert("Server Error. Please refresh.");
+  		}
+  	})
+      // Create and insert Google map
+      //document.getElementById("embedMap").innerHTML = "<img alt='Map Holder' src='"+ mapLink +"'>";
+	}
 function createCards(data){
 	var content;
 	if(data!=null && data!=""){

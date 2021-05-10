@@ -1,0 +1,67 @@
+/*For Small Phone*/
+    @media only screen and (min-width: 320px) {
+      .zoom-div{
+        zoom:0.5;
+      }
+    }
+/*For Large Phone*/
+    @media only screen and (min-width: 425px) {
+      .zoom-div{
+        zoom:0.5;
+      }
+    }
+    /*For Tablet*/
+    @media only screen and (min-width: 600px) {
+      .zoom-div{
+        zoom:0.5;
+      }
+    }
+    /*For Desktop*/
+    @media only screen and (min-width: 768px) {
+      .zoom-div{
+        zoom:1;
+      }
+    }
+   .goog-te-banner-frame{
+  		display:none !important;
+  		height:0px !important;
+  } 
+  .goog-tooltip {
+    display: none !important;
+}
+.goog-tooltip:hover {
+    display: none !important;
+}
+.goog-text-highlight {
+    background-color: transparent !important;
+    border: none !important; 
+    box-shadow: none !important;
+}
+.iti.iti--allow-dropdown.iti--separate-dial-code{
+	width:100%;
+	color:black;
+}
+  .a-nav{
+  	color:white;
+  	text-decoration:none !important;
+  }
+  .a-nav:hover{
+  color:white;
+  }
+  .body-fix{
+  	top: 0px !important;
+  }
+  .main-btn{
+    border-radius: 10px;
+    margin: 5px;
+    box-shadow: 1px 1px 10px 0px grey;
+  }
+  .iti__country-list{
+  	color:black;
+  }
+  div.card label{
+  	margin:0px;
+  }
+  tr{
+  	color:black; !important;
+  }
