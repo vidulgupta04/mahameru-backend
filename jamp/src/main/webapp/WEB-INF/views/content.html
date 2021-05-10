@@ -53,6 +53,10 @@ $(document).ready(function(){
 	   $('#example').DataTable( {
 	        data: Tabledata,
 	        columns: [
+	        	{ data: "title" ,title:"Image" , "render": function(data){
+	        		var src=getImageName(data);
+	            	return "<img src="+src+" width=100% height=60px />";
+	            }},
 	            { data: "title" , title:"Crop Name" },
 	            { data: "description", title:"Desc." },
 	            { data: "categoryDetails.color", title:"Color" },
@@ -169,6 +173,12 @@ function createDataList(data){
 function getCropImage(data){
 	if(data.title != ""){
 		return "resources/images/"+data.title.toLowerCase()+".jpg";
+	}
+}
+function getImageName(data){
+	debugger;
+	if(data != ""){
+		return "resources/images/"+data.toLowerCase()+".jpg";
 	}
 }
 </script>
