@@ -54,8 +54,9 @@ $(document).ready(function(){
 	        data: Tabledata,
 	        columns: [
 	        	{ data: "title" ,title:"Image" , "render": function(data){
+	        		var alt="\"resources/images/ad-2.jpg\"";
 	        		var src=getImageName(data);
-	            	return "<img src="+src+" width=100% height=60px />";
+	            	return "<img src="+src+" width=100% height=60px onerror='this.src="+alt+"' />";
 	            }},
 	            { data: "title" , title:"Crop Name" },
 	            { data: "description", title:"Desc." },
@@ -176,7 +177,6 @@ function getCropImage(data){
 	}
 }
 function getImageName(data){
-	debugger;
 	if(data != ""){
 		return "resources/images/"+data.toLowerCase()+".jpg";
 	}
