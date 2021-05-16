@@ -1,7 +1,6 @@
 package com.jamp.app;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;
@@ -25,7 +24,7 @@ public class JAMPMVCConfig implements WebMvcConfigurer {
 	@Bean
 	public InternalResourceViewResolver viewResolver() {
 		InternalResourceViewResolver resolver = new InternalResourceViewResolver();
-		resolver.setPrefix("/WEB-INF/views/");
+		resolver.setPrefix("WEB-INF/views/");
 		resolver.setSuffix(".html");
 		return resolver;
 	}
@@ -35,8 +34,8 @@ public class JAMPMVCConfig implements WebMvcConfigurer {
 	}
 	@Override
 	public void addResourceHandlers(final ResourceHandlerRegistry registry) {
-		registry.addResourceHandler("/resources/**").addResourceLocations("/resources/");
-		registry.addResourceHandler("/view/**").addResourceLocations("/WEB-INF/views/");
+		registry.addResourceHandler("/resources/**").addResourceLocations("resources/");
+		registry.addResourceHandler("/view/**").addResourceLocations("WEB-INF/views/");
 	}
 	@Override
 	public void addInterceptors(InterceptorRegistry registery) {

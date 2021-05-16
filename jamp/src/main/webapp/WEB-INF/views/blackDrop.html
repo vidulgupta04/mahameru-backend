@@ -183,7 +183,7 @@ function loginUser(googleAccount,registerLogin,userName,password){
 			$("#userProfile").html(content);
 			$("#blackDrop").hide();
 			$("#addBtn").show();
-			window.location.href="/";
+			window.location.href="/farmbook";
 		},
 		error:function(xhr,data){
 			window.alert("Login Failed. Please retry login. Or Contact Administrator.");
@@ -197,6 +197,12 @@ function registerUser(){
 	obj.password=$("#passWordRegEle").val();
 	if(obj.username==""||obj.password==""){
 		$("#errorMsgReg").html("Please provide all inputs");
+		$("#errorMsgReg").slideDown(1000);
+		setTimeout(function(){ $("#errorMsgReg").slideUp(1000); }, 3000);
+		return;
+	}
+	if(obj.username.trim().split(" ").length>1){
+		$("#errorMsgReg").html("Please provide valid username. Remove space in between.");
 		$("#errorMsgReg").slideDown(1000);
 		setTimeout(function(){ $("#errorMsgReg").slideUp(1000); }, 3000);
 		return;

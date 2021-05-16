@@ -25,7 +25,7 @@
 	</div>
 </div>
 </div> -->
-<table id="example" class="display zoom-div" width="100%" style="overflow:auto;"></table>
+<table id="example" class="display zoom-div"></table>
 </div>
 </div>
 </div>
@@ -56,7 +56,7 @@ $(document).ready(function(){
 	        	{ data: "title" ,title:"Image" , "render": function(data){
 	        		var alt="\"resources/images/ad-2.jpg\"";
 	        		var src=getImageName(data);
-	            	return "<img src="+src+" width=100% height=60px onerror='this.src="+alt+"' />";
+	            	return "<img src="+src+" width=85px height=60px onerror='this.src="+alt+"' />";
 	            }},
 	            { data: "title" , title:"Crop Name" },
 	            { data: "description", title:"Desc." },
@@ -133,7 +133,7 @@ function createCards(data){
 			content += '<label>Yield : '+data.UserData[i].categoryDetails.yield+' Kgs.</label></div></div>';
 			$("#upperCards").append(content);
 		}
-		for(var i=0;i<(data.AllData.length!=null?5:0);i++){
+		/* for(var i=0;i<(data.AllData.length!=null?5:0);i++){
 			var img = getCropImage(data.AllData[i]);
 			content = '<div class="row" style="width: 100%;margin:5px 0px;border: 1px solid #c7c6c6;">';
 			content += '<div><img class="img-thumbnail" src='+img+' style="width:160px;height :125px" onerror=this.src="resources/images/ad-2.jpg"></div>';
@@ -156,7 +156,7 @@ function createCards(data){
 			}
 			content += '<label>Submitted On : '+new Date(data.AllData[i].submitDate).toLocaleString()+'</label></div>';
 			//$("#lowerCards").append(content);
-		}
+		} */
 	}
 	
 	
