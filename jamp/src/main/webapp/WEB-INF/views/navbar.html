@@ -1,8 +1,8 @@
 <div id="navbar" style="height: 100%;float: right;position: fixed;right: 0px;z-index: 89;background: #36ff4f;display: none">
 <div id="userDetails">
 	<div id="loginRequest" style="display: inline-flex;border-bottom: 1px solid gray;border-top: 1px solid gray;width: 100%">
-	<div style="padding: 12px;margin: 12px;background: deepskyblue;box-shadow: 0px 0px 10px 2px gray;font-weight: bold;width: 50%" onclick="openBlackDropForLogin()">Login</div>
-	<div style="padding:12px;margin: 12px;background: orange;box-shadow: 0px 0px 10px 2px gray;font-weight: bold;width: 50%;" onclick="openBlackDropForRegister()">Register</div>
+	<div style="padding: 12px;margin: 12px;background: deepskyblue;box-shadow: 0px 0px 10px 2px gray;font-weight: bold;width: 50%;cursor:pointer;" onclick="openBlackDropForLogin()">Login</div>
+	<div style="padding:12px;margin: 12px;background: orange;box-shadow: 0px 0px 10px 2px gray;font-weight: bold;width: 50%;cursor:pointer;" onclick="openBlackDropForRegister()">Register</div>
 	</div>
 	<div id="userProfile" style="display: inline-flex;width: 100%;margin: 10px;padding: 10px;display: none">
 	
@@ -45,7 +45,7 @@ $(document).ready(function(){
 			}
 		},
 		error:function(xhr,data){
-			window.alert("Please Login");
+			//window.alert("Please Login");
 		}
 	})
 });

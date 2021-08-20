@@ -65,3 +65,21 @@
   tr{
   	color:black; !important;
   }
+  input[type="button"] {
+    cursor:pointer;
+  }
+  input[type="submit"] {
+    cursor:pointer;
+  }
+    input[type="text"]:focus {
+    box-shadow:0px;
+  }
+  .input-error{
+      box-shadow: inset 0px 0px 4px 0px red;
+  }
+  .input-error-div{
+    color: red;
+    text-align: left;
+    font-size: 12px;
+    display: none;
+  }

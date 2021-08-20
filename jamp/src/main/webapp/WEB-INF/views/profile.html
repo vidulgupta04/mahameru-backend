@@ -51,6 +51,12 @@ function confirmEdit(){
 	}
 	obj.companyName=$("#companyNameEditEle").val();
 	obj.mobileNo=$("#mobNoEditEle").val();
+	if(obj.mobileNo=$("#mobNoEditEle").val() == null || obj.mobileNo=$("#mobNoEditEle").val() == ""){
+		$("#errorMsgEdit").html("Please provide your Mobile no.");
+		$("#errorMsgEdit").slideDown(1000);
+		setTimeout(function(){ $("#errorMsgEdit").slideUp(1000); }, 3000);
+		return;
+	}
 	var regex="^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$";
 	if($("#emailEditEle").val().match(regex) == null){
 		$("#errorMsgEdit").html("Invalid email ID");
