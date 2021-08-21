@@ -71,28 +71,41 @@ $(document).ready(function(){
 	var Tabledata;
 	if(document.cookie == ""){
 		$("#addBtn").hide();
+		$.ajax({
+			async:false,
+			url:"getProduct",
+			method:"GET",
+			success:function(data){
+				Tabledata=data.AllData;
+			},
+			error:function(xhr,data){
+				window.alert("Server Error. Please refresh.");
+			}
+		})
 	}else{
 		$("#banner-request-div").hide();
+		$.ajax({
+			async:false,
+			url:"getAllProduct",
+			method:"GET",
+			success:function(data){
+				if(document.cookie != ""){
+					createCards(data);
+				}
+				cropNames=data.cropNames;
+				//createDataList(data);
+				Tabledata=data.AllData;
+			},
+			error:function(xhr,data){
+				window.alert("Server Error. Please refresh.");
+			}
+		})
 	}
 	//getLocation();
-	$.ajax({
-		async:false,
-		url:"getAllProduct",
-		method:"GET",
-		success:function(data){
-			if(document.cookie != ""){
-				createCards(data);
-			}
-			cropNames=data.cropNames;
-			//createDataList(data);
-			Tabledata=data.AllData;
-		},
-		error:function(xhr,data){
-			window.alert("Server Error. Please refresh.");
-		}
-	})
+	
 	   $('#example').DataTable( {
 	        data: Tabledata,
+	        order: [[ 7, "desc" ]],
 	        columns: [
 	        	{ data: "title" ,title:"Image" , "render": function(data){
 	        		var alt="\"resources/images/ad-2.jpg\"";
@@ -112,6 +125,7 @@ $(document).ready(function(){
 	            } },
 	            { data: "categoryDetails.size" , title:"Field Size (Sq.Ft.)"},
 	            { data: "categoryDetails.yield", title:"Approx Yield (Kgs.)" },
+	            { data: "submitDate",  "visible": false},
 	            { data : "submitDate" ,title:"Posted On", "render": function(data){
 	            	return new Date(data).toLocaleString('en-GB',{ hour12: true });
 	            }}
@@ -264,7 +278,6 @@ function openEditForm(product){
 }
 
 function deleteProduct(id){
-	debugger;
 	$.ajax({
 		async:false,
 		data:id,

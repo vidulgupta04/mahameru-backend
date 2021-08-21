@@ -13,6 +13,11 @@ import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
@@ -27,6 +32,7 @@ import com.jamp.repository.UserRepository;
 import com.jamp.service.ProductHandlingService;
 import com.jamp.service.RegistrationService;
 import com.jamp.utility.CacheUtility;
+import com.mongodb.client.model.Sorts;
 
 @Service
 public class ProductHandlingServiceImpl implements ProductHandlingService{
@@ -42,6 +48,9 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 	
 	@Autowired
 	CacheUtility cacheUtil;
+	
+	@Autowired
+	MongoTemplate mongoTemplate;
 	
 	@Transactional
 	@Override
@@ -148,6 +157,16 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 	public boolean deleteProduct(String id) {
 		productDetailsRepo.deleteById(id);
 		return true;
+	}
+
+	@Override
+	public Map<String, Object> getAllProducts() throws Exception {
+		Map<String,Object> mapOfData = new HashMap<>();
+		Query query = new Query();
+		final Pageable pageableRequest = PageRequest.of(0, 5);
+		query.with(pageableRequest);
+		mapOfData.put("AllData", mongoTemplate.find(query,Product.class));
+		return mapOfData;
 	}
 	
 	

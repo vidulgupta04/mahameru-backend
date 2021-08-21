@@ -11,7 +11,7 @@ public class JAMPInterceptor implements HandlerInterceptor{
 	@Override
 	public boolean preHandle(HttpServletRequest request,HttpServletResponse response,Object handler) throws Exception {
 		if(ObjectUtils.isEmpty(request.getCookies())) {
-			return true;
+			throw new Exception("BAD COOKIE");
 		}
 		for(Cookie cookie : request.getCookies()) {
 			if(cookie.getName().equals("User-Auth")) {

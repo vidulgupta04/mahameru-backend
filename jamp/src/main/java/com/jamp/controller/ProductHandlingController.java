@@ -44,8 +44,15 @@ public class ProductHandlingController {
 	
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	@GetMapping("/getProduct")
-	public ResponseEntity getProductDetails(@PathParam("title")String title,@PathParam("quantity") int quantity) {
-		return new ResponseEntity(productService.getProductDetails(title,quantity), HttpStatus.OK);
+	public ResponseEntity getProductDetails(HttpServletRequest request) {
+		try {
+			return new ResponseEntity(productService.getAllProducts(), HttpStatus.OK);
+		} catch (Exception e) {
+			System.out.println("--------------------------------------------------------");
+			System.out.println("[LOG] - {Getting All Product Details} (error) :"+e.getMessage());
+			System.out.println("--------------------------------------------------------");
+			return new ResponseEntity(e.getMessage(),HttpStatus.BAD_REQUEST);
+		}
 	}
 	
 	@SuppressWarnings({ "rawtypes", "unchecked" })
