@@ -1,43 +1,49 @@
 <div id="blackDrop" style="position: absolute;top:0px;background: #00000090; width: 100%;z-index: 91;display: none;overflow: auto;">
 	<div class="row" style="position: relative;top: 20px;margin: auto;background: white;border-radius: 5px;width:80%;justify-content: center">
 	<div style="width: 100%;color: black;position:relative;right:10px;text-align: right;" onclick="closeBlackDrop()"><i class="fa fa-times" style="font-size: 40px;"></i></div>
-	<div id="advertisement" class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" style="padding:15px">
-	<img src="resources/images/ad-1.png" style="width:100%;height:315px;">
+	<div id="advertisement" class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding:15px;text-align: center;">
+	<img src="resources/images/ad-1.png" style="width:100%;height:auto;max-width: 868px;max-height: 786px;">
 	</div>
-	<div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12" style="text-align: center;height: auto;overflow: auto;padding:15px">
-		<form id="loginForm" style="display: none;margin-bottom: 0px">
+	<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12" style="text-align: center;height: auto;overflow: auto;padding:15px;justify-content: center;'">
+		<form id="loginForm" style="display: none;max-width: 868px;text-align: center;justify-content: center; margin: auto;">
 		<h2 style="color:black"> Login Credentials</h2>
 			<div style="color:black;text-align: left"><label>Username</label></div>
-			<input id="userNameLoginEle" type="text" class="form-control" placeholder="Username">
+			<input id="userNameLoginEle" type="text" class="form-control" placeholder="Username" oninput="this.classList.remove('input-error');$('#userNameLoginEleError').hide();">
+			<div id="userNameLoginEleError" class="input-error-div">Please enter your username</div>
 			<div style="color:black;text-align: left"><label>Password</label></div>
-			<input id="passWordLoginEle" type="password" class="form-control" placeholder="Password">
-			<div id="errorMsgLogin" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none"></div>
+			<input id="passWordLoginEle" type="password" class="form-control" placeholder="Password" oninput="this.classList.remove('input-error');$('#passWordLoginEleError').hide();">
+			<div id="passWordLoginEleError" class="input-error-div">Please enter your password</div>
+			<div id="errorMsgLogin" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
 			<div style="display: inline-flex;">
 			<input type="button" class="btn btn-success" style="margin: 20px" onclick="loginUser()" value="Login"/>
 			<!-- <div id="my-signin2" style="margin: 20px"></div> -->
 			</div>
 		</form>
-		<form id="registerForm" style="display: none;margin-bottom: 0px">
+		<form id="registerForm" style="display: none;max-width: 868px;text-align: center;justify-content: center; margin: auto;">
 		<h2 style="color:black">Registration Form</h2>
 			<div style="color:black;text-align: left"><label>*Username</label></div>
-			<input id="userNameRegEle" type="text" required class="form-control" placeholder="Username">
+			<input id="userNameRegEle" type="text" required class="form-control" placeholder="Username" oninput="this.classList.remove('input-error');$('#userNameRegEleError').hide();">
+			<div id="userNameRegEleError" class="input-error-div">Please enter your username</div>
 			<div style="color:black;text-align: left"><label>*Password</label></div>
-			<input id="passWordRegEle" type="password" required class="form-control" placeholder="Password">
+			<input id="passWordRegEle" type="password" required class="form-control" placeholder="Password" oninput="this.classList.remove('input-error');$('#passWordRegEleError').hide();">
+			<div id="passWordRegEleError" class="input-error-div">Please enter your password</div>
 			<div id="formComp" style="display: none">
 			<div style="color:black;text-align: left"><label>*Confirm Password</label></div>
-			<input id="confirmPasswordRegEle" type="password" required class="form-control" placeholder="Confirm Password">
+			<input id="confirmPasswordRegEle" type="password" required class="form-control" placeholder="Confirm Password" oninput="this.classList.remove('input-error');$('#confirmPasswordRegEleError').hide();">
+			<div id="confirmPasswordRegEleError" class="input-error-div">Please confirm your password</div>
 			<div style="color:black;text-align: left"><label>*Farmer Name</label></div>
-			<input id="firstNameRegEle" type="text" required class="form-control" placeholder="Farmer Name">
-			<!-- <div style="color:black;text-align: left"><label>Last Name</label></div>
-			<input id="lastNameRegEle" type="text" class="form-control" placeholder="Last Name"> -->
+			<input id="firstNameRegEle" type="text" required class="form-control" placeholder="Farmer Name" oninput="this.classList.remove('input-error');$('#firstNameRegEleError').hide();">
+			<div id="firstNameRegEleError" class="input-error-div">Please enter your name</div>
 			<div style="color:black;text-align: left"><label>Farm Name/Address</label></div>
 			<input id="companyNameRegEle" type="text" class="form-control" placeholder="Farm Name & Address">
 			<div style="color:black;text-align: left"><label>*Mobile No.</label></div>
-			<input id="mobNoRegEle" type="tel" class="form-control" required placeholder="Mobile No.">
+			<input id="mobNoRegEle" type="tel" class="form-control" required placeholder="Mobile No." oninput="this.classList.remove('input-error');$('#mobNoRegEleError').hide();">
+			<div id="mobNoRegEleError" class="input-error-div">Please enter a valid mobile number</div>
 			<div style="color:black;text-align: left"><label>*Email ID</label></div>
-			<input id="emailRegEle" type="text" class="form-control" required placeholder="Email ID">
+			<input id="emailRegEle" type="text" class="form-control" required placeholder="Email ID" oninput="this.classList.remove('input-error');$('#emailRegEleError').hide();">
+			<div id="emailRegEleError" class="input-error-div">Please enter your e-mail ID</div>
 			</div>
-			<div id="errorMsgReg" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none"></div>
+			<div id="errorMsgReg" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
 			<input id="completeReg" class="btn btn-success" type="button" style="margin: 20px;display: none" onclick="completeRegisteration()" value="Register"/>
 			<input id="initiatReg" class="btn btn-success" type="button" style="margin: 20px" onclick="registerUser()" value="Register"/>
 		</form>
@@ -47,49 +53,42 @@
 			<input id="filterCropNameEle" type="text" class="form-control" placeholder="Crop Name">
 			<div style="color:black;text-align: left"><label>Pin Code</label></div>
 			<input id="filterPincodeEle" type="number" class="form-control" placeholder="Pin Code">
-			<div id="errorMsgFilter" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none"></div>
+			<div id="errorMsgFilter" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
 			<input id="applyFilterEle" class="btn btn-success" type="button" style="margin: 20px" onclick="registerUser()" value="Filter"/>
 		</form>
-		<form id="addCropForm" style="display: none;margin-bottom: 0px" autocomplete="off">
+		<form id="addCropForm" style="display: none;max-width: 868px;text-align: center;justify-content: center; margin: auto;" autocomplete="off">
 		<h2 style="color:black">Add Your Crop</h2>
-			<div style="color:black;text-align: left"><label>Crop Name</label></div>
-			<input id="addCropNameEle" type="text" class="form-control" placeholder="Crop Name" list="cropName" oninput="populateDataList();this.classList.remove('input-error');$('#addCropNameEleError').hide();">
+			<div style="color:black;text-align: left"><label>*Crop Name</label></div>
+			<input id="addCropNameEle" type="text" class="form-control" placeholder="Apple Banana ..." list="cropName" oninput="populateDataList();this.classList.remove('input-error');$('#addCropNameEleError').hide();">
 			<datalist id="cropName"></datalist>
-			<div id="addCropNameEleError" class="input-error-div">Please provide crop name</div>
+			<div id="addCropNameEleError" class="input-error-div">Please enter crop name or select from the given list</div>
 			<div style="color:black;text-align: left"><label>Description</label></div>
 			<textarea id="addCropDescEle" class="form-control" placeholder="A little info about your crop..." maxlength="30"></textarea>
-			<div style="color:black;text-align: left"><label>Colored Crop</label></div>
-			<select id="addCropColorSpecsEle" class="form-control">
-				<option hidden='true' selected>Select</option>
-				<option value=true>Yes</option>
-				<option value=false>No</option>
-			</select>
 			<div style="color:black;text-align: left"><label>Color</label></div>
-			<input id="addCropColorEle" type="text" class="form-control" placeholder="Color">
+			<input id="addCropColorEle" type="text" class="form-control" placeholder="Yellow Red ....">
 			<div style="color:black;text-align: left"><label>*Please specify colored crop</label></div>
 			<div style="color:black;text-align: left"><label>Farm Name/Address</label></div>
 			<input id="addCropAddressEle" type="text" class="form-control" placeholder="Farm Name & Address">
-			<div style="color:black;text-align: left"><label>State</label></div>
-			<input id="addCropStateEle" type="text" class="form-control" placeholder="State/District">
-			<div style="color:black;text-align: left"><label>Pin Code</label></div>
-			<input id="addCropPinCodeEle" type="tel" class="form-control" placeholder="Pin Code">
-			<div style="color:black;text-align: left"><label>Size of Field</label></div>
-			<div style="width: 100%;display: flex;"><input id="addCropSizeEle" type="tel" class="form-control" style="width:80%" placeholder="Field Size"><div style="color:black;text-align: center;width: 20%"><label>Sq. Ft.</label></div></div>
-			<div style="color:black;text-align: left"><label>*Please specify in units Sq. Ft.</label></div>
-			<div style="color:black;text-align: left"><label>Approx. Yield</label></div>
-			<div style="width: 100%;display: flex;"><input id="addCropYieldEle" type="tel" class="form-control" style="width:80%" placeholder="Approx. Yield"><div style="color:black;text-align: center;width: 20%"><label>Kgs.</label></div></div>
-			<div style="color:black;text-align: left"><label>*Please specify in unit Kgs.</label></div>
-			<div style="color:black;text-align: left"><label>Poly-housed?</label></div>
-			<select id="addCropGrowSpecsEle" class="form-control">
+			<div style="color:black;text-align: left"><label>*Size of Field</label></div>
+			<div style="width: 100%;display: flex;"><input id="addCropSizeEle" type="number" class="form-control" style="width:80%" placeholder="1200 1600 ..." oninput="this.classList.remove('input-error');$('#addCropSizeEleError').hide();"><div style="color:black;text-align: center;width: 20%"><label>Sq. Ft.</label></div></div>
+			<div id="addCropSizeEleError" class="input-error-div">Please specify size of field</div>
+			<div style="color:black;text-align: left"><label>*Approx. Yield</label></div>
+			<div style="width: 100%;display: flex;"><input id="addCropYieldEle" type="number" class="form-control" style="width:80%" placeholder="20 30 ..." oninput="this.classList.remove('input-error');$('#addCropYieldEleError').hide();"><div style="color:black;text-align: center;width: 20%"><label>Kgs.</label></div></div>
+			<div id="addCropYieldEleError" class="input-error-div">Please specify approx. yield</div>
+			<div style="color:black;text-align: left"><label>*Poly-housed?</label></div>
+			<select id="addCropGrowSpecsEle" class="form-control" onchange="this.classList.remove('input-error');$('#addCropGrowSpecsEleError').hide();">
 			<option hidden='true' selected>Select</option>
 				<option value=true>Yes</option>
 				<option value=false>No</option>
 			</select>
-			<div style="color:black;text-align: left"><label>Date of Sowing</label></div>
-			<input id="addCropSowDateEle" type="date" class="form-control">
-			<div style="color:black;text-align: left"><label>Date of Harvesting</label></div>
-			<input id="addCropHarvestDateEle" type="date" class="form-control">
-			<div id="errorMsgProd" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none"></div>
+			<div id="addCropGrowSpecsEleError" class="input-error-div">Please specify whether you are growing in polyhouse or not</div>
+			<div style="color:black;text-align: left"><label>*Date of Sowing</label></div>
+			<input id="addCropSowDateEle" type="date" class="form-control" oninput="this.classList.remove('input-error');$('#addCropSowDateEleError').hide();">
+			<div id="addCropSowDateEleError" class="input-error-div">Please specify date of sowing</div>
+			<div style="color:black;text-align: left"><label>*Date of Harvesting</label></div>
+			<input id="addCropHarvestDateEle" type="date" class="form-control" oninput="this.classList.remove('input-error');$('#addCropHarvestDateEleError').hide();">
+			<div id="addCropHarvestDateEleError" class="input-error-div">Please specify date of harvesting</div>			
+			<div id="errorMsgProd" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
 			<input id="addCropButton" class="btn btn-success" type="button" style="margin: 20px" onclick="addProduct()" value="Add Crop"/>
 		</form>
 		<div id="my-signin2" style="margin:0px 20px;display: inline-flex;"></div>
@@ -155,10 +154,14 @@ function loginUser(googleAccount,registerLogin,userName,password){
 	if(googleAccount==null && registerLogin==null){
 		obj.username=$("#userNameLoginEle").val();
 		obj.password=$("#passWordLoginEle").val();
-		if(obj.username == "" || obj.password==""){
-			$("#errorMsgLogin").html("Please provide all inputs");
-			$("#errorMsgLogin").slideDown(1000);
-			setTimeout(function(){ $("#errorMsgLogin").slideUp(1000); }, 3000);
+		if(obj.username == ""){
+			$("#userNameLoginEle")[0].classList.add("input-error");
+			$("#userNameLoginEleError").slideDown(1000);
+			return;
+		}
+		if(obj.password==""){
+			$("#passWordLoginEle")[0].classList.add("input-error");
+			$("#passWordLoginEleError").slideDown(1000);
 			return;
 		}
 	}else if(googleAccount==null && registerLogin){
@@ -193,7 +196,10 @@ function loginUser(googleAccount,registerLogin,userName,password){
 			window.location.href="/farmbook";
 		},
 		error:function(xhr,data){
-			window.alert("Login Failed. Please retry login. Or Contact Administrator.");
+			$("#errorMsgLogin").html("Login Failed. Please check your username and password");
+			$("#errorMsgLogin").slideDown(1000);
+			setTimeout(function(){ $("#errorMsgLogin").slideUp(1000); }, 4000);
+			return;
 		}
 	})
 }
@@ -202,16 +208,20 @@ function registerUser(){
 	var obj = new Object;
 	obj.username=$("#userNameRegEle").val();
 	obj.password=$("#passWordRegEle").val();
-	if(obj.username==""||obj.password==""){
-		$("#errorMsgReg").html("Please provide all inputs");
-		$("#errorMsgReg").slideDown(1000);
-		setTimeout(function(){ $("#errorMsgReg").slideUp(1000); }, 3000);
+	if(obj.username==""){
+		$("#userNameRegEle")[0].classList.add("input-error");
+		$("#userNameRegEleError").slideDown(1000);
+		return;
+	}
+	if(obj.password==""){
+		$("#passWordRegEle")[0].classList.add("input-error");
+		$("#passWordRegEleError").slideDown(1000);
 		return;
 	}
 	if(obj.username.trim().split(" ").length>1){
-		$("#errorMsgReg").html("Please provide valid username. Remove space in between.");
-		$("#errorMsgReg").slideDown(1000);
-		setTimeout(function(){ $("#errorMsgReg").slideUp(1000); }, 3000);
+		$("#userNameRegEle")[0].classList.add("input-error");
+		$("#userNameRegEleError")[0].innerHTML="Please provide valid username. Remove space in between";
+		$("#userNameRegEleError").slideDown(1000);
 		return;
 	}
 	if(verifyUserName(obj.username)){
@@ -219,9 +229,10 @@ function registerUser(){
 		$("#initiatReg").hide();
 		$("#completeReg").show();
 	}else{
-		$("#errorMsgReg").html("Username already taken");
-		$("#errorMsgReg").slideDown(1000);
-		setTimeout(function(){ $("#errorMsgReg").slideUp(1000); }, 3000);
+		$("#userNameRegEle")[0].classList.add("input-error");
+		$("#userNameRegEleError")[0].innerHTML="Username already taken";
+		$("#userNameRegEleError").slideDown(1000);
+		return;
 	}
 	
 }
@@ -249,41 +260,36 @@ function completeRegisteration(googleAccount){
 		obj.password=$("#passWordRegEle").val();
 		obj.confirmPassword=$("#confirmPasswordRegEle").val();
 		if(obj.confirmPassword=="" || obj.confirmPassword == null){
-			$("#errorMsgReg").html("Please confirm your password");
-			$("#errorMsgReg").slideDown(1000);
-			setTimeout(function(){ $("#errorMsgReg").slideUp(1000); }, 3000);
+			$("#confirmPasswordRegEle")[0].classList.add("input-error");
+			$(window).scrollTop($('#confirmPasswordRegEle').position().top);
+			$("#confirmPasswordRegEleError").slideDown(1000);
 			return;
 		}else if(obj.password != obj.confirmPassword){
-			$("#errorMsgReg").html("Password doesn't match");
-			$("#errorMsgReg").slideDown(1000);
-			setTimeout(function(){ $("#errorMsgReg").slideUp(1000); }, 3000);
+			$("#confirmPasswordRegEle")[0].classList.add("input-error");
+			$("#confirmPasswordRegEleError")[0].innerHTML="Password doesn't match";
+			$("#confirmPasswordRegEleError").slideDown(1000);
 			return;
 		}
 		if($("#firstNameRegEle").val()==""){
-			$("#errorMsgReg").html("Please provide Farmer name");
-			$("#errorMsgReg").slideDown(1000);
-			setTimeout(function(){ $("#errorMsgReg").slideUp(1000); }, 3000);
+			$("#firstNameRegEle")[0].classList.add("input-error");
+			$("#firstNameRegEleError").slideDown(1000);
 			return;
 		}
 		obj.firstName=$("#firstNameRegEle").val();
-		obj.lastName=$("#lastNameRegEle").val();
 		obj.companyName=$("#companyNameRegEle").val();
 		if(!$("#mobNoRegEle").intlTelInput("isValidNumber")){
-			$("#errorMsgReg").html("Invalid mobile number");
-			$("#errorMsgReg").slideDown(1000);
-			setTimeout(function(){ $("#errorMsgReg").slideUp(1000); }, 3000);
+			$("#mobNoRegEle")[0].classList.add("input-error");
+			$("#mobNoRegEleError").slideDown(1000);
 			return;
 		}
 		obj.mobileNo=$("#mobNoRegEle").intlTelInput("getNumber");
 		var regex="^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$";
 		if($("#emailRegEle").val().match(regex) == null){
-			$("#errorMsgReg").html("Invalid email ID");
-			$("#errorMsgReg").slideDown(1000);
-			setTimeout(function(){ $("#errorMsgReg").slideUp(1000); }, 3000);
+			$("#emailRegEle")[0].classList.add("input-error");
+			$("#emailRegEleError").slideDown(1000);
 			return;
 		}
 		obj.email=$("#emailRegEle").val();
-		//obj.gstNo=$("#gstNoRegEle").val();
 		obj.role=1;
 	}else{
 		obj.username=googleAccount.getEmail();
@@ -308,7 +314,9 @@ function completeRegisteration(googleAccount){
 			}
 		},
 		error:function(xhr,data){
-			window.alert("Error in registration. Please contact Administrator.");
+			$("#errorMsgReg").html("Error in registration. Please try again later.");
+			$("#errorMsgReg").slideDown(1000);
+			setTimeout(function(){ $("#errorMsgReg").slideUp(1000);window.location.href="/farmbook"; }, 3000);
 		}
 	})
 }
@@ -317,80 +325,52 @@ function addProduct(){
 	if($("#addCropNameEle").val()==""){
 		$("#addCropNameEle")[0].classList.add("input-error");
 		$(window).scrollTop($('#addCropNameEle').position().top);
-		//$("#errorMsgProd").html("Please provide name of crop");
 		$("#addCropNameEleError").slideDown(1000);
-		//setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
 		return;
 	}
-	if($("#addCropColorSpecsEle").val()=="Select"){
-		$("#errorMsgProd").html("Please select color of crop, or select No");
-		$("#errorMsgProd").slideDown(1000);
-		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
-		return;
-	}
-	if($("#addCropColorSpecsEle").val()=="true" && $("#addCropColorEle").val()==""){
-		$("#errorMsgProd").html("Please provide color of the crop, or select No in colored crop");
-		$("#errorMsgProd").slideDown(1000);
-		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
-		return;
-	}
-	if($("#addCropPinCodeEle").val()==""){
-		$("#errorMsgProd").html("Please provide Pin code");
-		$("#errorMsgProd").slideDown(1000);
-		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
-		return;
-	}
-	var a = /(^[1-9][0-9]{5}$)/;  
+/* 	var a = /(^[1-9][0-9]{5}$)/;  
     if (!a.test($("#addCropPinCodeEle").val()))   
     {  
     	$("#errorMsgProd").html("Please provide valid Pin code");
 		$("#errorMsgProd").slideDown(1000);
 		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
 		return;
-    } 
+    }  */
 	if($("#addCropSizeEle").val()==""){
-		$("#errorMsgProd").html("Please provide size of the field");
-		$("#errorMsgProd").slideDown(1000);
-		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
+		$("#addCropSizeEle")[0].classList.add("input-error");
+		$(window).scrollTop($('#addCropSizeEle').position().top);
+		$("#addCropSizeEleError").slideDown(1000);
+		return;
+	}
+    if($("#addCropYieldEle").val()==""){
+		$("#addCropYieldEle")[0].classList.add("input-error");
+		$("#addCropYieldEleError").slideDown(1000);
 		return;
 	}
 	if($("#addCropGrowSpecsEle").val()=="Select"){
-		$("#errorMsgProd").html("Please select whether using Polyhouse or not");
-		$("#errorMsgProd").slideDown(1000);
-		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
+		$("#addCropGrowSpecsEle")[0].classList.add("input-error");
+		$("#addCropGrowSpecsEleError").slideDown(1000);
 		return;
 	}
-	debugger;
 	if($("#addCropSowDateEle").val()==""){
-		$("#errorMsgProd").html("Please provide an approx. sowing date");
-		$("#errorMsgProd").slideDown(1000);
-		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
+		$("#addCropSowDateEle")[0].classList.add("input-error");
+		$("#addCropSowDateEleError").slideDown(1000);
 		return;
 	}
 	if($("#addCropHarvestDateEle").val()==""){
-		$("#errorMsgProd").html("Please provide an approx. harvesting date");
-		$("#errorMsgProd").slideDown(1000);
-		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
+		$("#addCropHarvestDateEle")[0].classList.add("input-error");
+		$("#addCropHarvestDateEleError").slideDown(1000);
 		return;
 	}
 	if(new Date($("#addCropHarvestDateEle").val()).getTime() < new Date($("#addCropSowDateEle").val()).getTime()){
-		$("#errorMsgProd").html("Harvesting date cannot be before sowing date");
-		$("#errorMsgProd").slideDown(1000);
-		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
-		return;
-	}
-	if($("#addCropYieldEle").val()==""){
-		$("#errorMsgProd").html("Please provide an approx. yield value");
-		$("#errorMsgProd").slideDown(1000);
-		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
+		$("#addCropHarvestDateEle")[0].classList.add("input-error");
+		$("#addCropHarvestDateEleError")[0].innerHTML="Harvesting date cannot be before sowing date";
+		$("#addCropHarvestDateEleError").slideDown(1000);
 		return;
 	}
 	var category = {
-			"colored_crop" : $("#addCropColorSpecsEle").val(),
 			"color" : $("#addCropColorEle").val(),
 			"farm_address" : $("#addCropAddressEle").val(),
-			"state" : $("#addCropStateEle").val(),
-			"pin_code" : $("#addCropPinCodeEle").val(),
 			"size" : $("#addCropSizeEle").val(),
 			"yield": $("#addCropYieldEle").val(),
 			"poly_house" : $("#addCropGrowSpecsEle").val(),
@@ -412,7 +392,10 @@ function addProduct(){
 			window.location.reload();
 		},
 		error:function(xhr,data){
-			window.alert("Couldn't add your crop. Please contact Administrator.");
+			$("#errorMsgProd").html("Error in adding your crop. Please contact Administrator. Or try again later");
+			$("#errorMsgProd").slideDown(1000);
+			setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 4000);
+			return;
 		}
 	}) 
 }
