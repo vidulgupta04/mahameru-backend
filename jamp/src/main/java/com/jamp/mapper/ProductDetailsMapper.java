@@ -14,6 +14,7 @@ public class ProductDetailsMapper {
 	public static Product productDtoToEntityMapper(ProductDetailsDTO productDetailsDTO) {
 		Product product = new Product();
 		if(productDetailsDTO!=null) {
+			product.set_id(productDetailsDTO.get_id());
 			product.setTitle(productDetailsDTO.getTitle());
 			product.setDescription(productDetailsDTO.getDescription());
 			product.setQuantity(productDetailsDTO.getQuantity());

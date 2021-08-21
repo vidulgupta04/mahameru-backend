@@ -106,6 +106,10 @@ function openBlackDropForLogin(){
 	$("#navbar").hide();
 	$("#blackDrop").css("height",document.body.offsetHeight);
 	document.getElementById("loginForm").reset();
+	$("#userNameLoginEle")[0].classList.remove('input-error');
+	$('#userNameLoginEleError').hide();
+	$("#passWordLoginEle")[0].classList.remove('input-error');
+	$('#passWordLoginEleError').hide();
 }
 function openBlackDropForRegister(){
 	$("#blackDrop").show();
@@ -117,6 +121,21 @@ function openBlackDropForRegister(){
 	$("#navbar").hide();
 	$("#blackDrop").css("height",document.body.offsetHeight);
 	document.getElementById("registerForm").reset();
+	$("#userNameRegEle")[0].classList.remove('input-error');
+	$('#userNameRegEleError').hide();
+	$("#passWordRegEle")[0].classList.remove('input-error');
+	$('#passWordRegEleError').hide();
+	$("#confirmPasswordRegEle")[0].classList.remove('input-error');
+	$('#confirmPasswordRegEleError').hide();
+	$("#firstNameRegEle")[0].classList.remove('input-error');
+	$('#firstNameRegEleError').hide();
+	$("#mobNoRegEle")[0].classList.remove('input-error');
+	$('#mobNoRegEleError').hide();
+	$("#emailRegEle")[0].classList.remove('input-error');
+	$('#emailRegEleError').hide();
+	$("#formComp").hide();
+	$("#initiatReg").show();
+	$("#completeReg").hide();
 }
 function openBlackDropForFilter(){
 	$("#blackDrop").show();
@@ -140,11 +159,28 @@ function openBlackDropForAddCrop(){
 	$("#advertisement").hide();
 	$("#navbar").hide();
 	$("#blackDrop").css("height",document.body.offsetHeight);
+	$("#addCropForm h2")[0].innerHTML="Add Your Crop";
+	$("#addCropButton")[0].value="Add Crop";
 	document.getElementById("addCropForm").reset();
 	var yearBackDate = new Date().setFullYear(new Date().getFullYear()-1);
 	var yearFrontDate = new Date().setFullYear(new Date().getFullYear()+1);
 	$("#addCropSowDateEle")[0].min=new Date(yearBackDate).toISOString().split("T")[0];
 	$("#addCropHarvestDateEle")[0].max=new Date(yearFrontDate).toISOString().split("T")[0];
+	$("#addCropNameEle")[0].classList.remove('input-error');
+	$('#addCropNameEleError').hide();
+	$("#addCropSizeEle")[0].classList.remove('input-error');
+	$('#addCropSizeEleError').hide();
+	$("#addCropYieldEle")[0].classList.remove('input-error');
+	$('#addCropYieldEleError').hide();
+	$("#addCropGrowSpecsEle")[0].classList.remove('input-error');
+	$('#addCropGrowSpecsEleError').hide();
+	$("#addCropSowDateEle")[0].classList.remove('input-error');
+	$('#addCropSowDateEleError').hide();
+	$("#addCropHarvestDateEle")[0].classList.remove('input-error');
+	$('#addCropHarvestDateEleError').hide();
+	$("#addCropButton")[0].onclick=function(){
+		addProduct();
+	}
 }
 function closeBlackDrop(){
 	$("#blackDrop").hide();
@@ -321,7 +357,7 @@ function completeRegisteration(googleAccount){
 	})
 }
 
-function addProduct(){
+function addProduct(id){
 	if($("#addCropNameEle").val()==""){
 		$("#addCropNameEle")[0].classList.add("input-error");
 		$(window).scrollTop($('#addCropNameEle').position().top);
@@ -378,6 +414,9 @@ function addProduct(){
 			"harvesting" : $("#addCropHarvestDateEle").val()
 	}
 	var obj = new Object;
+	if(id!=null){
+		obj._id=id;
+	}
 	obj.title=$("#addCropNameEle").val();
 	obj.description=$("#addCropDescEle").val();
 	obj.categoryDetails=category;

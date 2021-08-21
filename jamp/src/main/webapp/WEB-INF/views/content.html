@@ -66,6 +66,7 @@
 </div>
 </div>
 <script>
+var userData;
 $(document).ready(function(){
 	var Tabledata;
 	if(document.cookie == ""){
@@ -101,7 +102,7 @@ $(document).ready(function(){
 	            { data: "title" , title:"Crop Name" },
 	            { data: "description", title:"Desc." },
 	            { data: "categoryDetails.color", title:"Color" },
-	            { data: "categoryDetails.pin_code", title:"PIN Code" },
+	            //{ data: "categoryDetails.pin_code", title:"PIN Code" },
 	            { data: "categoryDetails.poly_house", title:"Poly Housed","render": function ( data ) {
 	                if(data=="true"){
 	                	return "Yes";
@@ -132,7 +133,6 @@ function showPosition(position) {
   		url:"http://maps.googleapis.com/maps/api/geocode/json?latlng="+latlong+"&sensor=true",
   		method:"GET",
   		success:function(data){
-  		debugger;
   		},
   		error:function(xhr,data){
   			window.alert("Server Error. Please refresh.");
@@ -155,11 +155,12 @@ function createCards(data){
 			$("#upperCards").empty();
 			$("#banner-request-div").hide();
 			$("#banner-add-request-div").hide();
+			userData=data.UserData;
 		}
 		//
 		for(var i = 0;i<data.UserData.length;i++){
 			var img = getCropImage(data.UserData[i]);
-			content = '<div class="img-thumbnail" style="margin: 3px 10px;color:black">';
+			content = '<div class="img-thumbnail" style="margin: 3px 10px;color:black" onclick="editProduct(\''+data.UserData[i]._id+'\')">';
 			if(data.UserData[i].categoryDetails.sowing!=null && data.UserData[i].categoryDetails.sowing!=""){
 			content += '<div style="height: 16px;width: 100%;background: #c7b1b1a6;color: black;font-size: smaller;line-height: 16px;margin-bottom:2px">Sowing : '+new Date(data.UserData[i].categoryDetails.sowing).toDateString()+'</div>';
 			}else{
@@ -227,6 +228,35 @@ function getCropImage(data){
 function getImageName(data){
 	if(data != ""){
 		return "resources/images/"+data.toLowerCase()+".jpg";
+	}
+}
+function editProduct(data){
+	var product = null;
+	for(var i=0;i<userData.length;i++){
+		if(userData[i]._id==data){
+			product=userData[i];
+		}
+	}
+	if(userData!=null){
+		openEditForm(product);
+	}
+}
+
+function openEditForm(product){
+	openBlackDropForAddCrop();
+	$("#addCropForm h2")[0].innerHTML="Edit Your Crop";
+	$("#addCropNameEle")[0].value=product.title;
+	$("#addCropDescEle")[0].value=product.description;
+	$("#addCropColorEle")[0].value=product.categoryDetails.color;
+	//$("#addCropAddressEle").value(product.categoryDetails.color)
+	$("#addCropSizeEle")[0].value=product.categoryDetails.size;
+	$("#addCropYieldEle")[0].value=product.categoryDetails.yield;
+	$("#addCropGrowSpecsEle")[0].value=product.categoryDetails.poly_house;
+	$("#addCropSowDateEle")[0].value=product.categoryDetails.sowing;
+	$("#addCropHarvestDateEle")[0].value=product.categoryDetails.harvesting;
+	$("#addCropButton")[0].value="Edit Crop";
+	$("#addCropButton")[0].onclick=function(){
+		addProduct(product._id);
 	}
 }
 </script>
