@@ -7,6 +7,7 @@ import javax.websocket.server.PathParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -78,6 +79,20 @@ public class ProductHandlingController {
 	public ResponseEntity addProductToCart(HttpServletRequest request,@RequestBody CartDetailsDTO cartDetailDTO) {
 		try {
 			cartHandlingService.updateCart(request, cartDetailDTO);
+			return new ResponseEntity<HttpStatus>(HttpStatus.OK);
+		}catch(Exception e) {
+			System.out.println("--------------------------------------------------------");
+			System.out.println("[LOG] - {Adding Product Details} (error) :"+e.getMessage());
+			System.out.println("--------------------------------------------------------");
+			return new ResponseEntity(e.getMessage(),HttpStatus.BAD_REQUEST);
+		}
+	}
+	
+	@SuppressWarnings({ "rawtypes", "unchecked" })
+	@DeleteMapping("/deleteProduct")
+	public ResponseEntity deleteProduct(HttpServletRequest request,@RequestBody String id) {
+		try {
+			productService.deleteProduct(id);
 			return new ResponseEntity<HttpStatus>(HttpStatus.OK);
 		}catch(Exception e) {
 			System.out.println("--------------------------------------------------------");

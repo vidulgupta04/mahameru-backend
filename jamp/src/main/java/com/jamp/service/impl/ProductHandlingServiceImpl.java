@@ -143,6 +143,12 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 		//listOfProducts.addAll(ProductDetailsMapper.productEntityToDtoListMapper(productDetailsRepo.findAll()));
 		return mapOfData;
 	}
+
+	@Override
+	public boolean deleteProduct(String id) {
+		productDetailsRepo.deleteById(id);
+		return true;
+	}
 	
 	
 }

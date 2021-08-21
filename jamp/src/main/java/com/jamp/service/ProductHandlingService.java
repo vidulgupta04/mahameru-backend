@@ -13,4 +13,5 @@ public interface ProductHandlingService {
 	public ProductDetailsDTO getProductDetails(String title,int quantity);
 	public void increaseQuantity(Map<String, Integer> productDetails);
 	public Map<String, Object> getAllProducts(HttpServletRequest request) throws Exception; 
+	public boolean deleteProduct(String id);
 }
