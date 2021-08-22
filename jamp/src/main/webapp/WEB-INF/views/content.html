@@ -181,8 +181,8 @@ function createCards(data){
 				}
 				content += '<img src='+img+' style="width:160px;height: 125px;margin:2px;" onerror=this.src="resources/images/ad-2.jpg">';
 				content += '<div class="row" style="justify-content: space-between;width: 100%;padding: 0px 10px 0px 10px;position: relative;bottom: 35px;color: white;height: 0px;margin:0px;">'
-					+'<div style="background: red;width: 25px;height: 25px;padding-top: 6px;border-radius: 30px;font-size: 10px;box-shadow: 0px 0px 20px 0px red;border: 1px solid #999999;"><i class="fa fa-trash" aria-hidden="true" onclick="deleteProduct(\''+data.UserData[i]._id+'\')"></i></div>'
-					+'<div style="background: #007bff;width: 25px;height: 25px;padding-top: 6px;border-radius: 30px;font-size: 10px;box-shadow: 0px 0px 20px 0px #007bff;border: 1px solid #999999;"><i class="fa fa-text-height" aria-hidden="true" onclick="editProduct(\''+data.UserData[i]._id+'\')"></i></div></div>';
+					+'<div style="background: red;width: 30px;height: 30px;padding-top: 8px;border-radius: 30px;font-size: 12px;box-shadow: 0px 0px 20px 0px red;border: 1px solid #999999;"><i class="fa fa-trash" aria-hidden="true" onclick="deleteProduct(\''+data.UserData[i]._id+'\')"></i></div>'
+					+'<div style="background: #007bff;width: 30px;height: 30px;padding-top: 8px;border-radius: 30px;font-size: 12px;box-shadow: 0px 0px 20px 0px #007bff;border: 1px solid #999999;"><i class="fa fa-text-height" aria-hidden="true" onclick="editProduct(\''+data.UserData[i]._id+'\')"></i></div></div>';
 				if(data.UserData[i].categoryDetails.harvesting!=null && data.UserData[i].categoryDetails.harvesting!=""){
 				content += '<div style="height: 16px;width: 100%;background: #b5c7b1a6;color: black;font-size: smaller;line-height: 16px;margin-bottom:2px">Harvesting : '+new Date(data.UserData[i].categoryDetails.harvesting).toDateString()+'</div>';
 				}
