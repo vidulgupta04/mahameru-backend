@@ -80,6 +80,12 @@ public class TestController {
 		modelView.setViewName("index");
 		return modelView;
 	}
+	@RequestMapping("/farmbook")
+	public ModelAndView getFarmbookHome() {
+		ModelAndView modelView = new ModelAndView();
+		modelView.setViewName("index");
+		return modelView;
+	}
 	@GetMapping("/admin")
 	private void getAll() {
 		/*
