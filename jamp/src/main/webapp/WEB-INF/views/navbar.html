@@ -39,7 +39,7 @@ $(document).ready(function(){
 				content = '<div style="height: 30px;width: 30px;border:2px solid black;border-radius: 20px;text-align: center;">' 
 				+'<i class="fa fa-user" style="font-size: 20px;margin:5px;" aria-hidden="true"></i> </div> <div style="padding-left: 10px">'
 				+'<h4 id="profileTitle" style="margin: 0px">'+response.firstName +' '+response.lastName+'</h4> <a onclick="editProfile()"><h6 style="margin: 0px"><u>Edit profile</u></h6></a>'
-				+'<div style="padding: 10px;margin: 12px 0px;background: red;box-shadow: 0px 0px 10px 2px gray;font-weight: bold;width: 56%;cursor:pointer;text-align: center;" onclick="document.cookie==\'\';window.location.reload();">Logout</div></div>';
+				+'<div style="padding: 10px;margin: 12px 0px;background: red;box-shadow: 0px 0px 10px 2px gray;font-weight: bold;width: 56%;cursor:pointer;text-align: center;" onclick="logout()">Logout</div></div>';
 				$("#loginRequest").hide();
 				$("#userProfile").css("display","inline-flex");
 				$("#userProfile").html(content);
@@ -66,6 +66,20 @@ function editProfile(){
 		},
 		error:function(xhr,data){
 			window.alert("Profile details not found. Please refresh and retry login. Or Contact Administrator.");
+		}
+	})
+}
+
+function logout(){
+	$.ajax({
+		url:"logout",
+		method:"GET",
+		contentType:"application/json",
+		success:function(data){
+			window.location.reload();
+		},
+		error:function(xhr,data){
+			window.location.reload();
 		}
 	})
 }

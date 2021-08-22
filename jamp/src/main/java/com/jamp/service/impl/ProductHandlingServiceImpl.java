@@ -163,9 +163,9 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 	public Map<String, Object> getAllProducts() throws Exception {
 		Map<String,Object> mapOfData = new HashMap<>();
 		Query query = new Query();
-		final Pageable pageableRequest = PageRequest.of(0, 5);
+		final Pageable pageableRequest = PageRequest.of(0, 10);
 		query.with(pageableRequest);
-		mapOfData.put("AllData", mongoTemplate.find(query,Product.class));
+		mapOfData.put("AllData",  mongoTemplate.find(query,Product.class));
 		return mapOfData;
 	}
 	

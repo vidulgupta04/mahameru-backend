@@ -83,4 +83,21 @@ public class LoginServiceImpl implements LoginService {
 		response.addCookie(new Cookie("User-Auth", authValue));
 	}
 
+	@Override
+	public void logoutUser(HttpServletRequest request, HttpServletResponse response) throws Exception {
+		UserAuth userAuth = new UserAuth();
+		Cookie[] cookie = request.getCookies();
+		String userAuthCookie = null;
+		for(Cookie cookieArray : cookie) {
+			if(cookieArray.getName().equals("User-Auth")) {
+				userAuthCookie=cookieArray.getValue();
+			}
+		}
+		userAuth = userAuthRepo.findByUserAuthValue(userAuthCookie);
+		if(!ObjectUtils.isEmpty(userAuth)) {
+			userAuthRepo.delete(userAuth);
+		}
+		response.addCookie(new Cookie("User-Auth",""));
+	}
+
 }

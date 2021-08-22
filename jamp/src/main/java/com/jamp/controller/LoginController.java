@@ -58,4 +58,17 @@ public class LoginController {
 			return new ResponseEntity(e.getMessage(),HttpStatus.BAD_REQUEST);
 		}
 	}
+	@SuppressWarnings({ "rawtypes", "unchecked" })
+	@GetMapping("/logout")
+	private ResponseEntity logoutUser(HttpServletRequest request,HttpServletResponse response) {
+		try {
+			loginService.logoutUser(request,response);
+			return new ResponseEntity(true,HttpStatus.OK);
+		}catch (Exception e) {
+			System.out.println("--------------------------------------------------------");
+			System.out.println("[LOG] - {User Profile Creation} (error) :"+e.getMessage());
+			System.out.println("--------------------------------------------------------");
+			return new ResponseEntity(e.getMessage(),HttpStatus.BAD_REQUEST);
+		}
+	}
 }

@@ -16,31 +16,31 @@
 </div>
 <div id="upperCards" class="row" style="text-align:center; width: 100%;height: 250px;background:  linear-gradient(0deg, rgb(34 195 69) 0%, rgb(45 253 176) 100%);box-shadow: inset 1px 1px 20px grey;margin:0px;flex-direction: column;overflow: auto;padding-top: 10px">
 <div class="img-thumbnail" style="margin: 3px 10px;color:black;height: 220px;">
-	<img src="resources/images/ad-2.jpg" style="height: 125px">
+	<div style="height: 125px;background: #80808085;width: 184px"></div>
 	<div class="card" style="margin:20px 0px;">
-	<label>Crop Name : Bell Pepper</label>
-	<label>Capsicum</label>
+	<label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label>
+	<label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label>
 	</div>
 </div>
 <div class="img-thumbnail" style="margin: 3px 10px;color:black;height: 220px;">
-	<img src="resources/images/ad-2.jpg" style="height: 125px">
+	<div style="height: 125px;background: #80808085;width: 184px"></div>
 	<div class="card" style="margin:20px 0px;">
-	<label>Crop Name : Bell Pepper</label>
-	<label>Capsicum</label>
+	<label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label>
+	<label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label>
 	</div>
 </div>
 <div class="img-thumbnail" style="margin: 3px 10px;color:black;height: 220px;">
-	<img src="resources/images/ad-2.jpg" style="height: 125px">
+	<div style="height: 125px;background: #80808085;width: 184px"></div>
 	<div class="card" style="margin:20px 0px;">
-	<label>Crop Name : Bell Pepper</label>
-	<label>Capsicum</label>
+	<label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label>
+	<label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label>
 	</div>
 </div>
 <div class="img-thumbnail" style="margin: 3px 10px;color:black;height: 220px;">
-	<img src="resources/images/ad-2.jpg" style="height: 125px">
+	<div style="height: 125px;background: #80808085;width: 184px"></div>
 	<div class="card" style="margin:20px 0px;">
-	<label>Crop Name : Bell Pepper</label>
-	<label>Capsicum</label>
+	<label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label>
+	<label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label>
 	</div>
 </div>
 </div>
@@ -69,7 +69,7 @@
 var userData;
 $(document).ready(function(){
 	var Tabledata;
-	if(document.cookie == ""){
+	if(document.cookie == "" || document.cookie.split("=")[1]==""){
 		$("#addBtn").hide();
 		$.ajax({
 			async:false,
@@ -83,15 +83,15 @@ $(document).ready(function(){
 			}
 		})
 	}else{
-		$("#banner-request-div").hide();
+		if(document.cookie != "" && document.cookie.split("=")[1]!=""){
 		$.ajax({
 			async:false,
 			url:"getAllProduct",
 			method:"GET",
 			success:function(data){
-				if(document.cookie != ""){
+				
+					$("#banner-request-div").hide();
 					createCards(data);
-				}
 				cropNames=data.cropNames;
 				//createDataList(data);
 				Tabledata=data.AllData;
@@ -100,6 +100,7 @@ $(document).ready(function(){
 				window.alert("Server Error. Please refresh.");
 			}
 		})
+		}
 	}
 	//getLocation();
 	
@@ -170,35 +171,51 @@ function createCards(data){
 			$("#banner-request-div").hide();
 			$("#banner-add-request-div").hide();
 			userData=data.UserData;
+			for(var i = 0;i<data.UserData.length;i++){
+				var img = getCropImage(data.UserData[i]);
+				content = '<div class="img-thumbnail" style="margin: 3px 10px;color:black;width:184px">';
+				if(data.UserData[i].categoryDetails.sowing!=null && data.UserData[i].categoryDetails.sowing!=""){
+				content += '<div style="height: 16px;width: 100%;background: #c7b1b1a6;color: black;font-size: smaller;line-height: 16px;margin-bottom:2px">Sowing : '+new Date(data.UserData[i].categoryDetails.sowing).toDateString()+'</div>';
+				}else{
+					content += '<div style="height: 16px;width: 100%;"></div>';
+				}
+				content += '<img src='+img+' style="width:160px;height: 125px;margin:2px;" onerror=this.src="resources/images/ad-2.jpg">';
+				content += '<div class="row" style="justify-content: space-between;width: 100%;padding: 0px 10px 0px 10px;position: relative;bottom: 35px;color: white;height: 0px;margin:0px;">'
+					+'<div style="background: black;width: 30px;height: 30px;padding-top: 6px;border-radius: 30px;"><i class="fa fa-trash" aria-hidden="true" onclick="deleteProduct(\''+data.UserData[i]._id+'\')"></i></div>'
+					+'<div style="background: black;width: 30px;height: 30px;padding-top: 6px;border-radius: 30px;"><i class="fa fa-text-height" aria-hidden="true" onclick="editProduct(\''+data.UserData[i]._id+'\')"></i></div></div>';
+				if(data.UserData[i].categoryDetails.harvesting!=null && data.UserData[i].categoryDetails.harvesting!=""){
+				content += '<div style="height: 16px;width: 100%;background: #b5c7b1a6;color: black;font-size: smaller;line-height: 16px;margin-bottom:2px">Harvesting : '+new Date(data.UserData[i].categoryDetails.harvesting).toDateString()+'</div>';
+				}
+				else{
+					content += '<div style="height: 16px;width: 100%;"></div>';
+				}
+				if(data.UserData[i].categoryDetails.colored_crop=="true"){
+					content += '<div class="card" style="font-size:12px;">	<label>'+data.UserData[i].categoryDetails.color +' '+data.UserData[i].title+'</label>';
+				}else{
+					content += '<div class="card" style="font-size:12px;">	<label>'+data.UserData[i].title+'</label>';
+				}
+				content += '<label>Size : '+data.UserData[i].categoryDetails.size+' Sq.ft.</label>';
+				content += '<label>Yield : '+data.UserData[i].categoryDetails.yield+' Kgs.</label></div></div>';
+				$("#upperCards").append(content);
+			}
+			if(data.UserData.length>0 && data.UserData.length<2){
+				content = '<div class="img-thumbnail" style="margin: 3px 10px;color:black;height: 231px;width: 184px;position:relative;margin:5px"><div style="background: #00000052;width: 184px;height: 231px;margin: -5px;position: absolute;z-index: 9;text-align: center;justify-content: center;display: flex;flex-direction: column;padding: 0px 0px 40px 0px;color: white;" onclick="openBlackDropForAddCrop()"><i class="fa fa-plus-circle" aria-hidden="true"></i>ADD CROP</div><div style="height: 165px;background: #80808085;"></div><div class="card" style="margin:5px 0px;"><label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label><label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label></div></div>';
+				content += '<div class="img-thumbnail" style="margin: 3px 10px;color:black;height: 231px;width: 184px;position:relative;margin:5px"><div style="background: #00000052;width: 184px;height: 231px;margin: -5px;position: absolute;z-index: 9;text-align: center;justify-content: center;display: flex;flex-direction: column;padding: 0px 0px 40px 0px;color: white;" onclick="openBlackDropForAddCrop()"><i class="fa fa-plus-circle" aria-hidden="true"></i>ADD CROP</div><div style="height: 165px;background: #80808085;"></div><div class="card" style="margin:5px 0px;"><label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label><label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label></div></div>';
+				content += '<div class="img-thumbnail" style="margin: 3px 10px;color:black;height: 231px;width: 184px;position:relative;margin:5px"><div style="background: #00000052;width: 184px;height: 231px;margin: -5px;position: absolute;z-index: 9;text-align: center;justify-content: center;display: flex;flex-direction: column;padding: 0px 0px 40px 0px;color: white;" onclick="openBlackDropForAddCrop()"><i class="fa fa-plus-circle" aria-hidden="true"></i>ADD CROP</div><div style="height: 165px;background: #80808085;"></div><div class="card" style="margin:5px 0px;"><label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label><label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label></div></div>';
+				$("#upperCards").append(content);
+			}
+			else if(data.UserData.length>0 && data.UserData.length<3){
+				content = '<div class="img-thumbnail" style="margin: 3px 10px;color:black;height: 231px;width: 184px;position:relative;margin:5px"><div style="background: #00000052;width: 184px;height: 231px;margin: -5px;position: absolute;z-index: 9;text-align: center;justify-content: center;display: flex;flex-direction: column;padding: 0px 0px 40px 0px;color: white;" onclick="openBlackDropForAddCrop()"><i class="fa fa-plus-circle" aria-hidden="true"></i>ADD CROP</div><div style="height: 165px;background: #80808085;"></div><div class="card" style="margin:5px 0px;"><label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label><label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label></div></div>';
+				content += '<div class="img-thumbnail" style="margin: 3px 10px;color:black;height: 231px;width: 184px;position:relative;margin:5px"><div style="background: #00000052;width: 184px;height: 231px;margin: -5px;position: absolute;z-index: 9;text-align: center;justify-content: center;display: flex;flex-direction: column;padding: 0px 0px 40px 0px;color: white;" onclick="openBlackDropForAddCrop()"><i class="fa fa-plus-circle" aria-hidden="true"></i>ADD CROP</div><div style="height: 165px;background: #80808085;"></div><div class="card" style="margin:5px 0px;"><label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label><label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label></div></div>';
+				$("#upperCards").append(content);
+			}
+			else {
+				content = '<div class="img-thumbnail" style="margin: 3px 10px;color:black;height: 231px;width: 184px;position:relative;margin:5px"><div style="background: #00000052;width: 184px;height: 231px;margin: -5px;position: absolute;z-index:9;text-align: center;justify-content: center;display: flex;flex-direction: column;padding: 0px 0px 40px 0px;color: white;" onclick="openBlackDropForAddCrop()"><i class="fa fa-plus-circle" aria-hidden="true"></i>ADD CROP</div><div style="height: 165px;background: #80808085;"></div><div class="card" style="margin:5px 0px;"><label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label><label style="background: #80808085;color: white;height: 16px;margin:4px 8px 4px 8px;"></label></div></div>';
+				$("#upperCards").append(content);
+			}
 		}
 		//
-		for(var i = 0;i<data.UserData.length;i++){
-			var img = getCropImage(data.UserData[i]);
-			content = '<div class="img-thumbnail" style="margin: 3px 10px;color:black">';
-			if(data.UserData[i].categoryDetails.sowing!=null && data.UserData[i].categoryDetails.sowing!=""){
-			content += '<div style="height: 16px;width: 100%;background: #c7b1b1a6;color: black;font-size: smaller;line-height: 16px;margin-bottom:2px">Sowing : '+new Date(data.UserData[i].categoryDetails.sowing).toDateString()+'</div>';
-			}else{
-				content += '<div style="height: 16px;width: 100%;"></div>';
-			}
-			content += '<img src='+img+' style="width:160px;height: 125px;margin:2px;" onerror=this.src="resources/images/ad-2.jpg">';
-			content += '<div class="row" style="justify-content: space-between;width: 100%;padding: 0px 10px 0px 10px;position: relative;bottom: 35px;color: white;height: 0px;margin:0px;">'
-				+'<div style="background: black;width: 30px;height: 30px;padding-top: 6px;border-radius: 30px;"><i class="fa fa-trash" aria-hidden="true" onclick="deleteProduct(\''+data.UserData[i]._id+'\')"></i></div>'
-				+'<div style="background: black;width: 30px;height: 30px;padding-top: 6px;border-radius: 30px;"><i class="fa fa-text-height" aria-hidden="true" onclick="editProduct(\''+data.UserData[i]._id+'\')"></i></div></div>';
-			if(data.UserData[i].categoryDetails.harvesting!=null && data.UserData[i].categoryDetails.harvesting!=""){
-			content += '<div style="height: 16px;width: 100%;background: #b5c7b1a6;color: black;font-size: smaller;line-height: 16px;margin-bottom:2px">Harvesting : '+new Date(data.UserData[i].categoryDetails.harvesting).toDateString()+'</div>';
-			}
-			else{
-				content += '<div style="height: 16px;width: 100%;"></div>';
-			}
-			if(data.UserData[i].categoryDetails.colored_crop=="true"){
-				content += '<div class="card" style="font-size:12px;">	<label>'+data.UserData[i].categoryDetails.color +' '+data.UserData[i].title+'</label>';
-			}else{
-				content += '<div class="card" style="font-size:12px;">	<label>'+data.UserData[i].title+'</label>';
-			}
-			content += '<label>Size : '+data.UserData[i].categoryDetails.size+' Sq.ft.</label>';
-			content += '<label>Yield : '+data.UserData[i].categoryDetails.yield+' Kgs.</label></div></div>';
-			$("#upperCards").append(content);
-		}
+		
 		/* for(var i=0;i<(data.AllData.length!=null?5:0);i++){
 			var img = getCropImage(data.AllData[i]);
 			content = '<div class="row" style="width: 100%;margin:5px 0px;border: 1px solid #c7c6c6;">';
