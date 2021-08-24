@@ -10,6 +10,7 @@ public class UserProfileDTO {
 	private String mobileNo;
 	private String gstNo;
 	private String email;
+	private List<Address> addresses;
 	private boolean isVerified = false;
 	private int roleId;
 	private List<ProductDetailsDTO> cart;
@@ -48,6 +49,12 @@ public class UserProfileDTO {
 	}
 	public void setEmail(String email) {
 		this.email = email;
+	}
+	public List<Address> getAddresses() {
+		return addresses;
+	}
+	public void setAddresses(List<Address> addresses) {
+		this.addresses = addresses;
 	}
 	public boolean isVerified() {
 		return isVerified;

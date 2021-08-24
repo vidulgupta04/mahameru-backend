@@ -1,5 +1,7 @@
 package com.jamp.dto;
 
+import java.util.List;
+
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
@@ -11,6 +13,7 @@ public class RegistrationProfileDTO {
 	private String mobileNo;
 	private String gstNo;
 	private String email;
+	private List<Address> addresses;
 	@NotNull @NotBlank(message = "User Name is required")
 	private String username;
 	@NotNull @NotBlank(message = "Password is required")
@@ -52,6 +55,12 @@ public class RegistrationProfileDTO {
 	}
 	public void setEmail(String email) {
 		this.email = email;
+	}
+	public List<Address> getAddresses() {
+		return addresses;
+	}
+	public void setAddresses(List<Address> addresses) {
+		this.addresses = addresses;
 	}
 	public String getUsername() {
 		return username;

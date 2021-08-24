@@ -34,8 +34,23 @@
 			<div style="color:black;text-align: left"><label>*Farmer Name</label></div>
 			<input id="firstNameRegEle" type="text" required class="form-control" placeholder="Farmer Name" oninput="this.classList.remove('input-error');$('#firstNameRegEleError').hide();">
 			<div id="firstNameRegEleError" class="input-error-div">Please enter your name</div>
-			<div style="color:black;text-align: left"><label>Farm Name/Address</label></div>
-			<input id="companyNameRegEle" type="text" class="form-control" placeholder="Farm Name & Address">
+			<div style="color:black;text-align: left"><label>Farm Name</label></div>
+			<input id="companyNameRegEle" type="text" class="form-control" placeholder="Farm Name & Address" oninput="this.classList.remove('input-error');$('#companyNameRegEleError').hide();">
+			<div id="companyNameRegEleError" class="input-error-div">Please give your farm a name, be it farm1</div>
+			<div style="color:black;text-align: left"><label>Address Lane 1</label></div>
+			<input id="addressLane1RegEle" type="text" class="form-control" placeholder="House No/Plot No" oninput="this.classList.remove('input-error');$('#addressLane1RegEleError').hide();">
+			<div id="addressLane1RegEleError" class="input-error-div">Please enter your address</div>
+			<div style="color:black;text-align: left"><label>Address Lane 2</label></div>
+			<input id="addressLane2RegEle" type="text" class="form-control" placeholder="Area/Locality/Disctrict">
+			<div style="color:black;text-align: left"><label>City</label></div>
+			<input id="addressCityRegEle" type="text" class="form-control" placeholder="City" oninput="this.classList.remove('input-error');$('#addressCityRegEleError').hide();">
+			<div id="addressCityRegEleError" class="input-error-div">Please enter your city</div>
+			<div style="color:black;text-align: left"><label>State</label></div>
+			<input id="addressStateRegEle" type="text" class="form-control" placeholder="State" oninput="this.classList.remove('input-error');$('#addressStateRegEleError').hide();">
+			<div id="addressStateRegEleError" class="input-error-div">Please enter your state</div>
+			<div style="color:black;text-align: left"><label>Pin Code</label></div>
+			<input id="addressPinCodeRegEle" type="number" maxlength="6" class="form-control" placeholder="Pin Code" oninput="this.classList.remove('input-error');$('#addressPinCodeRegEleError').hide();">
+			<div id="addressPinCodeRegEleError" class="input-error-div">Please enter your pin code</div>
 			<div style="color:black;text-align: left"><label>*Mobile No.</label></div>
 			<input id="mobNoRegEle" type="tel" class="form-control" required placeholder="Mobile No." oninput="this.classList.remove('input-error');$('#mobNoRegEleError').hide();">
 			<div id="mobNoRegEleError" class="input-error-div">Please enter a valid mobile number</div>
@@ -68,7 +83,9 @@
 			<input id="addCropColorEle" type="text" class="form-control" placeholder="Yellow Red ....">
 			<div style="color:black;text-align: left"><label>*Please specify colored crop</label></div>
 			<div style="color:black;text-align: left"><label>Farm Name/Address</label></div>
-			<input id="addCropAddressEle" type="text" class="form-control" placeholder="Farm Name & Address">
+			<input id="addCropAddressEle" type="text" class="form-control" placeholder="Farm Name & Address" list="addresses">
+			<datalist id="addresses">
+			</datalist>
 			<div style="color:black;text-align: left"><label>*Size of Field</label></div>
 			<div style="width: 100%;display: flex;"><input id="addCropSizeEle" type="number" class="form-control" style="width:80%" placeholder="1200 1600 ..." oninput="this.classList.remove('input-error');$('#addCropSizeEleError').hide();"><div style="color:black;text-align: center;width: 20%"><label>Sq. Ft.</label></div></div>
 			<div id="addCropSizeEleError" class="input-error-div">Please specify size of field</div>
@@ -129,6 +146,16 @@ function openBlackDropForRegister(){
 	$('#confirmPasswordRegEleError').hide();
 	$("#firstNameRegEle")[0].classList.remove('input-error');
 	$('#firstNameRegEleError').hide();
+	$("#companyNameRegEle")[0].classList.remove('input-error');
+	$('#companyNameRegEleError').hide();
+	$("#addressLane1RegEle")[0].classList.remove('input-error');
+	$('#addressLane1RegEleError').hide();
+	$("#addressCityRegEle")[0].classList.remove('input-error');
+	$('#addressCityRegEleError').hide();
+	$("#addressStateRegEle")[0].classList.remove('input-error');
+	$('#addressStateRegEleError').hide();
+	$("#addressPinCodeRegEle")[0].classList.remove('input-error');
+	$('#addressPinCodeRegEleError').hide();
 	$("#mobNoRegEle")[0].classList.remove('input-error');
 	$('#mobNoRegEleError').hide();
 	$("#emailRegEle")[0].classList.remove('input-error');
@@ -180,6 +207,14 @@ function openBlackDropForAddCrop(){
 	$('#addCropHarvestDateEleError').hide();
 	$("#addCropButton")[0].onclick=function(){
 		addProduct();
+	}
+	var options = '';
+	if(addresses!=[]){
+		for (var i = 0; i < addresses.length; i++) {
+		  options += '<option value="' + addresses[i].name + '" >'+addresses[i].addressLane1+' '+addresses[i].addressLane2+','+addresses[i].city+','+addresses[i].state+' '+addresses[i].pinCode+'</option>';
+		}
+	
+		$("#addresses")[0].innerHTML=options;
 	}
 }
 function closeBlackDrop(){
@@ -311,8 +346,138 @@ function completeRegisteration(googleAccount){
 			$("#firstNameRegEleError").slideDown(1000);
 			return;
 		}
+		if($("#companyNameRegEle").val()!=""){
+			if($("#addressLane1RegEle").val()==""){
+				$("#addressLane1RegEle")[0].classList.add("input-error");
+				$("#addressLane1RegEleError").slideDown(1000);
+				return;
+			}
+			if($("#addressCityRegEle").val()==""){
+				$("#addressCityRegEle")[0].classList.add("input-error");
+				$("#addressCityRegEleError").slideDown(1000);
+				return;
+			}
+			if($("#addressStateRegEle").val()==""){
+				$("#addressStateRegEle")[0].classList.add("input-error");
+				$("#addressStateRegEleError").slideDown(1000);
+				return;
+			}
+			if($("#addressPinCodeRegEle").val()==""){
+				$("#addressPinCodeRegEle")[0].classList.add("input-error");
+				$("#addressPinCodeRegEle").slideDown(1000);
+				return;
+			}
+			
+		}
+		if($("#addressLane1RegEle").val()!=""){
+			if($("#companyNameRegEle").val()==""){
+				$("#companyNameRegEle")[0].classList.add("input-error");
+				$("#companyNameRegEleError").slideDown(1000);
+				return;
+			}
+			if($("#addressCityRegEle").val()==""){
+				$("#addressCityRegEle")[0].classList.add("input-error");
+				$("#addressCityRegEleError").slideDown(1000);
+				return;
+			}
+			if($("#addressStateRegEle").val()==""){
+				$("#addressStateRegEle")[0].classList.add("input-error");
+				$("#addressStateRegEleError").slideDown(1000);
+				return;
+			}
+			if($("#addressPinCodeRegEle").val()==""){
+				$("#addressPinCodeRegEle")[0].classList.add("input-error");
+				$("#addressPinCodeRegEle").slideDown(1000);
+				return;
+			}
+			
+		}
+		if($("#addressCityRegEle").val()!=""){
+			if($("#companyNameRegEle").val()==""){
+				$("#companyNameRegEle")[0].classList.add("input-error");
+				$("#companyNameRegEleError").slideDown(1000);
+				return;
+			}
+			if($("#addressLane1RegEle").val()==""){
+				$("#addressLane1RegEle")[0].classList.add("input-error");
+				$("#addressLane1RegEleError").slideDown(1000);
+				return;
+			}
+			if($("#addressStateRegEle").val()==""){
+				$("#addressStateRegEle")[0].classList.add("input-error");
+				$("#addressStateRegEleError").slideDown(1000);
+				return;
+			}
+			if($("#addressPinCodeRegEle").val()==""){
+				$("#addressPinCodeRegEle")[0].classList.add("input-error");
+				$("#addressPinCodeRegEle").slideDown(1000);
+				return;
+			}
+			
+		}
+		if($("#addressStateRegEle").val()!=""){
+			if($("#companyNameRegEle").val()==""){
+				$("#companyNameRegEle")[0].classList.add("input-error");
+				$("#companyNameRegEleError").slideDown(1000);
+				return;
+			}
+			if($("#addressLane1RegEle").val()==""){
+				$("#addressLane1RegEle")[0].classList.add("input-error");
+				$("#addressLane1RegEleError").slideDown(1000);
+				return;
+			}
+			if($("#addressCityRegEle").val()==""){
+				$("#addressCityRegEle")[0].classList.add("input-error");
+				$("#addressCityRegEleError").slideDown(1000);
+				return;
+			}
+			if($("#addressPinCodeRegEle").val()==""){
+				$("#addressPinCodeRegEle")[0].classList.add("input-error");
+				$("#addressPinCodeRegEle").slideDown(1000);
+				return;
+			}
+			
+		}
+		if($("#addressPinCodeRegEle").val()!=""){
+			if($("#companyNameRegEle").val()==""){
+				$("#companyNameRegEle")[0].classList.add("input-error");
+				$("#companyNameRegEleError").slideDown(1000);
+				return;
+			}
+			if($("#addressLane1RegEle").val()==""){
+				$("#addressLane1RegEle")[0].classList.add("input-error");
+				$("#addressLane1RegEleError").slideDown(1000);
+				return;
+			}
+			if($("#addressCityRegEle").val()==""){
+				$("#addressCityRegEle")[0].classList.add("input-error");
+				$("#addressCityRegEleError").slideDown(1000);
+				return;
+			}
+			if($("#addressStateRegEle").val()==""){
+				$("#addressStateRegEle")[0].classList.add("input-error");
+				$("#addressStateRegEleEle").slideDown(1000);
+				return;
+			}
+			
+		}
 		obj.firstName=$("#firstNameRegEle").val();
-		obj.companyName=$("#companyNameRegEle").val();
+		//obj.companyName=$("#companyNameRegEle").val();
+		var objAddress = null;
+		if($("#companyNameRegEle").val()!=""){
+			objAddress = new Object();
+			objAddress.name=$("#companyNameRegEle").val();
+			objAddress.addressLane1=$("#addressLane1RegEle").val();
+			objAddress.addressLane2=$("#addressLane2RegEle").val();
+			objAddress.city=$("#addressCityRegEle").val();
+			objAddress.state=$("#addressStateRegEle").val();
+			objAddress.pinCode=$("#addressPinCodeRegEle").val();
+		}
+		if(objAddress!=null){
+			var listAddress = []
+			obj.addresses = [];
+			obj.addresses.push(objAddress);
+		}
 		if(!$("#mobNoRegEle").intlTelInput("isValidNumber")){
 			$("#mobNoRegEle")[0].classList.add("input-error");
 			$("#mobNoRegEleError").slideDown(1000);

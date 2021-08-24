@@ -1,7 +1,11 @@
 package com.jamp.entity;
 
+import java.util.List;
+
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+
+import com.jamp.dto.Address;
 
 @Document(collection = "profile")
 public class Profile {
@@ -13,6 +17,7 @@ public class Profile {
 	private String mobileNo;
 	private String gstNo;
 	private String email;
+	private List<Address> addresses;
 	private Long creationTime; 
 	private boolean isVerified = false;
 	public String get_id() {
@@ -47,6 +52,12 @@ public class Profile {
 	}
 	public String getGstNo() {
 		return gstNo;
+	}
+	public List<Address> getAddresses() {
+		return addresses;
+	}
+	public void setAddresses(List<Address> addresses) {
+		this.addresses = addresses;
 	}
 	public void setGstNo(String gstNo) {
 		this.gstNo = gstNo;

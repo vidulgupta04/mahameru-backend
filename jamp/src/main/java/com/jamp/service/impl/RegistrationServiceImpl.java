@@ -46,6 +46,7 @@ public class RegistrationServiceImpl implements RegistrationService {
 				userProfile.setMobileNo(profile.getMobileNo());
 				userProfile.setGstNo(profile.getGstNo());
 				userProfile.setEmail(profile.getEmail());
+				userProfile.setAddresses(profile.getAddresses());
 				userProfile.setCreationTime(new Date().getTime());
 				userProfile=profileRepo.save(userProfile);
 				User user = new User();

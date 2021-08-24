@@ -1,5 +1,7 @@
 package com.jamp.mapper;
 
+import java.util.ArrayList;
+
 import org.springframework.util.ObjectUtils;
 
 import com.jamp.dto.UserProfileDTO;
@@ -39,6 +41,11 @@ public class UserProfileMapper {
 				userProfileDTO.setEmail(userProfile.getEmail());
 			}else {
 				userProfileDTO.setEmail("");
+			}
+			if(!ObjectUtils.isEmpty(userProfile.getAddresses())) {
+				userProfileDTO.setAddresses(userProfile.getAddresses());
+			}else {
+				userProfileDTO.setAddresses(new ArrayList<>());
 			}
 			userProfileDTO.setVerified(userProfile.isVerified());
 			userProfileDTO.setRoleId(roleID);
