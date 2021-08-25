@@ -108,6 +108,28 @@
 			<div id="errorMsgProd" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
 			<input id="addCropButton" class="btn btn-success" type="button" style="margin: 20px" onclick="addProduct()" value="Add Crop"/>
 		</form>
+		<form id="addressForm" style="display: none;margin-bottom: 0px">
+		<h2 style="color:black">Add Address</h2>
+			<div style="color:black;text-align: left"><label>Farm Name</label></div>
+			<input id="addressFormFarmNameEle" type="text" class="form-control" placeholder="Farm Name & Address" oninput="this.classList.remove('input-error');$('#addressFormFarmNameEleError').hide();">
+			<div id="addressFormFarmNameEleError" class="input-error-div">Please give your farm a name, be it farm1</div>
+			<div style="color:black;text-align: left"><label>Address Lane 1</label></div>
+			<input id="addressFormLane1Ele" type="text" class="form-control" placeholder="House No/Plot No" oninput="this.classList.remove('input-error');$('#addressFormLane1EleError').hide();">
+			<div id="addressFormLane1EleError" class="input-error-div">Please enter your address</div>
+			<div style="color:black;text-align: left"><label>Address Lane 2</label></div>
+			<input id="addressFormLane2Ele" type="text" class="form-control" placeholder="Area/Locality/Disctrict">
+			<div style="color:black;text-align: left"><label>City</label></div>
+			<input id="addressFormCityEle" type="text" class="form-control" placeholder="City" oninput="this.classList.remove('input-error');$('#addressFormCityEleError').hide();">
+			<div id="addressFormCityEleError" class="input-error-div">Please enter your city</div>
+			<div style="color:black;text-align: left"><label>State</label></div>
+			<input id="addressFormStateEle" type="text" class="form-control" placeholder="State" oninput="this.classList.remove('input-error');$('#addressFormStateEleError').hide();">
+			<div id="addressFormStateEleError" class="input-error-div">Please enter your state</div>
+			<div style="color:black;text-align: left"><label>Pin Code</label></div>
+			<input id="addressFormPinCodeEle" type="number" maxlength="6" class="form-control" placeholder="Pin Code" oninput="this.classList.remove('input-error');$('#addressFormPinCodeEleError').hide();">
+			<div id="addressFormPinCodeEleError" class="input-error-div">Please enter your pin code</div>
+			<div id="errorMsgFilter" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
+			<input id="applyFilterEle" class="btn btn-success" type="button" style="margin: 20px" onclick="registerUser()" value="Add Address"/>
+		</form>
 		<div id="my-signin2" style="margin:0px 20px;display: inline-flex;"></div>
 	</div>
 	</div>
@@ -175,6 +197,19 @@ function openBlackDropForFilter(){
 	$("#navbar").hide();
 	$("#blackDrop").css("height",document.body.offsetHeight);
 	document.getElementById("filterForm").reset();
+}
+function openBlackDropForAddress(){
+	$("#blackDrop").show();
+	$("#registerForm").hide();
+	$("#loginForm").hide();
+	$("#filterForm").hide();
+	$("#addressForm").show();
+	$("#my-signin2").hide();
+	$("#addCropForm").hide();
+	$("#advertisement").hide();
+	$("#navbar").hide();
+	$("#blackDrop").css("height",document.body.offsetHeight);
+	document.getElementById("addressForm").reset();
 }
 function openBlackDropForAddCrop(){
 	$("#blackDrop").show();
