@@ -8,12 +8,15 @@
     padding: 10px;
     font-size: 80px;
 "></i>
-<div id="usernameDiv" style="color:black"></div>
-<div id="mobileDiv" style="color:black;font-size: 12px;"></div>
-<div id="emailDiv" style="color:black;font-size: 12px;"></div>
+<div id="usernameDiv" class="row" style="color:black;text-align: center;justify-content: center;"></div>
+<div id="mobileDiv" class="row" style="color:black;font-size: 12px;text-align: center;justify-content: center;"></div>
+<div id="emailDiv" class="row" style="color:black;font-size: 12px;text-align: center;justify-content: center;"></div>
+<div id="editProfileBtnDiv" class="row" style="color:black;font-size: 12px;margin-top:10px;text-align: center;justify-content: center;">
+	<div style="border:1px solid;padding: 2px" onclick="openBlackDropForEditProfile();setFormValue();"><i class="fa fa-i-cursor" aria-hidden="true"></i>&nbsp;&nbsp;Edit Profile</div>
+</div>
 </div>
 <div class="col-md-12" style="text-align: center;">
-<div id="editProfile" style="margin-bottom: 0px;padding-left:20px">
+<div id="editProfile" style="margin-bottom: 10px;">
 			<!-- <div style="color:black;text-align: left"><label>Farmer Name</label></div>
 			<div style="display: inline-flex;width: 100%">
 			<input id="firstNameEditEle" type="text" disabled required class="form-control" placeholder="Farmer Name">
@@ -29,12 +32,7 @@
 			<input id="companyNameEditEle" type="text" disabled class="form-control" placeholder="Farm Name & Address">
 			<i class="fa fa-edit" style="font-size: 20px;color: black;width:5%" onclick="enableElement('companyNameEditEle')"></i>
 			</div> -->
-			<div class="card" style="color:black;display: flex;text-align: center;flex-direction: row;justify-content: space-around;font-size: 12px;margin:10px 0px">
-				<div>1.</div>
-				<div>Home</div>
-				<div style="max-width: 50%">A-1/22 Satyawati Colony Ashok Vihar Ph-3, New Delhi, Delhi, 110052</div>
-				<i class="fa fa-trash" aria-hidden="true" style="padding-top: 3px"></i>
-				<i class="fa fa-text-height" aria-hidden="true" style="padding-top: 3px"></i>
+			<div id="addressList">
 			</div>
 			<div class="row" style="margin:0px;color: black;text-align: right;justify-content: flex-end;">
     			<div style="border: 1px solid;padding:2px;font-size:12px;" onclick="openBlackDropForAddress();"> <i class="fa fa-plus" aria-hidden="true"></i> Add Address </div>
@@ -62,57 +60,157 @@ function enableElement(element){
 }
 function confirmEdit(){
 	var obj = new Object();
-	obj.firstName=$("#firstNameEditEle").val();
-	obj.lastName=$("#lastNameEditEle").val();
+	obj.firstName=$("#firstNameEditProfileEle").val();
+	//obj.lastName=$("#lastNameEditEle").val();
 	if(obj.firstName==""){
-		$("#errorMsgEdit").html("Please provide First Name");
-		$("#errorMsgEdit").slideDown(1000);
-		setTimeout(function(){ $("#errorMsgEdit").slideUp(1000); }, 3000);	
+		$("#firstNameEditProfileEle")[0].classList.add("input-error");
+		$("#firstNameEditProfileEleError").slideDown(1000);
 		return;
 	}
-	obj.companyName=$("#companyNameEditEle").val();
-	obj.mobileNo=$("#mobNoEditEle").val();
-	if($("#mobNoEditEle").val() == null || $("#mobNoEditEle").val() == ""){
-		$("#errorMsgEdit").html("Please provide your Mobile no.");
-		$("#errorMsgEdit").slideDown(1000);
-		setTimeout(function(){ $("#errorMsgEdit").slideUp(1000); }, 3000);
+	if(!$("#mobNoEditProfileEle").intlTelInput("isValidNumber")){
+		$("#mobNoEditProfileEle")[0].classList.add("input-error");
+		$("#mobNoEditProfileEleError").slideDown(1000);
 		return;
 	}
+	obj.mobileNo=$("#mobNoEditProfileEle").intlTelInput("getNumber");
 	var regex="^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$";
-	if($("#emailEditEle").val().match(regex) == null){
-		$("#errorMsgEdit").html("Invalid email ID");
-		$("#errorMsgEdit").slideDown(1000);
-		setTimeout(function(){ $("#errorMsgEdit").slideUp(1000); }, 3000);
+	if($("#emailEditProfileEle").val().match(regex) == null){
+		$("#emailEditProfileEle")[0].classList.add("input-error");
+		$("#emailEditProfileEleError").slideDown(1000);
 		return;
 	}
-	obj.email=$("#emailEditEle").val();
+	obj.email=$("#emailEditProfileEle").val();
 	$.ajax({
 		url:"updateProfile",
 		data:JSON.stringify(obj),
 		method:"PUT",
 		contentType:"application/json",
 		success:function(data){
-			$("#profileTitle").html(data.firstName+" "+data.lastName)
+			//$("#profileTitle").html(data.firstName+" "+data.lastName)
 			window.location.href="/farmbook"
 		},
 		error:function(xhr,data){
-			window.alert("Profile details not updated. Please refresh and retry login. Or Contact Administrator.");
+			$("#errorMsgEditProfile").html("Couldn't update your profile details. Please connect with administrator");
+			$("#errorMsgEditProfile").slideDown(1000);
+			setTimeout(function(){ $("#errorMsgEditProfile").slideUp(1000); }, 3000);
+			return;
 		}
 	})
 }
-$("#mobNoEditEle").intlTelInput({
-    allowDropdown:true,
-    autoHideDialCode:true,
-    initialCountry:"IN",
-    preferredCountries: ["ae","in"],
-    separateDialCode:true
-  });
   
 $(document).ready(function() {
 	$("#usernameDiv")[0].innerHTML=userDataGlobal.firstName;
 	$("#mobileDiv")[0].innerHTML=userDataGlobal.mobileNo;
 	$("#emailDiv")[0].innerHTML=userDataGlobal.email;
-	$("#profileDiv").css("height",document.body.offsetHeight);
+	if(userDataGlobal.addresses.length<4){
+		$("#profileDiv").css("height",document.body.offsetHeight);
+	}
+	createAddressCard();
 });
+function setFormValue(){
+	$("#firstNameEditProfileEle")[0].value=userDataGlobal.firstName;
+	$("#mobNoEditProfileEle").intlTelInput("setNumber",userDataGlobal.mobileNo);
+	$("#emailEditProfileEle")[0].value=userDataGlobal.email;
+}
 
+function createAddressCard(){
+	var content = ''; 
+	for(var i=0;i<userDataGlobal.addresses.length;i++){
+		content+='<div class="card" style="color:black;display: flex;text-align: center;flex-direction: row;justify-content: space-around;font-size: 12px;margin:10px 0px">'
+		+'<div>'+(i+1)+'</div>'
+		+'<div>'+userDataGlobal.addresses[i].name+'</div>'
+		+'<div style="max-width: 50%">'+userDataGlobal.addresses[i].addressLane1+' '+userDataGlobal.addresses[i].addressLane2+', '+ userDataGlobal.addresses[i].city+', '+ userDataGlobal.addresses[i].state+', '+ userDataGlobal.addresses[i].pinCode+'</div>'
+		+'<i class="fa fa-trash" aria-hidden="true" style="padding-top: 3px" onclick="deleteAddress('+i+');"></i>'
+		+'<i class="fa fa-text-height" aria-hidden="true" style="padding-top: 3px" onclick="editAddress('+i+');"></i>'
+		+'</div>';
+	}
+	document.getElementById("addressList").innerHTML=content;
+	
+}
+var addressIndex;
+function editAddress(index){
+	addressIndex=index;
+	var address = userDataGlobal.addresses[index];
+	openBlackDropForAddress();
+	$("#addressForm h2")[0].innerHTML="Edit Address";
+	$("#addAddressBtn").hide();
+	$("#editAddressBtn").show();
+	$("#addressFormFarmNameEle").val(address.name);
+	$("#addressFormLane1Ele").val(address.addressLane1);
+	$("#addressFormLane2Ele").val(address.addressLane2);
+	$("#addressFormCityEle").val(address.city);
+	$("#addressFormStateEle").val(address.state);
+	$("#addressFormPinCodeEle").val(address.pinCode);
+}
+function deleteAddress(index){
+	if (confirm("Confirm want to delete this address?")) {
+		$.ajax({
+			async:false,
+			url:"deleteAddress/"+index,
+			method:"DELETE",
+			success:function(data){
+				window.location.reload();
+			},
+			error:function(xhr,data){
+				$("#errorMsgEdit").html("Error in deleting your Address. Please contact Administrator. Or try again later");
+				$("#errorMsgEdit").slideDown(1000);
+				setTimeout(function(){ $("#errorMsgEdit").slideUp(1000); }, 4000);
+				return;
+			}
+		}) 
+		} else {
+		  return;
+		}	
+}
+function updateAddress(){
+	if($("#addressFormFarmNameEle").val()==""){
+		$("#addressFormFarmNameEle")[0].classList.add("input-error");
+		$("#addressFormFarmNameEleError").slideDown(1000);
+		return;
+	}
+		if($("#addressFormLane1Ele").val()==""){
+			$("#addressFormLane1Ele")[0].classList.add("input-error");
+			$("#addressFormLane1EleError").slideDown(1000);
+			return;
+		}
+		if($("#addressFormCityEle").val()==""){
+			$("#addressFormCityEle")[0].classList.add("input-error");
+			$("#addressFormCityEleError").slideDown(1000);
+			return;
+		}
+		if($("#addressFormStateEle").val()==""){
+			$("#addressFormStateEle")[0].classList.add("input-error");
+			$("#addressFormStateEleError").slideDown(1000);
+			return;
+		}
+		if($("#addressFormPinCodeEle").val()==""){
+			$("#addressFormPinCodeEle")[0].classList.add("input-error");
+			$("#addressFormPinCodeEleError").slideDown(1000);
+			return;
+		}
+		var objAddress = new Object();
+		objAddress.name=$("#addressFormFarmNameEle").val();
+		objAddress.addressLane1=$("#addressFormLane1Ele").val();
+		objAddress.addressLane2=$("#addressFormLane2Ele").val();
+		objAddress.city=$("#addressFormCityEle").val();
+		objAddress.state=$("#addressFormStateEle").val();
+		objAddress.pinCode=$("#addressFormPinCodeEle").val();
+		$.ajax({
+			async:false,
+			data:JSON.stringify(objAddress),
+			url:"editAddress/"+addressIndex,
+			method:"PUT",
+			contentType:"application/json",
+			success:function(data){
+				$("#blackDrop").hide();
+				window.location.reload();
+			},
+			error:function(xhr,data){
+				$("#errorMsgAddAddress").html("Error in adding your Address. Please contact Administrator. Or try again later");
+				$("#errorMsgAddAddress").slideDown(1000);
+				setTimeout(function(){ $("#errorMsgAddAddress").slideUp(1000); }, 4000);
+				return;
+			}
+		})
+}
 </script>

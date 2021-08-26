@@ -128,7 +128,23 @@
 			<input id="addressFormPinCodeEle" type="number" maxlength="6" class="form-control" placeholder="Pin Code" oninput="this.classList.remove('input-error');$('#addressFormPinCodeEleError').hide();">
 			<div id="addressFormPinCodeEleError" class="input-error-div">Please enter your pin code</div>
 			<div id="errorMsgFilter" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
-			<input id="applyFilterEle" class="btn btn-success" type="button" style="margin: 20px" onclick="registerUser()" value="Add Address"/>
+			<input id="addAddressBtn" class="btn btn-success" type="button" style="margin: 20px" onclick="addAddress()" value="Add"/>
+			<input id="editAddressBtn" class="btn btn-success" type="button" style="margin: 20px;display: none;" onclick="updateAddress()" value="Save"/>
+			<div id="errorMsgAddAddress" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
+		</form>
+		<form id="editProfileForm" style="display: none;margin-bottom: 0px">
+			<h2 style="color:black">Edit Profile</h2>
+			<div style="color:black;text-align: left"><label>*Farmer Name</label></div>
+			<input id="firstNameEditProfileEle" type="text" class="form-control" placeholder="Farmer Name" oninput="this.classList.remove('input-error');$('#firstNameEditProfileEleError').hide();">
+			<div id="firstNameEditProfileEleError" class="input-error-div">Please enter your name</div>
+			<div style="color:black;text-align: left"><label>*Mobile No.</label></div>
+			<input id="mobNoEditProfileEle" type="tel" class="form-control" placeholder="Mobile No." oninput="this.classList.remove('input-error');$('#mobNoEditProfileEleError').hide();">
+			<div id="mobNoEditProfileEleError" class="input-error-div">Please enter a valid mobile number</div>
+			<div style="color:black;text-align: left"><label>*Email ID</label></div>
+			<input id="emailEditProfileEle" type="text" class="form-control" placeholder="Email ID" oninput="this.classList.remove('input-error');$('#emailEditProfileEleError').hide();">
+			<div id="emailEditProfileEleError" class="input-error-div">Please enter your e-mail ID</div>
+			<input id="saveProfileBtn" class="btn btn-success" type="button" style="margin: 20px" onclick="confirmEdit()" value="Save"/>
+			<div id="errorMsgEditProfile" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
 		</form>
 		<div id="my-signin2" style="margin:0px 20px;display: inline-flex;"></div>
 	</div>
@@ -141,6 +157,8 @@ function openBlackDropForLogin(){
 	$("#registerForm").hide();
 	$("#filterForm").hide();
 	$("#addCropForm").hide();
+	$("#addressForm").hide();
+	$("#editProfileForm").hide();
 	$("#advertisement").show();
 	$("#navbar").hide();
 	$("#blackDrop").css("height",document.body.offsetHeight);
@@ -156,10 +174,15 @@ function openBlackDropForRegister(){
 	$("#loginForm").hide();
 	$("#filterForm").hide();
 	$("#addCropForm").hide();
+	$("#addressForm").hide();
+	$("#editProfileForm").hide();
 	$("#advertisement").show();
 	$("#navbar").hide();
 	$("#blackDrop").css("height",document.body.offsetHeight);
 	document.getElementById("registerForm").reset();
+	$("#registerForm h2")[0].innerHTML="Registeration Form";
+	$("#initiatReg").show();
+	$("#completeReg").hide();
 	$("#userNameRegEle")[0].classList.remove('input-error');
 	$('#userNameRegEleError').hide();
 	$("#passWordRegEle")[0].classList.remove('input-error');
@@ -186,11 +209,34 @@ function openBlackDropForRegister(){
 	$("#initiatReg").show();
 	$("#completeReg").hide();
 }
+function openBlackDropForEditProfile(){
+	$("#blackDrop").show();
+	$("#registerForm").hide();
+	$("#loginForm").hide();
+	$("#filterForm").hide();
+	$("#editProfileForm").show();
+	$("#addressForm").hide();
+	$("#my-signin2").hide();
+	$("#addCropForm").hide();
+	$("#advertisement").show();
+	$("#navbar").hide();
+	$("#blackDrop").css("height",document.body.offsetHeight);
+	document.getElementById("editProfileForm").reset();
+	$("#mobNoEditProfileEle").intlTelInput({
+	    allowDropdown:true,
+	    autoHideDialCode:true,
+	    initialCountry:"IN",
+	    preferredCountries: ["ae","in"],
+	    separateDialCode:true
+	  })
+}
 function openBlackDropForFilter(){
 	$("#blackDrop").show();
 	$("#registerForm").hide();
 	$("#loginForm").hide();
 	$("#filterForm").show();
+	$("#editProfileForm").hide();
+	$("#addressForm").hide();
 	$("#my-signin2").hide();
 	$("#addCropForm").hide();
 	$("#advertisement").hide();
@@ -203,11 +249,16 @@ function openBlackDropForAddress(){
 	$("#registerForm").hide();
 	$("#loginForm").hide();
 	$("#filterForm").hide();
+	$("#editProfileForm").hide();
 	$("#addressForm").show();
 	$("#my-signin2").hide();
 	$("#addCropForm").hide();
 	$("#advertisement").hide();
 	$("#navbar").hide();
+	$("#addressForm h2")[0].innerHTML="Add Address";
+	$("#addAddressBtn")[0].value="Add";
+	$("#addAddressBtn").show();
+	$("#editAddressBtn").hide();
 	$("#blackDrop").css("height",document.body.offsetHeight);
 	document.getElementById("addressForm").reset();
 }
@@ -216,6 +267,7 @@ function openBlackDropForAddCrop(){
 	$("#registerForm").hide();
 	$("#loginForm").hide();
 	$("#filterForm").hide();
+	$("#addressForm").hide();
 	$("#my-signin2").hide();
 	$("#addCropForm").show();
 	$("#advertisement").hide();
@@ -637,6 +689,58 @@ function addProduct(id){
 			return;
 		}
 	}) 
+}
+
+function addAddress(){
+	if($("#addressFormFarmNameEle").val()==""){
+		$("#addressFormFarmNameEle")[0].classList.add("input-error");
+		$("#addressFormFarmNameEleError").slideDown(1000);
+		return;
+	}
+		if($("#addressFormLane1Ele").val()==""){
+			$("#addressFormLane1Ele")[0].classList.add("input-error");
+			$("#addressFormLane1EleError").slideDown(1000);
+			return;
+		}
+		if($("#addressFormCityEle").val()==""){
+			$("#addressFormCityEle")[0].classList.add("input-error");
+			$("#addressFormCityEleError").slideDown(1000);
+			return;
+		}
+		if($("#addressFormStateEle").val()==""){
+			$("#addressFormStateEle")[0].classList.add("input-error");
+			$("#addressFormStateEleError").slideDown(1000);
+			return;
+		}
+		if($("#addressFormPinCodeEle").val()==""){
+			$("#addressFormPinCodeEle")[0].classList.add("input-error");
+			$("#addressFormPinCodeEleError").slideDown(1000);
+			return;
+		}		
+		var objAddress = new Object();
+		objAddress.name=$("#addressFormFarmNameEle").val();
+		objAddress.addressLane1=$("#addressFormLane1Ele").val();
+		objAddress.addressLane2=$("#addressFormLane2Ele").val();
+		objAddress.city=$("#addressFormCityEle").val();
+		objAddress.state=$("#addressFormStateEle").val();
+		objAddress.pinCode=$("#addressFormPinCodeEle").val();
+		$.ajax({
+			async:false,
+			data:JSON.stringify(objAddress),
+			url:"addAddress",
+			method:"POST",
+			contentType:"application/json",
+			success:function(data){
+				$("#blackDrop").hide();
+				window.location.reload();
+			},
+			error:function(xhr,data){
+				$("#errorMsgAddAddress").html("Error in adding your Address. Please contact Administrator. Or try again later");
+				$("#errorMsgAddAddress").slideDown(1000);
+				setTimeout(function(){ $("#errorMsgAddAddress").slideUp(1000); }, 4000);
+				return;
+			}
+		})
 }
 var populated = false;
 function populateDataList(){

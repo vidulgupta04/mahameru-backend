@@ -1,7 +1,11 @@
 package com.jamp.service.impl;
 
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
@@ -10,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
+import com.jamp.dto.Address;
 import com.jamp.dto.RegistrationProfileDTO;
 import com.jamp.dto.UserProfileDTO;
 import com.jamp.entity.Profile;
@@ -122,6 +127,97 @@ public class RegistrationServiceImpl implements RegistrationService {
 			}
 		}
 		return null;
+	}
+
+	@SuppressWarnings("unchecked")
+	@Override
+	public UserProfileDTO addAddress(Address address, HttpServletRequest request) throws Exception {
+		String userId=null;
+		try {
+			userId=getUserId(request);
+			if(ObjectUtils.isEmpty(userId)) {
+				throw new Exception("Invalid Cookie");
+			}else {
+				Optional<User> user = userRepo.findById(userId);
+				if(user.isPresent()) {
+						User userProfile = user.get();
+						List<Address> addresses = userProfile.getUserProfile().getAddresses();
+						if(ObjectUtils.isEmpty(addresses)) {
+							addresses = new ArrayList<>();
+						}
+						addresses.add(address);
+						userProfile.getUserProfile().setAddresses(addresses);
+						profileRepo.save(userProfile.getUserProfile());
+						return UserProfileMapper.userProfileMapper(user.get().getUserProfile(),user.get().getRole().getRoleId());
+				}
+			}
+			
+		}catch (Exception e) {
+			throw new Exception("Server Error");
+		}
+		return new UserProfileDTO();
+	}
+
+	@Override
+	public UserProfileDTO editAddress(Integer index,Address address, HttpServletRequest request) throws Exception {
+		String userId=null;
+		try {
+			userId=getUserId(request);
+			if(ObjectUtils.isEmpty(userId)) {
+				throw new Exception("Invalid Cookie");
+			}else {
+				Optional<User> user = userRepo.findById(userId);
+				if(user.isPresent()) {
+						User userProfile = user.get();
+						List<Address> addresses = userProfile.getUserProfile().getAddresses();
+						if(ObjectUtils.isEmpty(addresses)) {
+							addresses = new ArrayList<>();
+						}
+						else {
+							addresses.set(index, address);
+						}
+						userProfile.getUserProfile().setAddresses(addresses);
+						profileRepo.save(userProfile.getUserProfile());
+						return UserProfileMapper.userProfileMapper(user.get().getUserProfile(),user.get().getRole().getRoleId());
+				}
+			}
+			
+		}catch (Exception e) {
+			throw new Exception("Server Error");
+		}
+		return new UserProfileDTO();
+	}
+
+	@SuppressWarnings("unlikely-arg-type")
+	@Override
+	public UserProfileDTO deleteAddress(Integer index, HttpServletRequest request) throws Exception {
+		String userId=null;
+		try {
+			userId=getUserId(request);
+			if(ObjectUtils.isEmpty(userId)) {
+				throw new Exception("Invalid Cookie");
+			}else {
+				Optional<User> user = userRepo.findById(userId);
+				if(user.isPresent()) {
+						User userProfile = user.get();
+						List<Address> addresses = userProfile.getUserProfile().getAddresses();
+						if(ObjectUtils.isEmpty(addresses)) {
+							addresses = new ArrayList<>();
+						}
+						else {
+							Address deleteAddress = addresses.get(index);
+							addresses.remove(deleteAddress);
+						}
+						userProfile.getUserProfile().setAddresses(addresses);
+						profileRepo.save(userProfile.getUserProfile());
+						return UserProfileMapper.userProfileMapper(user.get().getUserProfile(),user.get().getRole().getRoleId());
+				}
+			}
+			
+		}catch (Exception e) {
+			throw new Exception("Server Error");
+		}
+		return new UserProfileDTO();
 	}
 
 }
