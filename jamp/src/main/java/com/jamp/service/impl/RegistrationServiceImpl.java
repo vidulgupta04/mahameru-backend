@@ -145,6 +145,11 @@ public class RegistrationServiceImpl implements RegistrationService {
 						if(ObjectUtils.isEmpty(addresses)) {
 							addresses = new ArrayList<>();
 						}
+						for(Address alreadyPresent : addresses) {
+							if(alreadyPresent.getName().equals(address.getName())) {
+								throw new Exception("Same Address Name");
+							}
+						}
 						addresses.add(address);
 						userProfile.getUserProfile().setAddresses(addresses);
 						profileRepo.save(userProfile.getUserProfile());
@@ -172,10 +177,14 @@ public class RegistrationServiceImpl implements RegistrationService {
 						List<Address> addresses = userProfile.getUserProfile().getAddresses();
 						if(ObjectUtils.isEmpty(addresses)) {
 							addresses = new ArrayList<>();
+							index=0;
 						}
-						else {
-							addresses.set(index, address);
+						for(int i=0;i<addresses.size();i++) {
+							if(i!=index && addresses.get(i).getName().equals(address.getName())) {
+								throw new Exception("Same Address Name");
+							}
 						}
+						addresses.set(index, address);
 						userProfile.getUserProfile().setAddresses(addresses);
 						profileRepo.save(userProfile.getUserProfile());
 						return UserProfileMapper.userProfileMapper(user.get().getUserProfile(),user.get().getRole().getRoleId());

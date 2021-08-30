@@ -115,7 +115,7 @@ $(document).ready(function(){
 	            { data: "title" , title:"Crop Name" },
 	            { data: "description", title:"Desc." },
 	            { data: "categoryDetails.color", title:"Color" },
-	            //{ data: "categoryDetails.pin_code", title:"PIN Code" },
+	            { data: "categoryDetails.pinCode", title:"PIN Code" },
 	            { data: "categoryDetails.poly_house", title:"Poly Housed","render": function ( data ) {
 	                if(data=="true"){
 	                	return "Yes";
@@ -281,7 +281,7 @@ function openEditForm(product){
 	$("#addCropNameEle")[0].value=product.title;
 	$("#addCropDescEle")[0].value=product.description;
 	$("#addCropColorEle")[0].value=product.categoryDetails.color;
-	//$("#addCropAddressEle").value(product.categoryDetails.color)
+	$("#addCropAddressEle")[0].value=product.categoryDetails.farm_address;
 	$("#addCropSizeEle")[0].value=product.categoryDetails.size;
 	$("#addCropYieldEle")[0].value=product.categoryDetails.yield;
 	$("#addCropGrowSpecsEle")[0].value=product.categoryDetails.poly_house;

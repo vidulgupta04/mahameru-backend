@@ -83,9 +83,10 @@
 			<input id="addCropColorEle" type="text" class="form-control" placeholder="Yellow Red ....">
 			<div style="color:black;text-align: left"><label>*Please specify colored crop</label></div>
 			<div style="color:black;text-align: left"><label>Farm Name/Address</label></div>
-			<input id="addCropAddressEle" type="text" class="form-control" placeholder="Farm Name & Address" list="addresses">
+			<input id="addCropAddressEle" type="text" class="form-control" placeholder="Farm Name & Address" list="addresses" onchange="this.classList.remove('input-error');$('#addCropAddressEleError').hide();">
 			<datalist id="addresses">
 			</datalist>
+			<div id="addCropAddressEleError" class="input-error-div">Please select a farm address, or add them in your profile</div>
 			<div style="color:black;text-align: left"><label>*Size of Field</label></div>
 			<div style="width: 100%;display: flex;"><input id="addCropSizeEle" type="number" class="form-control" style="width:80%" placeholder="1200 1600 ..." oninput="this.classList.remove('input-error');$('#addCropSizeEleError').hide();"><div style="color:black;text-align: center;width: 20%"><label>Sq. Ft.</label></div></div>
 			<div id="addCropSizeEleError" class="input-error-div">Please specify size of field</div>
@@ -616,6 +617,17 @@ function addProduct(id){
 		$("#addCropNameEleError").slideDown(1000);
 		return;
 	}
+	if($("#addCropAddressEle").val()==""){
+		$("#addCropAddressEle")[0].classList.add("input-error");
+		$("#addCropAddressEleError").slideDown(1000);
+		return;
+	}
+	var pinCode;
+	for (var i = 0; i < addresses.length; i++) {
+			if(addresses[i].name==$("#addCropAddressEle").val()){
+				pinCode=addresses[i].pinCode;
+			}		  
+	}
 /* 	var a = /(^[1-9][0-9]{5}$)/;  
     if (!a.test($("#addCropPinCodeEle").val()))   
     {  
@@ -659,6 +671,7 @@ function addProduct(id){
 	var category = {
 			"color" : $("#addCropColorEle").val(),
 			"farm_address" : $("#addCropAddressEle").val(),
+			"pinCode":pinCode,
 			"size" : $("#addCropSizeEle").val(),
 			"yield": $("#addCropYieldEle").val(),
 			"poly_house" : $("#addCropGrowSpecsEle").val(),
