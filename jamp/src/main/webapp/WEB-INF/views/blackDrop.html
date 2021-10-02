@@ -2,17 +2,17 @@
 	<div class="row" style="position: relative;top: 20px;margin: auto;background: white;border-radius: 5px;width:80%;justify-content: center">
 	<div style="width: 100%;color: black;position:relative;right:10px;text-align: right;" onclick="closeBlackDrop()"><i class="fa fa-times" style="font-size: 40px;"></i></div>
 	<div id="advertisement" class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding:15px;text-align: center;">
-	<img src="resources/images/ad-1.png" style="width:100%;height:auto;max-width: 868px;max-height: 786px;">
+	<img src="resources/images/Maha-meru-logo.jpeg" style="width:100%;height:auto;max-width: 868px;max-height: 786px;">
 	</div>
 	<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12" style="text-align: center;height: auto;overflow: auto;padding:15px;justify-content: center;'">
 		<form id="loginForm" style="display: none;max-width: 868px;text-align: center;justify-content: center; margin: auto;">
 		<h2 style="color:black"> Login Credentials</h2>
 			<div style="color:black;text-align: left"><label>Username</label></div>
 			<input id="userNameLoginEle" type="text" class="form-control" placeholder="Username" oninput="this.classList.remove('input-error');$('#userNameLoginEleError').hide();">
-			<div id="userNameLoginEleError" class="input-error-div">Please enter your username</div>
+			<div id="userNameLoginEleError" class="input-error-div">Enter valid username</div>
 			<div style="color:black;text-align: left"><label>Password</label></div>
 			<input id="passWordLoginEle" type="password" class="form-control" placeholder="Password" oninput="this.classList.remove('input-error');$('#passWordLoginEleError').hide();">
-			<div id="passWordLoginEleError" class="input-error-div">Please enter your password</div>
+			<div id="passWordLoginEleError" class="input-error-div">Enter valid password</div>
 			<div id="errorMsgLogin" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
 			<div style="display: inline-flex;">
 			<input type="button" class="btn btn-success" style="margin: 20px" onclick="loginUser()" value="Login"/>
@@ -23,40 +23,40 @@
 		<h2 style="color:black">Registration Form</h2>
 			<div style="color:black;text-align: left"><label>*Username</label></div>
 			<input id="userNameRegEle" type="text" required class="form-control" placeholder="Username" oninput="this.classList.remove('input-error');$('#userNameRegEleError').hide();">
-			<div id="userNameRegEleError" class="input-error-div">Please enter your username</div>
+			<div id="userNameRegEleError" class="input-error-div">Enter valid username</div>
 			<div style="color:black;text-align: left"><label>*Password</label></div>
 			<input id="passWordRegEle" type="password" required class="form-control" placeholder="Password" oninput="this.classList.remove('input-error');$('#passWordRegEleError').hide();">
-			<div id="passWordRegEleError" class="input-error-div">Please enter your password</div>
+			<div id="passWordRegEleError" class="input-error-div">Enter valid password</div>
 			<div id="formComp" style="display: none">
 			<div style="color:black;text-align: left"><label>*Confirm Password</label></div>
 			<input id="confirmPasswordRegEle" type="password" required class="form-control" placeholder="Confirm Password" oninput="this.classList.remove('input-error');$('#confirmPasswordRegEleError').hide();">
-			<div id="confirmPasswordRegEleError" class="input-error-div">Please confirm your password</div>
+			<div id="confirmPasswordRegEleError" class="input-error-div">Enter matching password</div>
 			<div style="color:black;text-align: left"><label>*Farmer Name</label></div>
 			<input id="firstNameRegEle" type="text" required class="form-control" placeholder="Farmer Name" oninput="this.classList.remove('input-error');$('#firstNameRegEleError').hide();">
-			<div id="firstNameRegEleError" class="input-error-div">Please enter your name</div>
+			<div id="firstNameRegEleError" class="input-error-div">Enter your name</div>
 			<div style="color:black;text-align: left"><label>Farm Name</label></div>
-			<input id="companyNameRegEle" type="text" class="form-control" placeholder="Farm Name & Address" oninput="this.classList.remove('input-error');$('#companyNameRegEleError').hide();">
-			<div id="companyNameRegEleError" class="input-error-div">Please give your farm a name, be it farm1</div>
+			<input id="companyNameRegEle" type="text" class="form-control" placeholder="Farm Name, nick name" oninput="this.classList.remove('input-error');$('#companyNameRegEleError').hide();">
+			<div id="companyNameRegEleError" class="input-error-div">Give your farm a name, be it farm1</div>
 			<div style="color:black;text-align: left"><label>Address Lane 1</label></div>
 			<input id="addressLane1RegEle" type="text" class="form-control" placeholder="House No/Plot No" oninput="this.classList.remove('input-error');$('#addressLane1RegEleError').hide();">
-			<div id="addressLane1RegEleError" class="input-error-div">Please enter your address</div>
+			<div id="addressLane1RegEleError" class="input-error-div">Enter your address</div>
 			<div style="color:black;text-align: left"><label>Address Lane 2</label></div>
 			<input id="addressLane2RegEle" type="text" class="form-control" placeholder="Area/Locality/Disctrict">
 			<div style="color:black;text-align: left"><label>City</label></div>
 			<input id="addressCityRegEle" type="text" class="form-control" placeholder="City" oninput="this.classList.remove('input-error');$('#addressCityRegEleError').hide();">
-			<div id="addressCityRegEleError" class="input-error-div">Please enter your city</div>
+			<div id="addressCityRegEleError" class="input-error-div">Enter your city</div>
 			<div style="color:black;text-align: left"><label>State</label></div>
 			<input id="addressStateRegEle" type="text" class="form-control" placeholder="State" oninput="this.classList.remove('input-error');$('#addressStateRegEleError').hide();">
-			<div id="addressStateRegEleError" class="input-error-div">Please enter your state</div>
+			<div id="addressStateRegEleError" class="input-error-div">Enter your state</div>
 			<div style="color:black;text-align: left"><label>Pin Code</label></div>
 			<input id="addressPinCodeRegEle" type="number" maxlength="6" class="form-control" placeholder="Pin Code" oninput="this.classList.remove('input-error');$('#addressPinCodeRegEleError').hide();">
-			<div id="addressPinCodeRegEleError" class="input-error-div">Please enter your pin code</div>
+			<div id="addressPinCodeRegEleError" class="input-error-div">Enter valid Pin Code</div>
 			<div style="color:black;text-align: left"><label>*Mobile No.</label></div>
 			<input id="mobNoRegEle" type="tel" class="form-control" required placeholder="Mobile No." oninput="this.classList.remove('input-error');$('#mobNoRegEleError').hide();">
-			<div id="mobNoRegEleError" class="input-error-div">Please enter a valid mobile number</div>
+			<div id="mobNoRegEleError" class="input-error-div">Enter a valid mobile number</div>
 			<div style="color:black;text-align: left"><label>*Email ID</label></div>
 			<input id="emailRegEle" type="text" class="form-control" required placeholder="Email ID" oninput="this.classList.remove('input-error');$('#emailRegEleError').hide();">
-			<div id="emailRegEleError" class="input-error-div">Please enter your e-mail ID</div>
+			<div id="emailRegEleError" class="input-error-div">Enter a valid E-mail ID</div>
 			</div>
 			<div id="errorMsgReg" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
 			<input id="completeReg" class="btn btn-success" type="button" style="margin: 20px;display: none" onclick="completeRegisteration()" value="Register"/>
@@ -76,23 +76,23 @@
 			<div style="color:black;text-align: left"><label>*Crop Name</label></div>
 			<input id="addCropNameEle" type="text" class="form-control" placeholder="Apple Banana ..." list="cropName" oninput="populateDataList();this.classList.remove('input-error');$('#addCropNameEleError').hide();">
 			<datalist id="cropName"></datalist>
-			<div id="addCropNameEleError" class="input-error-div">Please enter crop name or select from the given list</div>
+			<div id="addCropNameEleError" class="input-error-div">Enter crop name or select from the given list</div>
 			<div style="color:black;text-align: left"><label>Description</label></div>
 			<textarea id="addCropDescEle" class="form-control" placeholder="A little info about your crop..." maxlength="30"></textarea>
 			<div style="color:black;text-align: left"><label>Color</label></div>
 			<input id="addCropColorEle" type="text" class="form-control" placeholder="Yellow Red ....">
-			<div style="color:black;text-align: left"><label>*Please specify colored crop</label></div>
+			<div style="color:black;text-align: left"><label>*Specify color of crop</label></div>
 			<div style="color:black;text-align: left"><label>Farm Name/Address</label></div>
 			<input id="addCropAddressEle" type="text" class="form-control" placeholder="Farm Name & Address" list="addresses" onchange="this.classList.remove('input-error');$('#addCropAddressEleError').hide();">
 			<datalist id="addresses">
 			</datalist>
-			<div id="addCropAddressEleError" class="input-error-div">Please select a farm address, or add them in your profile</div>
-			<div style="color:black;text-align: left"><label>*Size of Field</label></div>
+			<div id="addCropAddressEleError" class="input-error-div">Select a farm address, or add them in your profile</div>
+			<div style="color:black;text-align: left"><label>*Size of Plantation</label></div>
 			<div style="width: 100%;display: flex;"><input id="addCropSizeEle" type="number" class="form-control" style="width:80%" placeholder="1200 1600 ..." oninput="this.classList.remove('input-error');$('#addCropSizeEleError').hide();"><div style="color:black;text-align: center;width: 20%"><label>Sq. Ft.</label></div></div>
-			<div id="addCropSizeEleError" class="input-error-div">Please specify size of field</div>
+			<div id="addCropSizeEleError" class="input-error-div">Specify size of plantation</div>
 			<div style="color:black;text-align: left"><label>*Approx. Yield</label></div>
 			<div style="width: 100%;display: flex;"><input id="addCropYieldEle" type="number" class="form-control" style="width:80%" placeholder="20 30 ..." oninput="this.classList.remove('input-error');$('#addCropYieldEleError').hide();"><div style="color:black;text-align: center;width: 20%"><label>Kgs.</label></div></div>
-			<div id="addCropYieldEleError" class="input-error-div">Please specify approx. yield</div>
+			<div id="addCropYieldEleError" class="input-error-div">Specify approx. yield</div>
 			<div style="color:black;text-align: left"><label>*Poly-housed?</label></div>
 			<select id="addCropGrowSpecsEle" class="form-control" onchange="this.classList.remove('input-error');$('#addCropGrowSpecsEleError').hide();">
 			<option hidden='true' selected>Select</option>
@@ -101,33 +101,33 @@
 			</select>
 			<div id="addCropGrowSpecsEleError" class="input-error-div">Please specify whether you are growing in polyhouse or not</div>
 			<div style="color:black;text-align: left"><label>*Date of Sowing</label></div>
-			<input id="addCropSowDateEle" type="date" class="form-control" oninput="this.classList.remove('input-error');$('#addCropSowDateEleError').hide();">
-			<div id="addCropSowDateEleError" class="input-error-div">Please specify date of sowing</div>
+			<input id="addCropSowDateEle" onkeydown="return false" type="date" class="form-control" oninput="this.classList.remove('input-error');$('#addCropSowDateEleError').hide();">
+			<div id="addCropSowDateEleError" class="input-error-div">Specify date of sowing</div>
 			<div style="color:black;text-align: left"><label>*Date of Harvesting</label></div>
-			<input id="addCropHarvestDateEle" type="date" class="form-control" oninput="this.classList.remove('input-error');$('#addCropHarvestDateEleError').hide();">
-			<div id="addCropHarvestDateEleError" class="input-error-div">Please specify date of harvesting</div>			
+			<input id="addCropHarvestDateEle" onkeydown="return false" type="date" class="form-control" oninput="this.classList.remove('input-error');$('#addCropHarvestDateEleError').hide();">
+			<div id="addCropHarvestDateEleError" class="input-error-div">Specify date of harvesting</div>			
 			<div id="errorMsgProd" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
 			<input id="addCropButton" class="btn btn-success" type="button" style="margin: 20px" onclick="addProduct()" value="Add Crop"/>
 		</form>
 		<form id="addressForm" style="display: none;margin-bottom: 0px">
 		<h2 style="color:black">Add Address</h2>
 			<div style="color:black;text-align: left"><label>Farm Name</label></div>
-			<input id="addressFormFarmNameEle" type="text" class="form-control" placeholder="Farm Name & Address" oninput="this.classList.remove('input-error');$('#addressFormFarmNameEleError').hide();">
-			<div id="addressFormFarmNameEleError" class="input-error-div">Please give your farm a name, be it farm1</div>
+			<input id="addressFormFarmNameEle" type="text" class="form-control" placeholder="Farm Name, nick name" oninput="this.classList.remove('input-error');$('#addressFormFarmNameEleError').hide();">
+			<div id="addressFormFarmNameEleError" class="input-error-div">Give your farm a name, be it farm1</div>
 			<div style="color:black;text-align: left"><label>Address Lane 1</label></div>
 			<input id="addressFormLane1Ele" type="text" class="form-control" placeholder="House No/Plot No" oninput="this.classList.remove('input-error');$('#addressFormLane1EleError').hide();">
-			<div id="addressFormLane1EleError" class="input-error-div">Please enter your address</div>
+			<div id="addressFormLane1EleError" class="input-error-div">Enter your address</div>
 			<div style="color:black;text-align: left"><label>Address Lane 2</label></div>
 			<input id="addressFormLane2Ele" type="text" class="form-control" placeholder="Area/Locality/Disctrict">
 			<div style="color:black;text-align: left"><label>City</label></div>
 			<input id="addressFormCityEle" type="text" class="form-control" placeholder="City" oninput="this.classList.remove('input-error');$('#addressFormCityEleError').hide();">
-			<div id="addressFormCityEleError" class="input-error-div">Please enter your city</div>
+			<div id="addressFormCityEleError" class="input-error-div">Enter your city</div>
 			<div style="color:black;text-align: left"><label>State</label></div>
 			<input id="addressFormStateEle" type="text" class="form-control" placeholder="State" oninput="this.classList.remove('input-error');$('#addressFormStateEleError').hide();">
-			<div id="addressFormStateEleError" class="input-error-div">Please enter your state</div>
+			<div id="addressFormStateEleError" class="input-error-div">Enter your state</div>
 			<div style="color:black;text-align: left"><label>Pin Code</label></div>
 			<input id="addressFormPinCodeEle" type="number" maxlength="6" class="form-control" placeholder="Pin Code" oninput="this.classList.remove('input-error');$('#addressFormPinCodeEleError').hide();">
-			<div id="addressFormPinCodeEleError" class="input-error-div">Please enter your pin code</div>
+			<div id="addressFormPinCodeEleError" class="input-error-div">Enter valid Pin Code</div>
 			<div id="errorMsgFilter" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
 			<input id="addAddressBtn" class="btn btn-success" type="button" style="margin: 20px" onclick="addAddress()" value="Add"/>
 			<input id="editAddressBtn" class="btn btn-success" type="button" style="margin: 20px;display: none;" onclick="updateAddress()" value="Save"/>
@@ -137,13 +137,13 @@
 			<h2 style="color:black">Edit Profile</h2>
 			<div style="color:black;text-align: left"><label>*Farmer Name</label></div>
 			<input id="firstNameEditProfileEle" type="text" class="form-control" placeholder="Farmer Name" oninput="this.classList.remove('input-error');$('#firstNameEditProfileEleError').hide();">
-			<div id="firstNameEditProfileEleError" class="input-error-div">Please enter your name</div>
+			<div id="firstNameEditProfileEleError" class="input-error-div">Enter your name</div>
 			<div style="color:black;text-align: left"><label>*Mobile No.</label></div>
 			<input id="mobNoEditProfileEle" type="tel" class="form-control" placeholder="Mobile No." oninput="this.classList.remove('input-error');$('#mobNoEditProfileEleError').hide();">
-			<div id="mobNoEditProfileEleError" class="input-error-div">Please enter a valid mobile number</div>
+			<div id="mobNoEditProfileEleError" class="input-error-div">Enter a valid mobile number</div>
 			<div style="color:black;text-align: left"><label>*Email ID</label></div>
 			<input id="emailEditProfileEle" type="text" class="form-control" placeholder="Email ID" oninput="this.classList.remove('input-error');$('#emailEditProfileEleError').hide();">
-			<div id="emailEditProfileEleError" class="input-error-div">Please enter your e-mail ID</div>
+			<div id="emailEditProfileEleError" class="input-error-div">Enter a valid E-mail ID</div>
 			<input id="saveProfileBtn" class="btn btn-success" type="button" style="margin: 20px" onclick="confirmEdit()" value="Save"/>
 			<div id="errorMsgEditProfile" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
 		</form>
@@ -337,6 +337,7 @@ function loginUser(googleAccount,registerLogin,userName,password){
 		method:"POST",
 		contentType:"application/json",
 		success:function(data){
+			userAuthGlobal=true;
 			var content;
 			if(googleAccount==null){
 				content = '<div style="height: 30px;width: 30px;border:2px solid black;border-radius: 20px;text-align: center;">' 
@@ -359,6 +360,7 @@ function loginUser(googleAccount,registerLogin,userName,password){
 			$("#errorMsgLogin").slideDown(1000);
 			setTimeout(function(){ $("#errorMsgLogin").slideUp(1000); }, 4000);
 			return;
+			userAuthGlobal=false;
 		}
 	})
 }
@@ -452,7 +454,7 @@ function completeRegisteration(googleAccount){
 			}
 			if($("#addressPinCodeRegEle").val()==""){
 				$("#addressPinCodeRegEle")[0].classList.add("input-error");
-				$("#addressPinCodeRegEle").slideDown(1000);
+				$("#addressPinCodeRegEleError").slideDown(1000);
 				return;
 			}
 			
@@ -475,7 +477,7 @@ function completeRegisteration(googleAccount){
 			}
 			if($("#addressPinCodeRegEle").val()==""){
 				$("#addressPinCodeRegEle")[0].classList.add("input-error");
-				$("#addressPinCodeRegEle").slideDown(1000);
+				$("#addressPinCodeRegEleError").slideDown(1000);
 				return;
 			}
 			
@@ -498,7 +500,7 @@ function completeRegisteration(googleAccount){
 			}
 			if($("#addressPinCodeRegEle").val()==""){
 				$("#addressPinCodeRegEle")[0].classList.add("input-error");
-				$("#addressPinCodeRegEle").slideDown(1000);
+				$("#addressPinCodeRegEleError").slideDown(1000);
 				return;
 			}
 			
@@ -521,7 +523,7 @@ function completeRegisteration(googleAccount){
 			}
 			if($("#addressPinCodeRegEle").val()==""){
 				$("#addressPinCodeRegEle")[0].classList.add("input-error");
-				$("#addressPinCodeRegEle").slideDown(1000);
+				$("#addressPinCodeRegEleError").slideDown(1000);
 				return;
 			}
 			
@@ -544,10 +546,18 @@ function completeRegisteration(googleAccount){
 			}
 			if($("#addressStateRegEle").val()==""){
 				$("#addressStateRegEle")[0].classList.add("input-error");
-				$("#addressStateRegEleEle").slideDown(1000);
+				$("#addressStateRegEleError").slideDown(1000);
 				return;
 			}
 			
+		}
+		if($("#companyNameRegEle").val()!=""){
+			var regex="^[1-9][0-9]{5}$";
+			if($("#addressPinCodeRegEle").val().match(regex) == null){
+				$("#addressPinCodeRegEle")[0].classList.add("input-error");
+				$("#addressPinCodeRegEleError").slideDown(1000);
+				return;
+			}
 		}
 		obj.firstName=$("#firstNameRegEle").val();
 		//obj.companyName=$("#companyNameRegEle").val();
@@ -622,11 +632,16 @@ function addProduct(id){
 		$("#addCropAddressEleError").slideDown(1000);
 		return;
 	}
-	var pinCode;
+	var pinCode=null;
 	for (var i = 0; i < addresses.length; i++) {
 			if(addresses[i].name==$("#addCropAddressEle").val()){
 				pinCode=addresses[i].pinCode;
 			}		  
+	}
+	if(pinCode==null){
+		$("#addCropAddressEle")[0].classList.add("input-error");
+		$("#addCropAddressEleError").slideDown(1000);
+		return;
 	}
 /* 	var a = /(^[1-9][0-9]{5}$)/;  
     if (!a.test($("#addCropPinCodeEle").val()))   
@@ -730,6 +745,12 @@ function addAddress(){
 			$("#addressFormPinCodeEleError").slideDown(1000);
 			return;
 		}		
+		var regex="^[1-9][0-9]{5}$";
+		if($("#addressFormPinCodeEle").val().match(regex) == null){
+			$("#addressFormPinCodeEle")[0].classList.add("input-error");
+			$("#addressFormPinCodeEleError").slideDown(1000);
+			return;
+		}
 		var objAddress = new Object();
 		objAddress.name=$("#addressFormFarmNameEle").val();
 		objAddress.addressLane1=$("#addressFormLane1Ele").val();

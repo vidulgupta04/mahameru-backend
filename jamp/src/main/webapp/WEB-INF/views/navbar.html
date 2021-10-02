@@ -33,6 +33,7 @@ $(document).ready(function(){
 		method:"GET",
 		contentType:"application/json",
 		success:function(data){
+			userAuthGlobal=true;
 			userDataGlobal=data;
 			addresses=data.addresses;
 			if(data=!null && data!=""){
@@ -47,6 +48,7 @@ $(document).ready(function(){
 			}
 		},
 		error:function(xhr,data){
+			userAuthGlobal=false;
 		}
 	})
 });

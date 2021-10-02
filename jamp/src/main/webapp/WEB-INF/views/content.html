@@ -50,9 +50,15 @@
 <input id="addBtn" class="btn-success main-btn" type="button" value="Add Crop"  style="display: none" onclick="openBlackDropForAddCrop()"/>
 </div>
 <div id="lowerCards" style="padding-bottom: 50px;overflow: auto;border:1px solid black;">
+<div style="color: black;font-size: 14px">
+<h3>Currently growing crops</h3>
+<span style="color: red">Note :</span> Use search box to filter the result. Enter required details separated with space to apply multiple filter.
+<br>
+For ex: Apple Red 110052
+</div>
 <!-- <div class="row" style="width: 100%;margin:5px 0px;border: 1px solid #c7c6c6;">
 <div class="col-xl-3 col-lg-3 col-md-3 col-sm-1 col-xs-1">
-	<img class="img-thumbnail" src="resources/images/ad-2.jpg" style="height :125px">
+	<img class="img-thumbnail" src="resources/images/default.jpg" style="height :125px">
 </div>
 <div class="col-xl-9 col-lg-9 col-md-9 col-sm-1 col-xs-1" style="color:black">
 	<div class="card">
@@ -69,7 +75,7 @@
 var userData;
 $(document).ready(function(){
 	var Tabledata;
-	if(document.cookie != "" && document.cookie.split("=")[1]!=""){
+	if(userAuthGlobal){
 		$.ajax({
 			async:false,
 			url:"getAllProduct",
@@ -105,15 +111,15 @@ $(document).ready(function(){
 	
 	   $('#example').DataTable( {
 	        data: Tabledata,
-	        order: [[ 7, "desc" ]],
+	        order: [[ 8, "desc" ]],
 	        columns: [
-	        	{ data: "title" ,title:"Image" , "render": function(data){
-	        		var alt="\"resources/images/ad-2.jpg\"";
+	        	{ data: "title" ,title:"Image", orderable: false, "render": function(data){
+	        		var alt="\"resources/images/default.jpg\"";
 	        		var src=getImageName(data);
 	            	return "<img src="+src+" width=85px height=60px onerror='this.src="+alt+"' />";
 	            }},
 	            { data: "title" , title:"Crop Name" },
-	            { data: "description", title:"Desc." },
+	            { data: "description", title:"Desc.",orderable: false},
 	            { data: "categoryDetails.color", title:"Color" },
 	            { data: "categoryDetails.pinCode", title:"PIN Code" },
 	            { data: "categoryDetails.poly_house", title:"Poly Housed","render": function ( data ) {
@@ -178,7 +184,7 @@ function createCards(data){
 				}else{
 					content += '<div style="height: 16px;width: 100%;"></div>';
 				}
-				content += '<img src='+img+' style="width:160px;height: 125px;margin:2px;" onerror=this.src="resources/images/ad-2.jpg">';
+				content += '<img src='+img+' style="width:160px;height: 125px;margin:2px;" onerror=this.src="resources/images/default.jpg">';
 				content += '<div class="row" style="justify-content: space-between;width: 100%;padding: 0px 10px 0px 10px;position: relative;bottom: 35px;color: white;height: 0px;margin:0px;">'
 					+'<div style="background: red;width: 30px;height: 30px;padding-top: 8px;border-radius: 30px;font-size: 12px;box-shadow: 0px 0px 20px 0px red;border: 1px solid #999999;"><i class="fa fa-trash" aria-hidden="true" onclick="deleteProduct(\''+data.UserData[i]._id+'\')"></i></div>'
 					+'<div style="background: #007bff;width: 30px;height: 30px;padding-top: 8px;border-radius: 30px;font-size: 12px;box-shadow: 0px 0px 20px 0px #007bff;border: 1px solid #999999;"><i class="fa fa-text-height" aria-hidden="true" onclick="editProduct(\''+data.UserData[i]._id+'\')"></i></div></div>';
@@ -218,7 +224,7 @@ function createCards(data){
 		/* for(var i=0;i<(data.AllData.length!=null?5:0);i++){
 			var img = getCropImage(data.AllData[i]);
 			content = '<div class="row" style="width: 100%;margin:5px 0px;border: 1px solid #c7c6c6;">';
-			content += '<div><img class="img-thumbnail" src='+img+' style="width:160px;height :125px" onerror=this.src="resources/images/ad-2.jpg"></div>';
+			content += '<div><img class="img-thumbnail" src='+img+' style="width:160px;height :125px" onerror=this.src="resources/images/default.jpg"></div>';
 			content += '<div class="card" style="color:black;font-size:12px;">';
 			if(data.AllData[i].categoryDetails.colored_crop=="true"){
 				content += '<label>'+data.AllData[i].categoryDetails.color +' '+data.AllData[i].title+'</label>';

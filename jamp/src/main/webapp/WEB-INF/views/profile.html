@@ -188,6 +188,12 @@ function updateAddress(){
 			$("#addressFormPinCodeEleError").slideDown(1000);
 			return;
 		}
+		var regex="^[1-9][0-9]{5}$";
+		if($("#addressFormPinCodeEle").val().match(regex) == null){
+			$("#addressFormPinCodeEle")[0].classList.add("input-error");
+			$("#addressFormPinCodeEleError").slideDown(1000);
+			return;
+		}
 		var objAddress = new Object();
 		objAddress.name=$("#addressFormFarmNameEle").val();
 		objAddress.addressLane1=$("#addressFormLane1Ele").val();
