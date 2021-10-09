@@ -16,8 +16,8 @@
 			<div id="errorMsgLogin" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
 			<div style="display: inline-flex;">
 			<input type="button" class="btn btn-success" style="margin: 20px" onclick="loginUser()" value="Login"/>
-			<!-- <div id="my-signin2" style="margin: 20px"></div> -->
 			</div>
+			<div style="margin-bottom: 5px;color: #007bff;" onclick="openBlackDropForResetPwd()">Forgot Password?</div>
 		</form>
 		<form id="registerForm" style="display: none;max-width: 868px;text-align: center;justify-content: center; margin: auto;">
 		<h2 style="color:black">Registration Form</h2>
@@ -56,7 +56,7 @@
 			<div id="mobNoRegEleError" class="input-error-div">Enter a valid mobile number</div>
 			<div style="color:black;text-align: left"><label>*Email ID</label></div>
 			<input id="emailRegEle" type="text" class="form-control" required placeholder="Email ID" oninput="this.classList.remove('input-error');$('#emailRegEleError').hide();">
-			<div id="emailRegEleError" class="input-error-div">Enter a valid E-mail ID</div>
+			<div id="emailRegEleError" class="input-error-div">Enter a valid E-mail ID or it is already used.</div>
 			</div>
 			<div id="errorMsgReg" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
 			<input id="completeReg" class="btn btn-success" type="button" style="margin: 20px;display: none" onclick="completeRegisteration()" value="Register"/>
@@ -143,9 +143,29 @@
 			<div id="mobNoEditProfileEleError" class="input-error-div">Enter a valid mobile number</div>
 			<div style="color:black;text-align: left"><label>*Email ID</label></div>
 			<input id="emailEditProfileEle" type="text" class="form-control" placeholder="Email ID" oninput="this.classList.remove('input-error');$('#emailEditProfileEleError').hide();">
-			<div id="emailEditProfileEleError" class="input-error-div">Enter a valid E-mail ID</div>
+			<div id="emailEditProfileEleError" class="input-error-div">Enter a valid E-mail ID or it is already used.</div>
 			<input id="saveProfileBtn" class="btn btn-success" type="button" style="margin: 20px" onclick="confirmEdit()" value="Save"/>
 			<div id="errorMsgEditProfile" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
+		</form>
+		<form id="forgotPwdForm" style="display: none;margin-bottom: 0px">
+			<h2 style="color:black">Reset Password</h2>
+			<div style="color:black;text-align: left"><label>*Username</label></div>
+			<input id="userNameForgetEle" type="text" class="form-control" placeholder="Username" oninput="this.classList.remove('input-error');$('#userNameForgetEleError').hide();">
+			<div id="userNameForgetEleError" class="input-error-div">Enter valid username</div>
+			<div style="color:black;text-align: left"><label>*Email ID</label></div>
+			<input id="emailForgetEle" type="text" class="form-control" placeholder="Email ID" oninput="this.classList.remove('input-error');$('#emailEditProfileEleError').hide();">
+			<div id="emailForgetEleError" class="input-error-div">Enter a valid E-mail ID</div>
+			<div id="forgetForm" style="display: none;">
+			<div style="color:black;text-align: left"><label>*New Password</label></div>
+			<input id="passWordForgetEle" type="password" required class="form-control" placeholder="Password" oninput="this.classList.remove('input-error');$('#passWordRegEleError').hide();">
+			<div id="passWordForgetEleError" class="input-error-div">Enter valid password</div>
+			<div style="color:black;text-align: left"><label>*Confirm Password</label></div>
+			<input id="confirmPasswordForgetEle" type="password" required class="form-control" placeholder="Confirm Password" oninput="this.classList.remove('input-error');$('#confirmPasswordRegEleError').hide();">
+			<div id="confirmPasswordForgetEleError" class="input-error-div">Enter matching password</div>
+			</div>
+			<div id="errorMsgForgetPwd" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
+			<input id="resetPwdBtn" class="btn btn-info" type="button" style="margin: 20px" onclick="resetPwd();" value="Reset"/>
+			<input id="cnfResetPwdBtn" class="btn btn-info" type="button" style="margin: 20px;display: none;" onclick="confirmResetPwd();" value="Reset"/>
 		</form>
 		<div id="my-signin2" style="margin:0px 20px;display: inline-flex;"></div>
 	</div>
@@ -155,6 +175,7 @@
 function openBlackDropForLogin(){
 	$("#blackDrop").show();
 	$("#loginForm").show();
+	$("#forgotPwdForm").hide();
 	$("#registerForm").hide();
 	$("#filterForm").hide();
 	$("#addCropForm").hide();
@@ -168,11 +189,38 @@ function openBlackDropForLogin(){
 	$('#userNameLoginEleError').hide();
 	$("#passWordLoginEle")[0].classList.remove('input-error');
 	$('#passWordLoginEleError').hide();
+	$("#my-signin2").show();
+}
+function openBlackDropForResetPwd(){
+	$("#blackDrop").show();
+	$("#forgotPwdForm").show();
+	$("#cnfResetPwdBtn").hide();
+	$("#resetPwdBtn").show();
+	$("#forgetForm").hide();
+	$("#loginForm").hide();
+	$("#registerForm").hide();
+	$("#filterForm").hide();
+	$("#addCropForm").hide();
+	$("#addressForm").hide();
+	$("#editProfileForm").hide();
+	$("#advertisement").show();
+	$("#navbar").hide();
+	$("#blackDrop").css("height",document.body.offsetHeight);
+	document.getElementById("forgotPwdForm").reset();
+	$("#userNameForgetEle")[0].classList.remove('input-error');
+	$('#userNameForgetEleError').hide();
+	$("#emailForgetEle")[0].classList.remove('input-error');
+	$('#emailForgetEleError').hide();
+	$("#my-signin2").hide();
+	if($("#userNameLoginEle").val() != ""){
+		$("#userNameForgetEle").val($("#userNameLoginEle").val());
+	}
 }
 function openBlackDropForRegister(){
 	$("#blackDrop").show();
 	$("#registerForm").show();
 	$("#loginForm").hide();
+	$("#forgotPwdForm").hide();
 	$("#filterForm").hide();
 	$("#addCropForm").hide();
 	$("#addressForm").hide();
@@ -209,11 +257,13 @@ function openBlackDropForRegister(){
 	$("#formComp").hide();
 	$("#initiatReg").show();
 	$("#completeReg").hide();
+	$("#my-signin2").show();
 }
 function openBlackDropForEditProfile(){
 	$("#blackDrop").show();
 	$("#registerForm").hide();
 	$("#loginForm").hide();
+	$("#forgotPwdForm").hide();
 	$("#filterForm").hide();
 	$("#editProfileForm").show();
 	$("#addressForm").hide();
@@ -235,6 +285,7 @@ function openBlackDropForFilter(){
 	$("#blackDrop").show();
 	$("#registerForm").hide();
 	$("#loginForm").hide();
+	$("#forgotPwdForm").hide();
 	$("#filterForm").show();
 	$("#editProfileForm").hide();
 	$("#addressForm").hide();
@@ -249,6 +300,7 @@ function openBlackDropForAddress(){
 	$("#blackDrop").show();
 	$("#registerForm").hide();
 	$("#loginForm").hide();
+	$("#forgotPwdForm").hide();
 	$("#filterForm").hide();
 	$("#editProfileForm").hide();
 	$("#addressForm").show();
@@ -267,6 +319,7 @@ function openBlackDropForAddCrop(){
 	$("#blackDrop").show();
 	$("#registerForm").hide();
 	$("#loginForm").hide();
+	$("#forgotPwdForm").hide();
 	$("#filterForm").hide();
 	$("#addressForm").hide();
 	$("#my-signin2").hide();
@@ -353,7 +406,7 @@ function loginUser(googleAccount,registerLogin,userName,password){
 			$("#userProfile").html(content);
 			$("#blackDrop").hide();
 			$("#addBtn").show();
-			window.location.href="/farmbook";
+			window.location.reload();
 		},
 		error:function(xhr,data){
 			$("#errorMsgLogin").html("Login Failed. Please check your username and password");
@@ -613,9 +666,16 @@ function completeRegisteration(googleAccount){
 			}
 		},
 		error:function(xhr,data){
-			$("#errorMsgReg").html("Error in registration. Please try again later.");
-			$("#errorMsgReg").slideDown(1000);
-			setTimeout(function(){ $("#errorMsgReg").slideUp(1000);window.location.href="/farmbook"; }, 3000);
+			if(xhr.responseText == "Email already used"){
+				$("#emailRegEle")[0].classList.add("input-error");
+				$("#emailRegEleError").slideDown(1000);
+				return;
+			}
+			else{
+				$("#errorMsgReg").html("Error in registration. Please try again later.");
+				$("#errorMsgReg").slideDown(1000);
+				setTimeout(function(){ $("#errorMsgReg").slideUp(1000);window.location.reload(); }, 3000);
+			}
 		}
 	})
 }
@@ -775,6 +835,92 @@ function addAddress(){
 				return;
 			}
 		})
+}
+
+function resetPwd(){
+	if($("#userNameForgetEle").val()==""){
+		$("#userNameForgetEle")[0].classList.add("input-error");
+		$("#userNameForgetEleError").slideDown(1000);
+		return;
+	}
+	if($("#emailForgetEle").val()==""){
+		$("#emailForgetEle")[0].classList.add("input-error");
+		$("#emailForgetEleError").slideDown(1000);
+		return;
+	}
+	var regex="^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$";
+	if($("#emailForgetEle").val().match(regex) == null){
+		$("#emailForgetEle")[0].classList.add("input-error");
+		$("#emailForgetEleError").slideDown(1000);
+		return;
+	}
+	var objUserProfile = new Object();
+	objUserProfile.username=$("#userNameForgetEle").val();
+	objUserProfile.email=$("#emailForgetEle").val();
+	$.ajax({
+		async:false,
+		data:JSON.stringify(objUserProfile),
+		url:"resetPassword",
+		method:"POST",
+		contentType:"application/json",
+		success:function(data,status,xhr){
+			if(data!=""){
+				$("#cnfResetPwdBtn").show();
+				$("#resetPwdBtn").hide();
+				$("#forgetForm").slideDown(1000);
+				userGlobalId=data;
+			}
+		},
+		error:function(xhr,data){
+			$("#errorMsgForgetPwd").html("Provided details doesn't match. Please contact administrator.");
+			$("#errorMsgForgetPwd").slideDown(1000);
+			setTimeout(function(){ $("#errorMsgForgetPwd").slideUp(1000); }, 4000);
+			return;
+		}
+	})
+}
+
+function confirmResetPwd(){
+	var obj= new Object();
+	obj._id=userGlobalId;
+	obj.username=$("#userNameForgetEle").val();
+	obj.password=$("#passWordForgetEle").val();
+	obj.confirmPassword=$("#confirmPasswordForgetEle").val();
+	if(obj.password=="" || obj.password == null){
+		$("#passWordForgetEle")[0].classList.add("input-error");
+		$("#passWordForgetEleError").slideDown(1000);
+		return;
+	}
+	if(obj.confirmPassword=="" || obj.confirmPassword == null){
+		$("#confirmPasswordForgetEle")[0].classList.add("input-error");
+		$("#confirmPasswordForgetEleError")[0].innerHTML="Re-Enter Password";
+		$("#confirmPasswordForgetEleError").slideDown(1000);
+		return;
+	}
+	if(obj.password != obj.confirmPassword){
+		$("#confirmPasswordForgetEle")[0].classList.add("input-error");
+		$("#confirmPasswordForgetEleError")[0].innerHTML="Password doesn't match";
+		$("#confirmPasswordForgetEleError").slideDown(1000);
+		return;
+	}
+	$.ajax({
+		async:false,
+		data:JSON.stringify(obj),
+		url:"confirmResetPassword",
+		method:"POST",
+		contentType:"application/json",
+		success:function(data,status,xhr){
+			if(data==true){
+				loginUser(null,true,obj.username,obj.password);
+			}
+		},
+		error:function(xhr,data){
+			$("#errorMsgForgetPwd").html("Something went wrong. Please contact administrator.");
+			$("#errorMsgForgetPwd").slideDown(1000);
+			setTimeout(function(){ $("#errorMsgForgetPwd").slideUp(1000); }, 4000);
+			return;
+		}
+	})
 }
 var populated = false;
 function populateDataList(){

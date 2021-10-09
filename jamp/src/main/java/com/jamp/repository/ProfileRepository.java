@@ -6,4 +6,6 @@ import com.jamp.entity.Profile;
 
 public interface ProfileRepository extends MongoRepository<Profile, String>{
 
+	Profile findOneByEmail(String email);
+	
 }

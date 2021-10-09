@@ -47,6 +47,8 @@ public class JAMPMVCConfig implements WebMvcConfigurer {
 		.excludePathPatterns("/soniFVGET")
 		.excludePathPatterns("/userAuthVerify")
 		.excludePathPatterns("/verifyUserName")
+		.excludePathPatterns("/resetPassword")
+		.excludePathPatterns("/confirmResetPassword")
 		.excludePathPatterns("/register")
 		.excludePathPatterns("/resources/**")
 		.excludePathPatterns("/view/**")

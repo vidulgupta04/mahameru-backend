@@ -16,6 +16,7 @@ import org.springframework.util.ObjectUtils;
 
 import com.jamp.dto.Address;
 import com.jamp.dto.RegistrationProfileDTO;
+import com.jamp.dto.ResetPwdDTO;
 import com.jamp.dto.UserProfileDTO;
 import com.jamp.entity.Profile;
 import com.jamp.entity.Role;
@@ -43,7 +44,11 @@ public class RegistrationServiceImpl implements RegistrationService {
 			Role userRole = roleRepo.findByRoleId(profile.getRole());
 			if(userRole == null) {
 				throw new Exception("Invalid Role ID");
-			}else {
+			}
+			else if (profileRepo.findOneByEmail(profile.getEmail())!=null){
+				throw new Exception("Email already used");
+			}
+			else {
 				Profile userProfile = new Profile();
 				userProfile.setFirstName(profile.getFirstName());
 				userProfile.setLastName(profile.getLastName());
@@ -106,6 +111,9 @@ public class RegistrationServiceImpl implements RegistrationService {
 			}else {
 				Optional<User> user = userRepo.findById(userId);
 				Profile userProfile = user.get().getUserProfile();
+				if (profileRepo.findOneByEmail(userProfileDto.getEmail())!=null && !userProfile.getEmail().equals(userProfileDto.getEmail())){
+					throw new Exception("Email already used");
+				}
 				userProfile.setFirstName(userProfileDto.getFirstName());
 				userProfile.setLastName(userProfileDto.getLastName());
 				userProfile.setCompanyName(userProfileDto.getCompanyName());
@@ -227,6 +235,41 @@ public class RegistrationServiceImpl implements RegistrationService {
 			throw new Exception("Server Error");
 		}
 		return new UserProfileDTO();
+	}
+
+	@Override
+	public String resetPassword(HttpServletRequest request, ResetPwdDTO userProfileDto) throws Exception {
+		try {
+			User user = userRepo.findByUsername(userProfileDto.getUsername());
+			if(user!=null) {
+				if(user.getUserProfile().getEmail().equals(userProfileDto.getEmail())) {
+					return user.get_id();
+				}else {
+					throw new Exception("User not found");	
+				}
+			}else {
+				throw new Exception("User not found");
+			}
+			
+		}catch (Exception e) {
+			System.out.println("--------------------------------------------------------");
+			System.out.println("[LOG] - {User Profile Verification} (error) :"+e.getMessage());
+			System.out.println("--------------------------------------------------------");
+		}
+		return null;
+	}
+
+	@Override
+	public boolean confirmResetPassword(HttpServletRequest request, ResetPwdDTO dto) throws Exception {
+		Optional<User> user = userRepo.findById(dto.get_id());
+		if(!user.isPresent()) {
+			return false;
+		}else {
+			User fetchedUser = user.get();
+			fetchedUser.setPassword(dto.getPassword());
+			userRepo.save(fetchedUser);
+			return true;
+		}
 	}
 
 }

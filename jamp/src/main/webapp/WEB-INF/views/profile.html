@@ -87,13 +87,19 @@ function confirmEdit(){
 		contentType:"application/json",
 		success:function(data){
 			//$("#profileTitle").html(data.firstName+" "+data.lastName)
-			window.location.href="/farmbook"
+			window.location.reload();
 		},
 		error:function(xhr,data){
-			$("#errorMsgEditProfile").html("Couldn't update your profile details. Please connect with administrator");
-			$("#errorMsgEditProfile").slideDown(1000);
-			setTimeout(function(){ $("#errorMsgEditProfile").slideUp(1000); }, 3000);
-			return;
+			if(xhr.responseText == "Email already used"){
+				$("#emailEditProfileEle")[0].classList.add("input-error");
+				$("#emailEditProfileEleError").slideDown(1000);
+				return;
+			}else{
+				$("#errorMsgEditProfile").html("Couldn't update your profile details. Please connect with administrator");
+				$("#errorMsgEditProfile").slideDown(1000);
+				setTimeout(function(){ $("#errorMsgEditProfile").slideUp(1000); }, 3000);
+				return;
+		}
 		}
 	})
 }

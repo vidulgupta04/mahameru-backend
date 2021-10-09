@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.jamp.dto.Address;
 import com.jamp.dto.RegistrationProfileDTO;
+import com.jamp.dto.ResetPwdDTO;
 import com.jamp.dto.UserProfileDTO;
 import com.jamp.service.RegistrationService;
 
@@ -94,5 +95,24 @@ public class RegistrationController {
 	@PutMapping("/updateProfile")
 	private ResponseEntity<?> updateProfile(@RequestBody UserProfileDTO userProfile, HttpServletRequest request) throws Exception {
 		return new ResponseEntity<>(register.updateProfile(request, userProfile),HttpStatus.OK);
+	}
+	
+	@PostMapping("/resetPassword")
+	private ResponseEntity<?> resetPassword(@RequestBody ResetPwdDTO userProfile, HttpServletRequest request) throws Exception {
+		String id="";
+		id=register.resetPassword(request, userProfile);
+		if(id!=null) {
+			return new ResponseEntity<>(id,HttpStatus.OK);
+		}else {
+			return new ResponseEntity<>(id,HttpStatus.NOT_FOUND);
+		}
+	}
+	@PostMapping("/confirmResetPassword")
+	private ResponseEntity<?> confirmResetPassword(@RequestBody ResetPwdDTO userProfile, HttpServletRequest request) throws Exception {
+		if(register.confirmResetPassword(request, userProfile)) {
+			return new ResponseEntity<>(true,HttpStatus.OK);
+		}else {
+			return new ResponseEntity<>(false,HttpStatus.NOT_ACCEPTABLE);
+		}
 	}
 }
