@@ -28,8 +28,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.ModelAndView;
 
+import com.jamp.dto.GuestDTO;
 import com.jamp.dto.ProductDetailsDTO;
 import com.jamp.entity.Category;
+import com.jamp.entity.Guest;
 import com.jamp.entity.Product;
 import com.jamp.entity.Profile;
 import com.jamp.entity.Role;
@@ -37,6 +39,7 @@ import com.jamp.entity.SoniFV;
 import com.jamp.entity.SoniFVInner;
 import com.jamp.entity.User;
 import com.jamp.mapper.ProductDetailsMapper;
+import com.jamp.repository.GuestRepository;
 import com.jamp.repository.ProductCategoryRepository;
 import com.jamp.repository.ProductDetailsRepository;
 import com.jamp.repository.ProfileRepository;
@@ -81,6 +84,9 @@ public class TestController {
 	@Autowired
 	SoniFVRepository soniFVRepository;
 
+	@Autowired
+	GuestRepository guestRepo;
+	
 	@RequestMapping("/")
 	public ModelAndView getHome() {
 		ModelAndView modelView = new ModelAndView();
@@ -206,5 +212,16 @@ public class TestController {
 	private ResponseEntity approveProductById(@PathParam("productID") String productID) {
 		return null;
 	}
+	
+	@SuppressWarnings({ "rawtypes", "unchecked" })
+	@GetMapping("/getGuestDetails")
+	private ResponseEntity getGuestDetails() {
+		return new ResponseEntity(guestRepo.findAll(), HttpStatus.OK);
+	}
 
+	@SuppressWarnings({ "rawtypes", "unchecked" })
+	@PutMapping("/updateGuestDetails")
+	private ResponseEntity updateGuestDetails(@RequestBody Guest guest) {
+		return new ResponseEntity(guestRepo.save(guest), HttpStatus.OK);
+	}
 }
