@@ -21,6 +21,12 @@ input {
     border: none;
     border-radius: 5px;
 }
+.button:disabled{
+    background: #9797cfd6;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
 </style>
 <script type="text/javascript">
 var guestData;
@@ -52,13 +58,12 @@ function searchGuest(){
 			$("#modelYrInput").val(guestData[i].modelYear);
 			id=guestData[i]._id;
 			found=true;
-		}else{
-			found=false;
 		}
 	}
 	if(!found){
 		window.alert("Not Found");
 	}
+	$("#submitBtn").attr("disabled",false);
 }
 function updateGuest(){
 	var obj = new Object();
@@ -81,6 +86,7 @@ function updateGuest(){
 		contentType:"application/json",
 		data:JSON.stringify(obj),
 		success:function(data){
+			window.alert("Welcome "+obj.firstName);
 			window.location.reload();
 		},
 		error:function(xhr,data){
@@ -88,34 +94,37 @@ function updateGuest(){
 		}
 	})
 }
+function enableAttend(){
+    $("#submitBtn").attr("disabled",false);
+}
 </script>
 </head>
 <body onload="getGuestData();">
-<div style="margin: auto;text-align: center;padding: 30px"><img src="resources/images/Polaris_Logo_Blue.png" height="100px" width="400px"></div>
+<div style="margin: auto;text-align: center;padding: 30px"><img src="resources/images/Polaris_Logo_Blue.png" height="50px" width="400px"></div>
 <div style="margin: auto;text-align: center;padding: 30px">
-<div><input type="text" id="searchInput" placeholder="Search"  style="width: 30%">
+<div><input type="text" id="searchInput" placeholder="Search"  style="width: 30%" autocomplete="off">
 <input type="button" class="button" value="Search" onclick="searchGuest();">
 </div>
 </div>
 <form action="javascript:updateGuest()" style="display:flex;flex-direction: column;padding: 30px;border: 1px solid;margin: 10px">
 <br>
 <br>
-<input type="text" id="firstNameInput" placeholder="Full Name">
+<input type="text" id="firstNameInput" placeholder="Full Name" oninput="enableAttend();" autocomplete="off">
 <br>
 <br>
-<input type="text" id="mobileInput" placeholder="Mobile Number">
+<input type="text" id="mobileInput" placeholder="Mobile Number" autocomplete="off">
 <br>
 <br>
-<input type="text" id="emailInput" placeholder="Email">
+<input type="text" id="emailInput" placeholder="Email" autocomplete="off">
 <br>
 <br>
-<input type="text" id="currentATVInput" placeholder="Current ATV">
+<input type="text" id="currentATVInput" placeholder="Current ATV" autocomplete="off">
 <br>
 <br>
-<input type="text" id="modelYrInput" placeholder="Model Year">
+<input type="text" id="modelYrInput" placeholder="Model Year" autocomplete="off">
 <br>
 <br>
-<input type="submit" class="button" value="Attend" style="width: 10%">
+<input type="submit" id="submitBtn" class="button" value="Attend" style="width: 10%" disabled="disabled">
 <br>
 <br>
 </form>

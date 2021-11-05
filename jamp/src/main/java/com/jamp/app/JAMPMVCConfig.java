@@ -42,6 +42,7 @@ public class JAMPMVCConfig implements WebMvcConfigurer {
 		registery.addInterceptor(interceptor)
 		.excludePathPatterns("/login")
 		.excludePathPatterns("/")
+		.excludePathPatterns("/admin")
 		.excludePathPatterns("/getProduct")
 		.excludePathPatterns("/soniFVADD")
 		.excludePathPatterns("/soniFVGET")

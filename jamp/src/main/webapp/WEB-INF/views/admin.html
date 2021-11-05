@@ -1,0 +1,127 @@
+  <html>
+<head>
+<meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1.0,user-scalable=0,shrink-to-fit=yes"> 
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <title>Polaris</title>
+  <link rel="icon" type="image/png" href="resources/images/polaris.ico"/>
+  <link href="resources/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+  <script src="resources/vendor/jquery/jquery.min.js"></script>
+  <script src="resources/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="resources/vendor/bootstrap/js/bootstrap.min.js"></script>
+  <script src="resources/vendor/chart.js/Chart.bundle.min.js"></script>
+  <script src="resources/vendor/chart.js/Chart.min.js"></script>
+  <script type="text/javascript">
+  var guestData;
+  function getGuestData(){
+		$.ajax({
+			async:false,
+			url:"getGuestDetails",
+			method:"GET",
+			contentType:"application/json",
+			success:function(data){
+				guestData=data;
+			},
+			error:function(xhr,data){
+				window.alert("Server Error");
+			}
+		})
+	}
+  $( document ).ready(function() {
+		var attending=0;
+		var noResponse=0;
+		var inGuestList=0;
+		var notInGuestList=0;
+	    console.log( "ready!" );
+	    getGuestData();
+	    for(var i=0;i<guestData.length;i++){
+	    	if(guestData[i].attending){
+	    		attending++;
+	    	}else{
+	    		noResponse++;
+	    	}
+	    	
+	    	if(guestData[i].fromGuestList){
+	    		inGuestList++;
+	    	}else{
+	    		notInGuestList++;
+	    	}
+	    }
+	    var dataset = [];
+	    dataset.push(attending);
+	    dataset.push(noResponse);
+	    
+	    var datasetClient = [];
+	    datasetClient.push(inGuestList);
+	    datasetClient.push(notInGuestList);
+	    
+	    var chartdata = {
+	    	    datasets: [{
+	    	        data: dataset,
+	    	        backgroundColor: ['rgba(0, 128, 0, 1)',
+	                    'rgba(255, 0, 0, 1)']
+	    	    }],
+
+	    	    // These labels appear in the legend and in the tooltips when hovering different arcs
+	    	    labels: [
+	    	        'Attending',
+	    	        'No Response'
+	    	    ]
+	    	};
+	    
+	    var chartdata1 = {
+	    	    datasets: [{
+	    	        data: datasetClient,
+	    	        backgroundColor: ['rgba(0, 128, 0, 1)',
+	                    'rgba(255, 0, 0, 1)']
+	    	    }],
+
+	    	    // These labels appear in the legend and in the tooltips when hovering different arcs
+	    	    labels: [
+	    	        'In Guest List',
+	    	        'New Registration'
+	    	    ]
+	    	};
+
+	    var ctx = $('#myChart');
+	    var myPieChart = new Chart(ctx, {
+	        type: 'pie',
+	        data: chartdata,
+	        options: {
+	            title: {
+	                display: true,
+	                text: 'Attendance'
+	            },
+	            layout: {
+	                padding: 50
+	            }
+	        }
+	    });
+	    
+	    var ctx1 = $('#myChart1');
+	    var myPieChart = new Chart(ctx1, {
+	        type: 'pie',
+	        data: chartdata1,
+	        options: {
+	            title: {
+	                display: true,
+	                text: 'Clientage'
+	            },
+	            layout: {
+	                padding: 50
+	            }
+	        }
+	    });
+
+	});
+  </script>
+</head>
+<body>
+<div style="margin: auto;text-align: center;padding: 30px"><img src="resources/images/Polaris_Logo_Blue.png" height="50px" width="400px"></div>
+<div style="text-align: center;"><h1>Admin Portal</h1></div>
+<canvas id="myChart" width="400" height="400"></canvas>
+<canvas id="myChart1" width="400" height="400"></canvas>
+</body>
+</html>

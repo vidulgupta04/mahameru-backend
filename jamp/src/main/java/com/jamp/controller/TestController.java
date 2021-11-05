@@ -93,6 +93,13 @@ public class TestController {
 		modelView.setViewName("guest");
 		return modelView;
 	}
+	
+	@RequestMapping("/admin")
+	public ModelAndView getadmin() {
+		ModelAndView modelView = new ModelAndView();
+		modelView.setViewName("admin");
+		return modelView;
+	}
 
 	@RequestMapping("/farmbook")
 	public ModelAndView getFarmbookHome() {
