@@ -1,26 +1,120 @@
 <html>
-<body>
+<head>
+<meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1.0,user-scalable=0,shrink-to-fit=yes"> 
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <title>Polaris</title>
+  <link href="resources/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+  <script src="resources/vendor/jquery/jquery.min.js"></script>
+  <script src="resources/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="resources/vendor/bootstrap/js/bootstrap.min.js"></script>
+<style type="text/css">
+input {
+	height: 30px;
+	font-size: 16px;
+}
+.button{
+    background: #0000ffd6;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+</style>
+<script type="text/javascript">
+var guestData;
+function getGuestData(){
+	$.ajax({
+		async:false,
+		url:"getGuestDetails",
+		method:"GET",
+		contentType:"application/json",
+		success:function(data){
+			guestData=data;
+		},
+		error:function(xhr,data){
+			window.alert("Server Error");
+		}
+	})
+}
+
+function searchGuest(){
+	var found = false;
+	var input = $("#searchInput").val();
+	for(var i=0;i<guestData.length;i++){
+		if(guestData[i].firstName.toLocaleLowerCase() == input.toLocaleLowerCase()){
+			$("#firstNameInput").val(guestData[i].firstName);
+			$("#lastNameInput").val(guestData[i].lastName);
+			$("#mobileInput").val(guestData[i].number);
+			$("#emailInput").val(guestData[i].email);
+			$("#currentATVInput").val(guestData[i].currentATV);
+			$("#modelYrInput").val(guestData[i].modelYear);
+			found=true;
+		}else{
+			found=false;
+		}
+	}
+	if(!found){
+		window.alert("Not Found");
+	}
+}
+function updateGuest(){
+	var obj = new Object();
+	obj.firstName=$("#firstNameInput").val();
+	obj.lastName=$("#lastNameInput").val();
+	obj.number=$("#mobileInput").val();
+	obj.email=$("#emailInput").val();
+	obj.currentATV=$("#currentATVInput").val();
+	obj.modelYear=$("#modelYrInput").val();
+	obj.attending=true;
+	$.ajax({
+		async:false,
+		url:"updateGuestDetails",
+		method:"PUT",
+		contentType:"application/json",
+		data:JSON.stringify(obj),
+		success:function(data){
+			window.location.reload();
+		},
+		error:function(xhr,data){
+			window.alert("Server Error. Please try again!");
+		}
+	})
+}
+</script>
+</head>
+<body onload="getGuestData();">
 <div style="margin: auto;text-align: center;padding: 30px"><img src="resources/images/Polaris_Logo_Blue.png" height="100px" width="400px"></div>
 <div style="margin: auto;text-align: center;padding: 30px">
-<div><input type="text" placeholder="Search"  style="width: 30%">
-<input type="button" value="Search">
+<div><input type="text" id="searchInput" placeholder="Search"  style="width: 30%">
+<input type="button" class="button" value="Search" onclick="searchGuest();">
 </div>
 </div>
-<form style="display:flex;flex-direction: column;padding: 10px;border: 1px solid;">
+<form action="javascript:updateGuest()" style="display:flex;flex-direction: column;padding: 30px;border: 1px solid;margin: 10px">
 <br>
-<input type="text" placeholder="First Name">
 <br>
-<input type="text" placeholder="Last Name">
+<input type="text" id="firstNameInput" placeholder="First Name">
 <br>
-<input type="text" placeholder="Mobile Number">
 <br>
-<input type="text" placeholder="Email">
+<input type="text" id="lastNameInput" placeholder="Last Name">
 <br>
-<input type="text" placeholder="Current ATV">
 <br>
-<input type="text" placeholder="Model Year">
+<input type="text" id="mobileInput" placeholder="Mobile Number">
 <br>
-<input type="submit" value="Attend" style="width: 10%">
+<br>
+<input type="text" id="emailInput" placeholder="Email">
+<br>
+<br>
+<input type="text" id="currentATVInput" placeholder="Current ATV">
+<br>
+<br>
+<input type="text" id="modelYrInput" placeholder="Model Year">
+<br>
+<br>
+<input type="submit" class="button" value="Attend" style="width: 10%">
+<br>
+<br>
 </form>
 </body>
 </html>
