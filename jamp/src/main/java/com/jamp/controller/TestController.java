@@ -90,7 +90,7 @@ public class TestController {
 	@RequestMapping("/")
 	public ModelAndView getHome() {
 		ModelAndView modelView = new ModelAndView();
-		modelView.setViewName("index");
+		modelView.setViewName("guest");
 		return modelView;
 	}
 

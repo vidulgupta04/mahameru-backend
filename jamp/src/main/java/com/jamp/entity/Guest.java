@@ -7,7 +7,9 @@ public class Guest {
 	private String lastName;
 	private String email;
 	private String number;
-	private String interest;
+	private String currentATV;
+	private Integer modelYear;
+	private Boolean attending;
 	
 	public String get_id() {
 		return _id;
@@ -39,11 +41,23 @@ public class Guest {
 	public void setNumber(String number) {
 		this.number = number;
 	}
-	public String getInterest() {
-		return interest;
+	public String getCurrentATV() {
+		return currentATV;
 	}
-	public void setInterest(String interest) {
-		this.interest = interest;
+	public void setCurrentATV(String currentATV) {
+		this.currentATV = currentATV;
+	}
+	public Integer getModelYear() {
+		return modelYear;
+	}
+	public void setModelYear(Integer modelYear) {
+		this.modelYear = modelYear;
+	}
+	public Boolean getAttending() {
+		return attending;
+	}
+	public void setAttending(Boolean attending) {
+		this.attending = attending;
 	}
 
 }
