@@ -87,7 +87,7 @@ public class TestController {
 	@Autowired
 	GuestRepository guestRepo;
 	
-	@RequestMapping("/")
+	@RequestMapping("/polaris")
 	public ModelAndView getHome() {
 		ModelAndView modelView = new ModelAndView();
 		modelView.setViewName("guest");

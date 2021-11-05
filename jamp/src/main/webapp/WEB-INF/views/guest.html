@@ -44,7 +44,7 @@ function getGuestData(){
 function searchGuest(){
 	var input = $("#searchInput").val();
 	for(var i=0;i<guestData.length;i++){
-		if(guestData[i].firstName.toLocaleLowerCase() == input.toLocaleLowerCase()){
+		if(guestData[i].number == input){
 			$("#firstNameInput").val(guestData[i].firstName);
 			$("#lastNameInput").val(guestData[i].lastName);
 			$("#mobileInput").val(guestData[i].number);
@@ -63,8 +63,12 @@ function searchGuest(){
 }
 function updateGuest(){
 	var obj = new Object();
-	if(found)
+	if(found){
 		obj._id=id;
+		obj.fromGuestList=true;
+	}else{
+		obj.fromGuestList=false;
+	}
 	obj.firstName=$("#firstNameInput").val();
 	obj.lastName=$("#lastNameInput").val();
 	obj.number=$("#mobileInput").val();

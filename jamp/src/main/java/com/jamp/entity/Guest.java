@@ -10,6 +10,7 @@ public class Guest {
 	private String currentATV;
 	private Integer modelYear;
 	private Boolean attending;
+	private Boolean fromGuestList;
 	
 	public String get_id() {
 		return _id;
@@ -59,5 +60,10 @@ public class Guest {
 	public void setAttending(Boolean attending) {
 		this.attending = attending;
 	}
-
+	public Boolean getFromGuestList() {
+		return fromGuestList;
+	}
+	public void setFromGuestList(Boolean fromGuestList) {
+		this.fromGuestList = fromGuestList;
+	}
 }
