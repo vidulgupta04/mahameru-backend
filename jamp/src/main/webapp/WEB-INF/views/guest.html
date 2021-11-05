@@ -46,7 +46,6 @@ function searchGuest(){
 	for(var i=0;i<guestData.length;i++){
 		if(guestData[i].number == input){
 			$("#firstNameInput").val(guestData[i].firstName);
-			$("#lastNameInput").val(guestData[i].lastName);
 			$("#mobileInput").val(guestData[i].number);
 			$("#emailInput").val(guestData[i].email);
 			$("#currentATVInput").val(guestData[i].currentATV);
@@ -70,7 +69,6 @@ function updateGuest(){
 		obj.fromGuestList=false;
 	}
 	obj.firstName=$("#firstNameInput").val();
-	obj.lastName=$("#lastNameInput").val();
 	obj.number=$("#mobileInput").val();
 	obj.email=$("#emailInput").val();
 	obj.currentATV=$("#currentATVInput").val();
@@ -102,10 +100,7 @@ function updateGuest(){
 <form action="javascript:updateGuest()" style="display:flex;flex-direction: column;padding: 30px;border: 1px solid;margin: 10px">
 <br>
 <br>
-<input type="text" id="firstNameInput" placeholder="First Name">
-<br>
-<br>
-<input type="text" id="lastNameInput" placeholder="Last Name">
+<input type="text" id="firstNameInput" placeholder="Full Name">
 <br>
 <br>
 <input type="text" id="mobileInput" placeholder="Mobile Number">
