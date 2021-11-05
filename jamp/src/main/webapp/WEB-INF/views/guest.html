@@ -24,6 +24,8 @@ input {
 </style>
 <script type="text/javascript">
 var guestData;
+var id;
+var found = false;
 function getGuestData(){
 	$.ajax({
 		async:false,
@@ -40,7 +42,6 @@ function getGuestData(){
 }
 
 function searchGuest(){
-	var found = false;
 	var input = $("#searchInput").val();
 	for(var i=0;i<guestData.length;i++){
 		if(guestData[i].firstName.toLocaleLowerCase() == input.toLocaleLowerCase()){
@@ -50,6 +51,7 @@ function searchGuest(){
 			$("#emailInput").val(guestData[i].email);
 			$("#currentATVInput").val(guestData[i].currentATV);
 			$("#modelYrInput").val(guestData[i].modelYear);
+			id=guestData[i]._id;
 			found=true;
 		}else{
 			found=false;
@@ -61,6 +63,8 @@ function searchGuest(){
 }
 function updateGuest(){
 	var obj = new Object();
+	if(found)
+		obj._id=id;
 	obj.firstName=$("#firstNameInput").val();
 	obj.lastName=$("#lastNameInput").val();
 	obj.number=$("#mobileInput").val();
