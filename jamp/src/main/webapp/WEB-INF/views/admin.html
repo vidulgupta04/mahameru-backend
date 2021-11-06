@@ -147,19 +147,23 @@
 	            { data: "modelYear", title:"Model Year"}
 	        ],
 	        "rowCallback": function( row, data ) {
-	            if ( data.attending ) {
-	              $('td', row).css( 'background-color','#08af0896' );
-	              //$('td', row).css( 'color','white' );
-	            }
-	          }
+                if ( data.attending ) {
+                  $('td', row).css( 'background-color','#08af0896' );
+                  //$('td', row).css( 'color','white' );
+                }
+                if ( !data.fromGuestList ){
+                    $(row).find('td:eq(2)').css('background-color', '#ff000096');
+                }
+              }
 	    } );
+	  //setInterval(function(){ window.location.reload(); }, 3000);	    
 	});
   </script>
 </head>
 <body>
-<div style="margin: auto;text-align: center;padding: 30px"><img src="resources/images/Polaris_Logo_Blue.png" height="50px" width="400px"></div>
+<div style="margin: auto;text-align: center;padding: 30px"><img src="resources/images/Polaris_Logo_Blue.png" height="50px" width="350px"></div>
 <div style="text-align: center;"><h1>Admin Portal</h1></div>
-<table id="example" style="width: 100%" class="cell-border compact hover stripe"></table>
+<div style="width: 100%;overflow-x: auto;"><table id="example" style="width: 100%" class="cell-border compact hover stripe"></table></div>
 <canvas id="myChart" width="200" height="200"></canvas>
 <canvas id="myChart1" width="200" height="200"></canvas>
 </body>
