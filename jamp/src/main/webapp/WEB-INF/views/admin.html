@@ -13,6 +13,8 @@
   <script src="resources/vendor/bootstrap/js/bootstrap.min.js"></script>
   <script src="resources/vendor/chart.js/Chart.bundle.min.js"></script>
   <script src="resources/vendor/chart.js/Chart.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/dt-1.10.24/datatables.min.css"/>
+  <script type="text/javascript" src="https://cdn.datatables.net/v/dt/dt-1.10.24/datatables.min.js"></script>
   <script type="text/javascript">
   var guestData;
   function getGuestData(){
@@ -96,7 +98,9 @@
 	            },
 	            layout: {
 	                padding: 50
-	            }
+	            },
+	            responsive: true,
+	            maintainAspectRatio: false
 	        }
 	    });
 	    
@@ -111,17 +115,52 @@
 	            },
 	            layout: {
 	                padding: 50
-	            }
+	            },
+	            responsive: true,
+	            maintainAspectRatio: false
 	        }
 	    });
 
+	    
+	    $('#example').DataTable( {
+	        data: guestData,
+	        //order: [[ 1, "asc" ]],
+	        columns: [
+	            { data: "firstName" , title:"Name" },
+	            { data: "number", title:"Mobile"},
+	            { data: "fromGuestList" , title:"Guest", "render": function(data){
+	 	           	if(data){
+	 	           		return "Yes";
+	 	           	}else{
+	 	           		return "No"
+	 	           	}
+		        }},
+	            { data: "attending", title:"Attendance" , "render": function(data){
+	 	           	if(data){
+	 	           		return "Attending";
+	 	           	}else{
+	 	           		return "Not Yet"
+	 	           	}
+		        }},
+		        { data: "email", title:"E-mail" },
+	            { data: "currentATV", title:"Current ATV" },
+	            { data: "modelYear", title:"Model Year"}
+	        ],
+	        "rowCallback": function( row, data ) {
+	            if ( data.attending ) {
+	              $('td', row).css( 'background-color','#08af0896' );
+	              //$('td', row).css( 'color','white' );
+	            }
+	          }
+	    } );
 	});
   </script>
 </head>
 <body>
 <div style="margin: auto;text-align: center;padding: 30px"><img src="resources/images/Polaris_Logo_Blue.png" height="50px" width="400px"></div>
 <div style="text-align: center;"><h1>Admin Portal</h1></div>
-<canvas id="myChart" width="400" height="400"></canvas>
-<canvas id="myChart1" width="400" height="400"></canvas>
+<table id="example" style="width: 100%" class="cell-border compact hover stripe"></table>
+<canvas id="myChart" width="200" height="200"></canvas>
+<canvas id="myChart1" width="200" height="200"></canvas>
 </body>
 </html>
