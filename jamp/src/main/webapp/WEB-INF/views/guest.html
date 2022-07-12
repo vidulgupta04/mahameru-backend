@@ -28,6 +28,9 @@ input {
     border: none;
     border-radius: 5px;
 }
+	  .card{
+        box-shadow:1px 1px 5px 0px;
+    }
 </style>
 <script type="text/javascript">
 var guestData;
@@ -54,6 +57,7 @@ function searchGuest(){
 		if(guestData[i].number == input){
 			$("#firstNameInput").val(guestData[i].firstName);
 			$("#mobileInput").val(guestData[i].number);
+			$("#emiratesInput").val(guestData[i].emirates);
 			$("#emailInput").val(guestData[i].email);
 			$("#currentATVInput").val(guestData[i].currentATV);
 			$("#modelYrInput").val(guestData[i].modelYear);
@@ -76,6 +80,7 @@ function updateGuest(){
 	}
 	obj.firstName=$("#firstNameInput").val();
 	obj.number=$("#mobileInput").val();
+	obj.emirates=$("#emiratesInput").val();
 	obj.email=$("#emailInput").val();
 	obj.currentATV=$("#currentATVInput").val();
 	obj.modelYear=$("#modelYrInput").val();
@@ -107,13 +112,16 @@ function enableAttend(){
 <input type="button" class="button" value="Search" onclick="searchGuest();">
 </div>
 </div>
-<form action="javascript:updateGuest()" style="display:flex;flex-direction: column;padding: 30px;border: 1px solid;margin: 10px">
+<form class="card" action="javascript:updateGuest()" style="display:flex;flex-direction: column;padding: 30px;border: 1px solid;margin: 10px">
 <br>
 <br>
 <input type="text" id="firstNameInput" placeholder="Full Name" oninput="enableAttend();" autocomplete="off">
 <br>
 <br>
 <input type="text" id="mobileInput" placeholder="Mobile Number" autocomplete="off">
+<br>
+<br>
+<input type="text" id="emiratesInput" placeholder="Emirates" autocomplete="off">
 <br>
 <br>
 <input type="text" id="emailInput" placeholder="Email" autocomplete="off">

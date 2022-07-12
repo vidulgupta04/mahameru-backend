@@ -6,6 +6,7 @@ public class Guest {
 	private String firstName;
 	private String lastName;
 	private String email;
+	private String emirates;
 	private String number;
 	private String currentATV;
 	private Integer modelYear;
@@ -35,6 +36,12 @@ public class Guest {
 	}
 	public void setEmail(String email) {
 		this.email = email;
+	}
+	public String getEmirates() {
+		return emirates;
+	}
+	public void setEmirates(String emirates) {
+		this.emirates = emirates;
 	}
 	public String getNumber() {
 		return number;

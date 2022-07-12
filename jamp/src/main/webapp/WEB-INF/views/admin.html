@@ -15,7 +15,14 @@
   <script src="resources/vendor/chart.js/Chart.min.js"></script>
   <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/dt-1.10.24/datatables.min.css"/>
   <script type="text/javascript" src="https://cdn.datatables.net/v/dt/dt-1.10.24/datatables.min.js"></script>
-  <script type="text/javascript">
+<style>
+.card{
+box-shadow:1px 1px 5px 0px;
+margin:10px;
+}
+</style>  
+
+<script type="text/javascript">
   var guestData;
   function getGuestData(){
 		$.ajax({
@@ -36,6 +43,7 @@
 		var noResponse=0;
 		var inGuestList=0;
 		var notInGuestList=0;
+		var totalguest=0;
 	    console.log( "ready!" );
 	    getGuestData();
 	    for(var i=0;i<guestData.length;i++){
@@ -51,7 +59,15 @@
 	    		notInGuestList++;
 	    	}
 	    }
-	    var dataset = [];
+		if(guestData.length>0){
+		totalguest=guestData.length;	
+}
+	$("#preregister").html(inGuestList);
+	$("#walkins").html(notInGuestList);
+	$("#pending").html(noResponse);
+	$("#total").html(totalguest);	
+
+	   /* var dataset = [];
 	    dataset.push(attending);
 	    dataset.push(noResponse);
 	    
@@ -98,9 +114,9 @@
 	            },
 	            layout: {
 	                padding: 50
-	            },
-	            responsive: true,
-	            maintainAspectRatio: false
+	            }
+							  
+									   
 	        }
 	    });
 	    
@@ -115,14 +131,14 @@
 	            },
 	            layout: {
 	                padding: 50
-	            },
-	            responsive: true,
-	            maintainAspectRatio: false
+	            }
+							  
+									   
 	        }
-	    });
+	    });*/
 
-	    
-	    $('#example').DataTable( {
+	 
+$('#example').DataTable( {
 	        data: guestData,
 	        //order: [[ 1, "asc" ]],
 	        columns: [
@@ -145,26 +161,55 @@
 		        { data: "email", title:"E-mail" },
 	            { data: "currentATV", title:"Current ATV" },
 	            { data: "modelYear", title:"Model Year"}
-	        ],
+		],
 	        "rowCallback": function( row, data ) {
-                if ( data.attending ) {
-                  $('td', row).css( 'background-color','#08af0896' );
-                  //$('td', row).css( 'color','white' );
-                }
-                if ( !data.fromGuestList ){
-                    $(row).find('td:eq(2)').css('background-color', '#ff000096');
-                }
-              }
-	    } );
-	  //setInterval(function(){ window.location.reload(); }, 3000);	    
+	            if ( data.attending ) {
+	              $('td', row).css( 'background-color','#08af0896' );
+	              //$('td', row).css( 'color','white' );
+	            }
+		    if ( !data.fromGuestList ){
+			$(row).find('td:eq(2)').css('background-color', '#ff000096');
+		    }
+	          }	        
+} );
+
+
+//setInterval(function(){ window.location.reload(); }, 3000);
+
 	});
   </script>
 </head>
 <body>
 <div style="margin: auto;text-align: center;padding: 30px"><img src="resources/images/Polaris_Logo_Blue.png" height="50px" width="350px"></div>
 <div style="text-align: center;"><h1>Admin Portal</h1></div>
-<div style="width: 100%;overflow-x: auto;"><table id="example" style="width: 100%" class="cell-border compact hover stripe"></table></div>
-<canvas id="myChart" width="200" height="200"></canvas>
-<canvas id="myChart1" width="200" height="200"></canvas>
+
+<div style="width:100%;margin: 10 0px;">
+    <div style="width:100%;display:flex;padding: 0px 10px;">
+        <div class="card" style="width:50%;border-left: 5px solid #05b905;padding: 2px;">
+    <h5 style="color:#05b905">Pre-Registered</h5>
+    <div id="preregister" style="text-align:center;font-size: 3.5rem;font-weight: 500;color:#05b905">0</div>
+</div>
+        <div class="card" style="width:50%;border-left: 5px solid orange;padding: 2px;">
+<h5 style="color:orange">Walk-Ins</h5>
+    <div id="walkins" style="text-align:center;font-size: 3.5rem;font-weight: 500;color:orange">1</div>
+</div>
+    </div>
+    <div style="width:100%;display:flex;padding: 0px 10px;">
+<div class="card" style="width:50%;border-left: 5px solid #f13c3c;padding:2px;">
+    <h5 style="color:#f13c3c">Pending Check-Ins</h5>
+    <div id="pending" style="text-align:center;font-size: 3.5rem;font-weight: 500;color:#f13c3c">0</div></div>
+    <div class="card" style="width:50%;border-left: 5px solid #3b3be3;padding:2px">
+<h5 style="color:#3b3be3">Total Check-Ins</h5>
+    <div id="total" style="text-align:center;font-size: 3.5rem;font-weight: 500;color:#3b3be3">0</div>
+</div>
+</div>
+</div>
+
+<div style="width:100%;overflow-x: auto;">
+<table id="example" style="width: 100%" class="cell-border compact hover stripe"></table>
+</div>
+<!--<canvas id="myChart" width="400" height="400"></canvas>-->
+<!--<canvas id="myChart1" width="400" height="400"></canvas>-->
+<!--<table id="example" style="width: 100%" class="cell-border compact hover stripe"></table>-->
 </body>
 </html>
