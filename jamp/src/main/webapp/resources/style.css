@@ -22,6 +22,13 @@
         zoom:1;
       }
     }
+    .VIpgJd-ZVi9od-ORHb-OEVmcd{
+		display: none !important;
+	}
+    body.body-fix.skiptranslate {
+    display: none !important;
+    } 
+    
    .goog-te-banner-frame{
   		display:none !important;
   		height:0px !important;
@@ -63,7 +70,7 @@
   	margin:0px;
   }
   tr{
-  	color:black; !important;
+  	color:black !important;
   }
   input[type="button"] {
     cursor:pointer;
