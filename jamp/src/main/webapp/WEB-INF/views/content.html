@@ -75,6 +75,19 @@ For ex: Apple Red 110052
 var userData;
 $(document).ready(function(){
 	var Tabledata;
+	$.ajax({
+		async:false,
+		url:"userAuthVerify",
+		method:"GET",
+		contentType:"application/json",
+		success:function(data){
+			userAuthGlobal=true;
+		},
+		error:function(xhr,data){
+			userAuthGlobal=false;
+		}
+	})
+	
 	if(userAuthGlobal){
 		$.ajax({
 			async:false,
