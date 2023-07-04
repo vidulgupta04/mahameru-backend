@@ -13,7 +13,7 @@ public class Product {
 	private String title;
 	private Map<String, Object> categoryDetails;
 	private String description;
-	private Integer quantity;
+	private int quantity;
 	private float price;
 	private long submitDate;
 	public String get_id() {
@@ -34,10 +34,10 @@ public class Product {
 	public void setDescription(String description) {
 		this.description = description;
 	}
-	public Integer getQuantity() {
+	public int getQuantity() {
 		return quantity;
 	}
-	public void setQuantity(Integer quantity) {
+	public void setQuantity(int quantity) {
 		this.quantity = quantity;
 	}
 	public float getPrice() {

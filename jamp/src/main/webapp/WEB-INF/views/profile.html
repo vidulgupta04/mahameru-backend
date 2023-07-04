@@ -148,8 +148,11 @@ function editAddress(index){
 	$("#addressFormStateEle").val(address.state);
 	$("#addressFormPinCodeEle").val(address.pinCode);
 }
+var globalIndex=0;
 function deleteAddress(index){
-	if (confirm("Confirm want to delete this address?")) {
+	globalIndex=index;
+	$("#deleteBoxAddress").show();
+	/*if (confirm("Confirm want to delete this address?")) {
 		$.ajax({
 			async:false,
 			url:"deleteAddress/"+index,
@@ -166,7 +169,27 @@ function deleteAddress(index){
 		}) 
 		} else {
 		  return;
-		}	
+		}	*/
+}
+function deleteAddressConfirm(){
+	$("#deleteBoxAddress").hide();
+	$.ajax({
+			async:false,
+			url:"deleteAddress/"+globalIndex,
+			method:"DELETE",
+			success:function(data){
+				window.location.reload();
+			},
+			error:function(xhr,data){
+				$("#errorMsgEdit").html("Error in deleting your Address. Please contact Administrator. Or try again later");
+				$("#errorMsgEdit").slideDown(1000);
+				setTimeout(function(){ $("#errorMsgEdit").slideUp(1000); }, 4000);
+				return;
+			}
+		}) 
+}
+function deleteAddressDecline(){
+	$("#deleteBoxAddress").hide();
 }
 function updateAddress(){
 	if($("#addressFormFarmNameEle").val()==""){

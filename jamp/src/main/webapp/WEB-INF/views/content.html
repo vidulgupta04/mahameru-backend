@@ -311,12 +311,35 @@ function openEditForm(product){
 		addProduct(product._id);
 	}
 }
-
+var globalID = 0;
 function deleteProduct(id){
-	if (confirm("Confirm want to delete this product?")) {
+	globalID=id;
+	$("#deleteBoxProduct").show();
+	/*if (confirm("Confirm want to delete this product?")) {
 		$.ajax({
 			async:false,
 			data:id,
+			url:"deleteProduct",
+			method:"DELETE",
+			succßess:function(data){
+				window.location.reload();
+			},
+			error:function(xhr,data){
+				$("#errorMsgProd").html("Error in adding your crop. Please contact Administrator. Or try again later");
+				$("#errorMsgProd").slideDown(1000);
+				setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 4000);
+				return;
+			}
+		}) 
+		} else {
+		  return;
+		}*/
+}
+function deleteProductConfirm(){
+	$("#deleteBoxProduct").hide();
+	$.ajax({
+			async:false,
+			data:globalID,
 			url:"deleteProduct",
 			method:"DELETE",
 			success:function(data){
@@ -329,8 +352,9 @@ function deleteProduct(id){
 				return;
 			}
 		}) 
-		} else {
-		  return;
-		}
 }
+function deleteProductDecline(){
+	$("#deleteBoxProduct").hide();
+}
+
 </script>
