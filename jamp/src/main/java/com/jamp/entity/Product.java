@@ -16,6 +16,7 @@ public class Product {
 	private int quantity;
 	private float price;
 	private long submitDate;
+	private long updatedDate;
 	public String get_id() {
 		return _id;
 	}
@@ -58,4 +59,11 @@ public class Product {
 	public void setSubmitDate(long submitDate) {
 		this.submitDate = submitDate;
 	}
+	public long getUpdatedDate() {
+		return updatedDate;
+	}
+	public void setUpdatedDate(long updatedDate) {
+		this.updatedDate = updatedDate;
+	}
+	
 }

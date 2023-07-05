@@ -124,7 +124,6 @@ $(document).ready(function(){
 	
 	   $('#example').DataTable( {
 	        data: Tabledata,
-	        order: [[ 8, "desc" ]],
 	        columns: [
 	        	{ data: "title" ,title:"Image", orderable: false, "render": function(data){
 	        		var alt="\"resources/images/default.jpg\"";
@@ -144,8 +143,10 @@ $(document).ready(function(){
 	            } },
 	            { data: "categoryDetails.size" , title:"Field Size (Sq.Ft.)"},
 	            { data: "categoryDetails.yield", title:"Approx Yield (Kgs.)" },
-	            { data: "submitDate",  "visible": false},
 	            { data : "submitDate" ,title:"Posted On", "render": function(data){
+	            	return new Date(data).toLocaleString('en-GB',{ hour12: true });
+	            }},
+	            {data: "updatedDate", title:"Last Updated","render": function(data){
 	            	return new Date(data).toLocaleString('en-GB',{ hour12: true });
 	            }}
 	        ]

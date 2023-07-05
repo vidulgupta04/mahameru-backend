@@ -1,6 +1,7 @@
 package com.jamp.service.impl;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -32,7 +33,6 @@ import com.jamp.repository.UserRepository;
 import com.jamp.service.ProductHandlingService;
 import com.jamp.service.RegistrationService;
 import com.jamp.utility.CacheUtility;
-import com.mongodb.client.model.Sorts;
 
 @Service
 public class ProductHandlingServiceImpl implements ProductHandlingService{
@@ -67,7 +67,12 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 		}
 		Product newProduct = new Product();
 		newProduct = ProductDetailsMapper.productDtoToEntityMapper(productDetailsDTO);
-		newProduct.setSubmitDate(new Date().getTime());
+		if(newProduct.get_id()==null)
+			newProduct.setSubmitDate(new Date().getTime());
+		else {
+			newProduct.setUpdatedDate(new Date().getTime());
+		}
+			
 		productDetailsRepo.save(newProduct);
 		Optional<User> user = userRepo.findById(userId);
 		if (user.isPresent()) {
@@ -146,8 +151,9 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 				}
 			}
 		}
+		Collections.reverse(listOfProducts);
 		mapOfData.put("UserData", listOfProducts);
-		mapOfData.put("AllData", productDetailsRepo.findAll());
+		mapOfData.put("AllData", productDetailsRepo.findAll(Sort.by(Sort.Direction.DESC, "submitDate")));
 		mapOfData.put("cropNames",cacheUtil.getCropNames());
 		//listOfProducts.addAll(ProductDetailsMapper.productEntityToDtoListMapper(productDetailsRepo.findAll()));
 		return mapOfData;
