@@ -67,8 +67,10 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 		}
 		Product newProduct = new Product();
 		newProduct = ProductDetailsMapper.productDtoToEntityMapper(productDetailsDTO);
-		if(newProduct.get_id()==null)
+		if(newProduct.get_id()==null) {
 			newProduct.setSubmitDate(new Date().getTime());
+			newProduct.setUpdatedDate(new Date().getTime());
+		}
 		else {
 			newProduct.setUpdatedDate(new Date().getTime());
 		}
@@ -171,6 +173,7 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 		Query query = new Query();
 		final Pageable pageableRequest = PageRequest.of(0, 10);
 		query.with(pageableRequest);
+		query.with(Sort.by(Sort.Direction.DESC, "submitDate"));
 		mapOfData.put("AllData",  mongoTemplate.find(query,Product.class));
 		return mapOfData;
 	}

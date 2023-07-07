@@ -59,7 +59,12 @@
 			<div id="emailRegEleError" class="input-error-div">Enter a valid E-mail ID or it is already used.</div>
 			</div>
 			<div id="errorMsgReg" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
-			<input id="completeReg" class="btn btn-success" type="button" style="margin: 20px;display: none" onclick="completeRegisteration()" value="Register"/>
+			<div id="consentForm" style="text-align: center; color: black; border-radius: 5px; margin: 20px; font-size: 12px;display: none;">
+				<input type="checkbox" style="float: left;" onchange="enableRegisterButton()">
+				<p> I hearby acknowledge and authorise Farmbook to use my person and my farm related details for analysis and data mining. I have also read the <a href>terms & conditions.</a>
+				
+				</div>
+			<input id="completeReg" class="btn btn-success" type="button" style="margin: 20px;display: none" onclick="completeRegisteration()" value="Register" disabled/>
 			<input id="initiatReg" class="btn btn-success" type="button" style="margin: 20px" onclick="registerUser()" value="Register"/>
 		</form>
 		<form id="filterForm" style="display: none;margin-bottom: 0px">
@@ -359,6 +364,8 @@ function openBlackDropForAddCrop(){
 	}
 }
 function closeBlackDrop(){
+	$("#consentForm").hide();
+	$("#completeReg").attr("disabled",true);
 	$("#blackDrop").hide();
 }
 function loginUser(googleAccount,registerLogin,userName,password){
@@ -442,11 +449,20 @@ function registerUser(){
 		$("#formComp").slideDown(1000);
 		$("#initiatReg").hide();
 		$("#completeReg").show();
+		$("#consentForm").show();
 	}else{
 		$("#userNameRegEle")[0].classList.add("input-error");
 		$("#userNameRegEleError")[0].innerHTML="Username already taken";
 		$("#userNameRegEleError").slideDown(1000);
 		return;
+	}
+	
+}
+function enableRegisterButton(){
+	if($("#completeReg").attr("disabled")){
+		$("#completeReg").removeAttr("disabled");
+	}else{
+		$("#completeReg").attr("disabled",true);
 	}
 	
 }

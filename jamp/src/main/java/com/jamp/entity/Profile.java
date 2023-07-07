@@ -20,6 +20,7 @@ public class Profile {
 	private List<Address> addresses;
 	private Long creationTime; 
 	private boolean isVerified = false;
+	private boolean consent = true;
 	public String get_id() {
 		return _id;
 	}
@@ -79,5 +80,11 @@ public class Profile {
 	}
 	public void setVerified(boolean isVerified) {
 		this.isVerified = isVerified;
+	}
+	public boolean isConsent() {
+		return consent;
+	}
+	public void setConsent(boolean consent) {
+		this.consent = consent;
 	}
 }
