@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.util.ObjectUtils;
 
+import com.jamp.dto.CartDetailsDTO;
 import com.jamp.dto.ProductDetailsDTO;
 import com.jamp.entity.Product;
 
@@ -37,6 +38,15 @@ public class ProductDetailsMapper {
 		}
 		return dto;
 	}
+	
+	public static CartDetailsDTO productEntityToCartObjectDTOMapper(Product product) {
+		CartDetailsDTO dto = new CartDetailsDTO();
+		if(product!=null) {
+			dto.setProductID(product.get_id());
+		}
+		return dto;
+	}
+	
 	
 	public static List<Product> productDtoToEntityListMapper(List<ProductDetailsDTO> productDetailsDTOList) {
 		List<Product> products = new ArrayList<>();

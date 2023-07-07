@@ -84,9 +84,11 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 			if (ObjectUtils.isEmpty(setOfCart)) {
 				setOfCart = new HashSet<CartDetailsDTO>();
 			}
-			CartDetailsDTO product = new CartDetailsDTO();
-			product.setProductID(newProduct.get_id());
-			setOfCart.add(product);
+			CartDetailsDTO product = ProductDetailsMapper.productEntityToCartObjectDTOMapper(newProduct);
+			//product.setProductID(newProduct.get_id());
+			
+			if(!setOfCart.contains(product))
+				setOfCart.add(product);
 			userDetails.setCart(setOfCart);
 			userRepo.save(userDetails);
 		}else {
