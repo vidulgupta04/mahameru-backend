@@ -52,9 +52,13 @@ public class LoginController {
 				return new ResponseEntity("Server Error",HttpStatus.BAD_REQUEST);
 			}
 		}catch (Exception e) {
-			System.out.println("--------------------------------------------------------");
-			System.out.println("[LOG] - {User Profile Creation} (error) :"+e.getMessage());
-			System.out.println("--------------------------------------------------------");
+			/*
+			 * System.out.println("--------------------------------------------------------"
+			 * ); System.out.println("[LOG] - {User Profile Creation} (error) :");//+e.
+			 * getMessage());
+			 * System.out.println("--------------------------------------------------------"
+			 * );
+			 */
 			return new ResponseEntity(e.getMessage(),HttpStatus.BAD_REQUEST);
 		}
 	}

@@ -7,9 +7,12 @@
 	<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12" style="text-align: center;height: auto;overflow: auto;padding:15px;justify-content: center;">
 		<form id="loginForm" style="display: none;max-width: 868px;text-align: center;justify-content: center; margin: auto;">
 		<h2 style="color:black"> Login Credentials</h2>
-			<div style="color:black;text-align: left"><label>Username</label></div>
-			<input id="userNameLoginEle" type="text" class="form-control" placeholder="Username" oninput="this.classList.remove('input-error');$('#userNameLoginEleError').hide();">
-			<div id="userNameLoginEleError" class="input-error-div">Enter valid username</div>
+<!--			<div style="color:black;text-align: left"><label>Username</label></div>-->
+<!--			<input id="userNameLoginEle" type="text" class="form-control" placeholder="Username" oninput="this.classList.remove('input-error');$('#userNameLoginEleError').hide();">-->
+<!--			<div id="userNameLoginEleError" class="input-error-div">Enter valid username</div>-->
+			<div style="color:black;text-align: left"><label>*Mobile No.</label></div>
+			<input id="mobNoLoginEle" type="tel" class="form-control" required placeholder="Mobile No." oninput="this.classList.remove('input-error');$('#mobNoLoginEleError').hide();">
+			<div id="mobNoLoginEleError" class="input-error-div">Enter a valid mobile number</div>
 			<div style="color:black;text-align: left"><label>Password</label></div>
 			<input id="passWordLoginEle" type="password" class="form-control" placeholder="Password" oninput="this.classList.remove('input-error');$('#passWordLoginEleError').hide();">
 			<div id="passWordLoginEleError" class="input-error-div">Enter valid password</div>
@@ -21,9 +24,12 @@
 		</form>
 		<form id="registerForm" style="display: none;max-width: 868px;text-align: center;justify-content: center; margin: auto;">
 		<h2 style="color:black">Registration Form</h2>
-			<div style="color:black;text-align: left"><label>*Username</label></div>
-			<input id="userNameRegEle" type="text" required class="form-control" placeholder="Username" oninput="this.classList.remove('input-error');$('#userNameRegEleError').hide();">
-			<div id="userNameRegEleError" class="input-error-div">Enter valid username</div>
+<!--			<div style="color:black;text-align: left"><label>*Username</label></div>-->
+<!--			<input id="userNameRegEle" type="text" required class="form-control" placeholder="Username" oninput="this.classList.remove('input-error');$('#userNameRegEleError').hide();">-->
+<!--			<div id="userNameRegEleError" class="input-error-div">Enter valid username</div>-->
+			<div style="color:black;text-align: left"><label>*Mobile No.</label></div>
+			<input id="mobNoRegEle" type="tel" class="form-control" required placeholder="Mobile No." oninput="this.classList.remove('input-error');$('#mobNoRegEleError').hide();">
+			<div id="mobNoRegEleError" class="input-error-div">Enter a valid mobile number</div>
 			<div style="color:black;text-align: left"><label>*Password</label></div>
 			<input id="passWordRegEle" type="password" required class="form-control" placeholder="Password" oninput="this.classList.remove('input-error');$('#passWordRegEleError').hide();">
 			<div id="passWordRegEleError" class="input-error-div">Enter valid password</div>
@@ -51,9 +57,6 @@
 			<div style="color:black;text-align: left"><label>Pin Code</label></div>
 			<input id="addressPinCodeRegEle" type="number" maxlength="6" class="form-control" placeholder="Pin Code" oninput="this.classList.remove('input-error');$('#addressPinCodeRegEleError').hide();">
 			<div id="addressPinCodeRegEleError" class="input-error-div">Enter valid Pin Code</div>
-			<div style="color:black;text-align: left"><label>*Mobile No.</label></div>
-			<input id="mobNoRegEle" type="tel" class="form-control" required placeholder="Mobile No." oninput="this.classList.remove('input-error');$('#mobNoRegEleError').hide();">
-			<div id="mobNoRegEleError" class="input-error-div">Enter a valid mobile number</div>
 			<div style="color:black;text-align: left"><label>*Email ID</label></div>
 			<input id="emailRegEle" type="text" class="form-control" required placeholder="Email ID" oninput="this.classList.remove('input-error');$('#emailRegEleError').hide();">
 			<div id="emailRegEleError" class="input-error-div">Enter a valid E-mail ID or it is already used.</div>
@@ -154,9 +157,12 @@
 		</form>
 		<form id="forgotPwdForm" style="display: none;margin-bottom: 0px">
 			<h2 style="color:black">Reset Password</h2>
-			<div style="color:black;text-align: left"><label>*Username</label></div>
+			<!--<div style="color:black;text-align: left"><label>*Username</label></div>
 			<input id="userNameForgetEle" type="text" class="form-control" placeholder="Username" oninput="this.classList.remove('input-error');$('#userNameForgetEleError').hide();">
-			<div id="userNameForgetEleError" class="input-error-div">Enter valid username</div>
+			<div id="userNameForgetEleError" class="input-error-div">Enter valid username</div>-->
+			<div style="color:black;text-align: left"><label>*Mobile No.</label></div>
+			<input id="mobNoForgetEle" type="tel" class="form-control" required placeholder="Mobile No." oninput="this.classList.remove('input-error');$('#mobNoForgetEleError').hide();">
+			<div id="mobNoForgetEleError" class="input-error-div">Enter a valid mobile number</div>
 			<div style="color:black;text-align: left"><label>*Email ID</label></div>
 			<input id="emailForgetEle" type="text" class="form-control" placeholder="Email ID" oninput="this.classList.remove('input-error');$('#emailEditProfileEleError').hide();">
 			<div id="emailForgetEleError" class="input-error-div">Enter a valid E-mail ID</div>
@@ -172,7 +178,7 @@
 			<input id="resetPwdBtn" class="btn btn-info" type="button" style="margin: 20px" onclick="resetPwd();" value="Reset"/>
 			<input id="cnfResetPwdBtn" class="btn btn-info" type="button" style="margin: 20px;display: none;" onclick="confirmResetPwd();" value="Reset"/>
 		</form>
-		<div id="my-signin2" style="margin:0px 20px;display: inline-flex;"></div>
+<!--		<div id="my-signin2" style="margin:0px 20px;display: inline-flex;"></div>-->
 	</div>
 	</div>
 </div>
@@ -190,11 +196,18 @@ function openBlackDropForLogin(){
 	$("#navbar").hide();
 	$("#blackDrop").css("height",document.body.offsetHeight);
 	document.getElementById("loginForm").reset();
-	$("#userNameLoginEle")[0].classList.remove('input-error');
-	$('#userNameLoginEleError').hide();
+	$("#mobNoLoginEle").intlTelInput({
+	    allowDropdown:true,
+	    autoHideDialCode:true,
+	    initialCountry:"IN",
+	    preferredCountries: ["ae","in"],
+	    separateDialCode:true
+	  })
+	$("#mobNoLoginEle")[0].classList.remove('input-error');
+	$('#mobNoLoginEleError').hide();
 	$("#passWordLoginEle")[0].classList.remove('input-error');
 	$('#passWordLoginEleError').hide();
-	$("#my-signin2").show();
+	//$("#my-signin2").show();
 }
 function openBlackDropForResetPwd(){
 	$("#blackDrop").show();
@@ -212,14 +225,21 @@ function openBlackDropForResetPwd(){
 	$("#navbar").hide();
 	$("#blackDrop").css("height",document.body.offsetHeight);
 	document.getElementById("forgotPwdForm").reset();
-	$("#userNameForgetEle")[0].classList.remove('input-error');
-	$('#userNameForgetEleError').hide();
+	$("#mobNoForgetEle").intlTelInput({
+	    allowDropdown:true,
+	    autoHideDialCode:true,
+	    initialCountry:"IN",
+	    preferredCountries: ["ae","in"],
+	    separateDialCode:true
+	  })
+	$("#mobNoForgetEle")[0].classList.remove('input-error');
+	$('#mobNoForgetEleError').hide();
 	$("#emailForgetEle")[0].classList.remove('input-error');
 	$('#emailForgetEleError').hide();
-	$("#my-signin2").hide();
-	if($("#userNameLoginEle").val() != ""){
+	//$("#my-signin2").hide();
+	/*if($("#userNameLoginEle").val() != ""){
 		$("#userNameForgetEle").val($("#userNameLoginEle").val());
-	}
+	}*/
 }
 function openBlackDropForRegister(){
 	$("#blackDrop").show();
@@ -237,8 +257,17 @@ function openBlackDropForRegister(){
 	$("#registerForm h2")[0].innerHTML="Registeration Form";
 	$("#initiatReg").show();
 	$("#completeReg").hide();
-	$("#userNameRegEle")[0].classList.remove('input-error');
-	$('#userNameRegEleError').hide();
+	//$("#userNameRegEle")[0].classList.remove('input-error');
+	//$('#userNameRegEleError').hide();
+	$("#mobNoRegEle").intlTelInput({
+	    allowDropdown:true,
+	    autoHideDialCode:true,
+	    initialCountry:"IN",
+	    preferredCountries: ["ae","in"],
+	    separateDialCode:true
+	  })
+	$("#mobNoRegEle")[0].classList.remove('input-error');
+	$('#mobNoRegEleError').hide();
 	$("#passWordRegEle")[0].classList.remove('input-error');
 	$('#passWordRegEleError').hide();
 	$("#confirmPasswordRegEle")[0].classList.remove('input-error');
@@ -262,7 +291,7 @@ function openBlackDropForRegister(){
 	$("#formComp").hide();
 	$("#initiatReg").show();
 	$("#completeReg").hide();
-	$("#my-signin2").show();
+	//$("#my-signin2").show();
 }
 function openBlackDropForEditProfile(){
 	$("#blackDrop").show();
@@ -272,7 +301,7 @@ function openBlackDropForEditProfile(){
 	$("#filterForm").hide();
 	$("#editProfileForm").show();
 	$("#addressForm").hide();
-	$("#my-signin2").hide();
+	//$("#my-signin2").hide();
 	$("#addCropForm").hide();
 	$("#advertisement").show();
 	$("#navbar").hide();
@@ -371,13 +400,19 @@ function closeBlackDrop(){
 function loginUser(googleAccount,registerLogin,userName,password){
 	var obj = new Object;
 	if(googleAccount==null && registerLogin==null){
-		obj.username=$("#userNameLoginEle").val();
+		if(!$("#mobNoLoginEle").intlTelInput("isValidNumber")){
+			$("#mobNoLoginEle")[0].classList.add("input-error");
+			$("#mobNoLoginEleError").slideDown(1000);
+			return;
+		}
+		obj.mobileNo=$("#mobNoLoginEle").intlTelInput("getNumber");
+		obj.username=obj.mobileNo;
 		obj.password=$("#passWordLoginEle").val();
-		if(obj.username == ""){
+		/*if(obj.username == ""){
 			$("#userNameLoginEle")[0].classList.add("input-error");
 			$("#userNameLoginEleError").slideDown(1000);
 			return;
-		}
+		}*/
 		if(obj.password==""){
 			$("#passWordLoginEle")[0].classList.add("input-error");
 			$("#passWordLoginEleError").slideDown(1000);
@@ -427,33 +462,40 @@ function loginUser(googleAccount,registerLogin,userName,password){
 
 function registerUser(){
 	var obj = new Object;
-	obj.username=$("#userNameRegEle").val();
+	if(!$("#mobNoRegEle").intlTelInput("isValidNumber")){
+			$("#mobNoRegEle")[0].classList.add("input-error");
+			$("#mobNoRegEleError").slideDown(1000);
+			return;
+	}
+	obj.mobileNo=$("#mobNoRegEle").intlTelInput("getNumber");
+	//obj.username=$("#userNameRegEle").val();
+	obj.username=obj.mobileNo;
 	obj.password=$("#passWordRegEle").val();
-	if(obj.username==""){
+	/*if(obj.username==""){
 		$("#userNameRegEle")[0].classList.add("input-error");
 		$("#userNameRegEleError").slideDown(1000);
 		return;
-	}
+	}*/
 	if(obj.password==""){
 		$("#passWordRegEle")[0].classList.add("input-error");
 		$("#passWordRegEleError").slideDown(1000);
 		return;
 	}
-	if(obj.username.trim().split(" ").length>1){
+	/*if(obj.username.trim().split(" ").length>1){
 		$("#userNameRegEle")[0].classList.add("input-error");
 		$("#userNameRegEleError")[0].innerHTML="Please provide valid username. Remove space in between";
 		$("#userNameRegEleError").slideDown(1000);
 		return;
-	}
+	}*/
 	if(verifyUserName(obj.username)){
 		$("#formComp").slideDown(1000);
 		$("#initiatReg").hide();
 		$("#completeReg").show();
 		$("#consentForm").show();
 	}else{
-		$("#userNameRegEle")[0].classList.add("input-error");
-		$("#userNameRegEleError")[0].innerHTML="Username already taken";
-		$("#userNameRegEleError").slideDown(1000);
+		$("#mobNoRegEle")[0].classList.add("input-error");
+		$("#mobNoRegEleError")[0].innerHTML="Phone Number already exists.";
+		$("#mobNoRegEleError").slideDown(1000);
 		return;
 	}
 	
@@ -471,7 +513,7 @@ function verifyUserName(username){
 	var response;
 	$.ajax({
 		async:false,
-		url:"verifyUserName?userName="+username,
+		url:"verifyUserName?userName="+encodeURIComponent(username),
 		method:"GET",
 		success:function(data){
 			response=data;
@@ -486,7 +528,9 @@ function verifyUserName(username){
 function completeRegisteration(googleAccount){
 	var obj = new Object;
 	if(googleAccount==null){
-		obj.username=$("#userNameRegEle").val();
+		//obj.username=$("#userNameRegEle").val();
+		obj.mobileNo=$("#mobNoRegEle").intlTelInput("getNumber");
+		obj.username=obj.mobileNo;
 		obj.password=$("#passWordRegEle").val();
 		obj.confirmPassword=$("#confirmPasswordRegEle").val();
 		if(obj.confirmPassword=="" || obj.confirmPassword == null){
@@ -645,12 +689,6 @@ function completeRegisteration(googleAccount){
 			obj.addresses = [];
 			obj.addresses.push(objAddress);
 		}
-		if(!$("#mobNoRegEle").intlTelInput("isValidNumber")){
-			$("#mobNoRegEle")[0].classList.add("input-error");
-			$("#mobNoRegEleError").slideDown(1000);
-			return;
-		}
-		obj.mobileNo=$("#mobNoRegEle").intlTelInput("getNumber");
 		var regex="^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$";
 		if($("#emailRegEle").val().match(regex) == null){
 			$("#emailRegEle")[0].classList.add("input-error");
@@ -854,11 +892,16 @@ function addAddress(){
 }
 
 function resetPwd(){
-	if($("#userNameForgetEle").val()==""){
+	if(!$("#mobNoForgetEle").intlTelInput("isValidNumber")){
+			$("#mobNoForgetEle")[0].classList.add("input-error");
+			$("#mobNoForgetEleError").slideDown(1000);
+			return;
+	}
+	/*if($("#userNameForgetEle").val()==""){
 		$("#userNameForgetEle")[0].classList.add("input-error");
 		$("#userNameForgetEleError").slideDown(1000);
 		return;
-	}
+	}*/
 	if($("#emailForgetEle").val()==""){
 		$("#emailForgetEle")[0].classList.add("input-error");
 		$("#emailForgetEleError").slideDown(1000);
@@ -871,7 +914,9 @@ function resetPwd(){
 		return;
 	}
 	var objUserProfile = new Object();
-	objUserProfile.username=$("#userNameForgetEle").val();
+	//objUserProfile.mobileNo=
+	objUserProfile.username = $("#mobNoForgetEle").intlTelInput("getNumber");
+	//objUserProfile.username=$("#userNameForgetEle").val();
 	objUserProfile.email=$("#emailForgetEle").val();
 	$.ajax({
 		async:false,
@@ -899,7 +944,8 @@ function resetPwd(){
 function confirmResetPwd(){
 	var obj= new Object();
 	obj._id=userGlobalId;
-	obj.username=$("#userNameForgetEle").val();
+	obj.username = $("#mobNoForgetEle").intlTelInput("getNumber");
+	//obj.username=$("#userNameForgetEle").val();
 	obj.password=$("#passWordForgetEle").val();
 	obj.confirmPassword=$("#confirmPasswordForgetEle").val();
 	if(obj.password=="" || obj.password == null){
@@ -947,7 +993,7 @@ function populateDataList(){
 		populated=true;
 	}
 }
-function onSuccess(googleUser) {
+/*function onSuccess(googleUser) {
 	var googleAccount=googleUser;
 	googleUser.disconnect();
 	if(verifyUserName(googleAccount.getBasicProfile().getEmail())){
@@ -978,5 +1024,5 @@ function onSuccess(googleUser) {
       initialCountry:"IN",
       preferredCountries: ["ae","in"],
       separateDialCode:true
-    });
+    });*/
 </script>
