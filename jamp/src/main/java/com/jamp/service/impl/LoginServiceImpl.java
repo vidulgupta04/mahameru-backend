@@ -51,24 +51,28 @@ public class LoginServiceImpl implements LoginService {
 
 	@Override
 	public UserProfileDTO loginUser(HttpServletRequest request,HttpServletResponse response) throws Exception {
-		Cookie[] cookie = request.getCookies();
-		if(ObjectUtils.isEmpty(cookie)) {
-			throw new Exception("Invalid User Cookie");
+		String authToken = request.getHeader("Authorization");
+		String userAuthCookie = null;
+		//Cookie[] cookie = request.getCookies();
+		if(ObjectUtils.isEmpty(authToken)) {
+			throw new Exception("Invalid User Request");
 		}else {
-			String userAuthCookie = null;
-			for(Cookie cookieArray : cookie) {
-				if(cookieArray.getName().equals("User-Auth")) {
-					userAuthCookie=cookieArray.getValue();
-				}
+			userAuthCookie = authToken.split("=")[1];
+//			for(Cookie cookieArray : cookie) {
+//				if(cookieArray.getName().equals("User-Auth")) {
+//					userAuthCookie=cookieArray.getValue();
+//				}
+			
 			}
-			UserAuth userAuthVerification = userAuthRepo.findByUserAuthValue(userAuthCookie);
+			UserAuth userAuthVerification = null;
+			if(!ObjectUtils.isEmpty(userAuthCookie))
+				userAuthVerification = userAuthRepo.findByUserAuthValue(userAuthCookie);
 			if(ObjectUtils.isEmpty(userAuthVerification)) {
 				throw new Exception("Invalid User Cookie");
 			}else {
 				saveUserAuth(userAuthVerification,  userAuthVerification.getUserProfile(), response);
 				return UserProfileMapper.userProfileMapper(userAuthVerification.getUserProfile().getUserProfile(),userAuthVerification.getUserProfile().getRole().getRoleId());
 			}
-		}
 	}
 	
 	private void saveUserAuth(UserAuth userAuth,User user,HttpServletResponse response) {

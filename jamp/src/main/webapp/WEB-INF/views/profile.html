@@ -80,10 +80,14 @@ function confirmEdit(){
 		return;
 	}
 	obj.email=$("#emailEditProfileEle").val();
+	var auth = localStorage.getItem("User-Auth");
 	$.ajax({
 		url:"updateProfile",
 		data:JSON.stringify(obj),
 		method:"PUT",
+		headers: {
+    		"Authorization": "Basic " + auth
+  			},
 		contentType:"application/json",
 		success:function(data){
 			//$("#profileTitle").html(data.firstName+" "+data.lastName)
@@ -173,10 +177,14 @@ function deleteAddress(index){
 }
 function deleteAddressConfirm(){
 	$("#deleteBoxAddress").hide();
+	var auth = localStorage.getItem("User-Auth");
 	$.ajax({
 			async:false,
 			url:"deleteAddress/"+globalIndex,
 			method:"DELETE",
+			headers: {
+    		"Authorization": "Basic " + auth
+  			},
 			success:function(data){
 				window.location.reload();
 			},
@@ -230,11 +238,15 @@ function updateAddress(){
 		objAddress.city=$("#addressFormCityEle").val();
 		objAddress.state=$("#addressFormStateEle").val();
 		objAddress.pinCode=$("#addressFormPinCodeEle").val();
+		var auth = localStorage.getItem("User-Auth");
 		$.ajax({
 			async:false,
 			data:JSON.stringify(objAddress),
 			url:"editAddress/"+addressIndex,
 			method:"PUT",
+			headers: {
+    		"Authorization": "Basic " + auth
+  			},
 			contentType:"application/json",
 			success:function(data){
 				$("#blackDrop").hide();

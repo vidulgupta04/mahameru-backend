@@ -10,16 +10,23 @@ import org.springframework.web.servlet.HandlerInterceptor;
 public class JAMPInterceptor implements HandlerInterceptor{
 	@Override
 	public boolean preHandle(HttpServletRequest request,HttpServletResponse response,Object handler) throws Exception {
-		if(ObjectUtils.isEmpty(request.getCookies())) {
-			//throw new Exception("BAD COOKIE");
+//		if(ObjectUtils.isEmpty(request.getCookies())) {
+//			//throw new Exception("BAD COOKIE");
+//			return false;
+//		}
+//		for(Cookie cookie : request.getCookies()) {
+//			if(cookie.getName().equals("User-Auth")) {
+//				return true;
+//			}
+//		}
+		String header = request.getHeader("Authorization");
+		if(ObjectUtils.isEmpty(header)) {
 			return false;
+		}else {
+			String auth = header.split("=")[1];
+			
 		}
-		for(Cookie cookie : request.getCookies()) {
-			if(cookie.getName().equals("User-Auth")) {
-				return true;
-			}
-		}
-		return false;
+		return true;
 		//throw new Exception("BAD COOKIE");
 	}
 	

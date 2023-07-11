@@ -129,6 +129,11 @@ public class RegistrationServiceImpl implements RegistrationService {
 	}
 	
 	public String getUserId(HttpServletRequest request) {
+		String authToken = request.getHeader("Authorization");
+		//Cookie[] cookie = request.getCookies();
+		if(!ObjectUtils.isEmpty(authToken)) {
+			return authToken.split("=")[1];
+		}
 		for(Cookie cookie : request.getCookies()) {
 			if(cookie.getName().equals("User-Auth")) {
 				return cookie.getValue().split("\\.")[0];
