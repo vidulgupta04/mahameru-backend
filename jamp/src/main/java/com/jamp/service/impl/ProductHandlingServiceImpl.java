@@ -55,28 +55,27 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 	@Transactional
 	@Override
 	public void addProductDetails(HttpServletRequest request,ProductDetailsDTO productDetailsDTO) throws Exception {
+		String userId = null;
 		User userDetails = null;
-//		if (ObjectUtils.isEmpty(request.getCookies())) {
-//			throw new Exception("User Invalid");
-//		}
-//		for (Cookie cookie : request.getCookies()) {
-//			if (cookie.getName().equals("User-Auth")) {
-//				userId = 
-//			}
-//		}
+		if (ObjectUtils.isEmpty(request.getCookies())) {
+			throw new Exception("User Invalid");
+		}
+		for (Cookie cookie : request.getCookies()) {
+			if (cookie.getName().equals("User-Auth")) {
+				userId = registrationService.getUserId(request);
+			}
+		}
 		Product newProduct = new Product();
 		newProduct = ProductDetailsMapper.productDtoToEntityMapper(productDetailsDTO);
 		if(newProduct.get_id()==null) {
 			newProduct.setSubmitDate(new Date().getTime());
 			newProduct.setUpdatedDate(new Date().getTime());
 		}
-		else if(productDetailsRepo.findById(newProduct.get_id()).isPresent()){
-			newProduct.setSubmitDate(productDetailsRepo.findById(newProduct.get_id()).get().getSubmitDate());
+		else {
 			newProduct.setUpdatedDate(new Date().getTime());
 		}
 			
 		productDetailsRepo.save(newProduct);
-		String userId = registrationService.getUserId(request);
 		Optional<User> user = userRepo.findById(userId);
 		if (user.isPresent()) {
 			userDetails = user.get();
@@ -135,7 +134,13 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 		List<ProductDetailsDTO> listOfProducts = new ArrayList<ProductDetailsDTO>();
 		List<Product> listOfProductEntity = new ArrayList<Product>();
 		List<String> productIdList = new ArrayList<String>();
-		userId = registrationService.getUserId(request);
+		if (!ObjectUtils.isEmpty(request.getCookies())) {
+			for (Cookie cookie : request.getCookies()) {
+				if (cookie.getName().equals("User-Auth")) {
+					userId = registrationService.getUserId(request);
+				}
+			}	
+		}
 		Optional<User> user = userRepo.findById(userId);
 		if (user.isPresent()) {
 			userDetails = user.get();

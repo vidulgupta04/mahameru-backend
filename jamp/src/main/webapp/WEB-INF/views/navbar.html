@@ -28,17 +28,12 @@
 </div>
 <script>
 $(document).ready(function(){
-	var auth = localStorage.getItem("User-Auth");
 	$.ajax({
 		async:false,
 		url:"userAuthVerify",
 		method:"GET",
-		headers: {
-    		"Authorization": "Basic " + auth
-  		},
 		contentType:"application/json",
 		success:function(data){
-			localStorage.setItem("User-Auth",document.cookie.valueOf("User-Auth"));
 			userAuthGlobal=true;
 			userDataGlobal=data;
 			addresses=data.addresses;
@@ -80,13 +75,9 @@ function editProfile(){
 }
 
 function logout(){
-	var auth = localStorage.getItem("User-Auth");
 	$.ajax({
 		url:"logout",
 		method:"GET",
-		headers: {
-    		"Authorization": "Basic " + auth
-  		},
 		contentType:"application/json",
 		success:function(data){
 			window.location.reload();

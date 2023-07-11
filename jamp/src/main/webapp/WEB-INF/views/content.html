@@ -74,18 +74,13 @@ For ex: Apple Red 110052
 <script>
 var userData;
 $(document).ready(function(){
-	var auth = localStorage.getItem("User-Auth");
 	var Tabledata;
 	$.ajax({
 		async:false,
 		url:"userAuthVerify",
 		method:"GET",
-		headers: {
-    		"Authorization": "Basic " + auth
-  		},
 		contentType:"application/json",
 		success:function(data){
-			localStorage.setItem("User-Auth",document.cookie.valueOf("User-Auth"));
 			userAuthGlobal=true;
 		},
 		error:function(xhr,data){
@@ -98,9 +93,6 @@ $(document).ready(function(){
 			async:false,
 			url:"getAllProduct",
 			method:"GET",
-			headers: {
-    		"Authorization": "Basic " + auth
-  			},
 			success:function(data){
 				
 					$("#banner-request-div").hide();
@@ -345,15 +337,11 @@ function deleteProduct(id){
 		}*/
 }
 function deleteProductConfirm(){
-	var auth = localStorage.getItem("User-Auth");
 	$("#deleteBoxProduct").hide();
 	$.ajax({
 			async:false,
 			data:globalID,
 			url:"deleteProduct",
-			headers: {
-    		"Authorization": "Basic " + auth
-  			},
 			method:"DELETE",
 			success:function(data){
 				window.location.reload();

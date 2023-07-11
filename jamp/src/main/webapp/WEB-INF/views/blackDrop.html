@@ -431,8 +431,7 @@ function loginUser(googleAccount,registerLogin,userName,password){
 		url:"login",
 		method:"POST",
 		contentType:"application/json",
-		success:function(xhr,data){
-			localStorage.setItem("User-Auth",document.cookie.valueOf("User-Auth"));
+		success:function(data){
 			userAuthGlobal=true;
 			var content;
 			if(googleAccount==null){
@@ -815,15 +814,11 @@ function addProduct(id){
 	obj.title=$("#addCropNameEle").val();
 	obj.description=$("#addCropDescEle").val();
 	obj.categoryDetails=category;
-	var auth = localStorage.getItem("User-Auth");
 	 $.ajax({
 		async:false,
 		data:JSON.stringify(obj),
 		url:"addProduct",
 		method:"POST",
-		headers: {
-    		"Authorization": "Basic " + auth
-  		},
 		contentType:"application/json",
 		success:function(data){
 			$("#blackDrop").hide();
@@ -877,15 +872,11 @@ function addAddress(){
 		objAddress.city=$("#addressFormCityEle").val();
 		objAddress.state=$("#addressFormStateEle").val();
 		objAddress.pinCode=$("#addressFormPinCodeEle").val();
-		var auth = localStorage.getItem("User-Auth");
 		$.ajax({
 			async:false,
 			data:JSON.stringify(objAddress),
 			url:"addAddress",
 			method:"POST",
-			headers: {
-    		"Authorization": "Basic " + auth
-  			},
 			contentType:"application/json",
 			success:function(data){
 				$("#blackDrop").hide();
@@ -927,15 +918,11 @@ function resetPwd(){
 	objUserProfile.username = $("#mobNoForgetEle").intlTelInput("getNumber");
 	//objUserProfile.username=$("#userNameForgetEle").val();
 	objUserProfile.email=$("#emailForgetEle").val();
-	var auth = localStorage.getItem("User-Auth");
 	$.ajax({
 		async:false,
 		data:JSON.stringify(objUserProfile),
 		url:"resetPassword",
 		method:"POST",
-		headers: {
-    		"Authorization": "Basic " + auth
-  			},
 		contentType:"application/json",
 		success:function(data,status,xhr){
 			if(data!=""){
@@ -978,15 +965,11 @@ function confirmResetPwd(){
 		$("#confirmPasswordForgetEleError").slideDown(1000);
 		return;
 	}
-	var auth = localStorage.getItem("User-Auth");
 	$.ajax({
 		async:false,
 		data:JSON.stringify(obj),
 		url:"confirmResetPassword",
 		method:"POST",
-		headers: {
-    		"Authorization": "Basic " + auth
-  			},
 		contentType:"application/json",
 		success:function(data,status,xhr){
 			if(data==true){
