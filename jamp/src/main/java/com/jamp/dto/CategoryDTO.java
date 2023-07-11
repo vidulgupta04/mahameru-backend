@@ -1,6 +1,7 @@
 package com.jamp.dto;
 
 import java.util.List;
+import java.util.Map;
 
 public class CategoryDTO {
 

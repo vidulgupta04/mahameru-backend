@@ -2,8 +2,10 @@ package com.jamp.service.impl;
 
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
@@ -140,6 +142,7 @@ public class RegistrationServiceImpl implements RegistrationService {
 		return null;
 	}
 
+	@SuppressWarnings("unchecked")
 	@Override
 	public UserProfileDTO addAddress(Address address, HttpServletRequest request) throws Exception {
 		String userId=null;
@@ -207,6 +210,7 @@ public class RegistrationServiceImpl implements RegistrationService {
 		return new UserProfileDTO();
 	}
 
+	@SuppressWarnings("unlikely-arg-type")
 	@Override
 	public UserProfileDTO deleteAddress(Integer index, HttpServletRequest request) throws Exception {
 		String userId=null;
