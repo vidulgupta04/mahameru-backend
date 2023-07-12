@@ -14,7 +14,7 @@
 			<input id="mobNoLoginEle" type="tel" class="form-control" required placeholder="Mobile No." oninput="this.classList.remove('input-error');$('#mobNoLoginEleError').hide();">
 			<div id="mobNoLoginEleError" class="input-error-div">Enter a valid mobile number</div>
 			<div style="color:black;text-align: left"><label>Password</label></div>
-			<input id="passWordLoginEle" type="password" class="form-control" placeholder="Password" oninput="this.classList.remove('input-error');$('#passWordLoginEleError').hide();">
+			<div style="display: flex;"><input id="passWordLoginEle" style="width: 90%;" type="password" class="form-control" placeholder="Password" oninput="this.classList.remove('input-error');$('#passWordLoginEleError').hide();"><div onclick="showPasswordLogin()"><i id="showPasswordLoginEye" class="fa fa-eye" style="color: black;margin:10"aria-hidden="true"></i></div></div>
 			<div id="passWordLoginEleError" class="input-error-div">Enter valid password</div>
 			<div id="errorMsgLogin" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
 			<div style="display: inline-flex;">
@@ -31,11 +31,11 @@
 			<input id="mobNoRegEle" type="tel" class="form-control" required placeholder="Mobile No." oninput="this.classList.remove('input-error');$('#mobNoRegEleError').hide();">
 			<div id="mobNoRegEleError" class="input-error-div">Enter a valid mobile number</div>
 			<div style="color:black;text-align: left"><label>*Password</label></div>
-			<input id="passWordRegEle" type="password" required class="form-control" placeholder="Password" oninput="this.classList.remove('input-error');$('#passWordRegEleError').hide();">
+			<div style="display: flex;"><input id="passWordRegEle" type="password" style="width: 90%;" required class="form-control" placeholder="Password" oninput="this.classList.remove('input-error');$('#passWordRegEleError').hide();"><div onclick="showPasswordRegister()"><i id="showPasswordRegEye" class="fa fa-eye" style="color: black;margin:10"aria-hidden="true"></i></div></div>
 			<div id="passWordRegEleError" class="input-error-div">Enter valid password</div>
 			<div id="formComp" style="display: none">
 			<div style="color:black;text-align: left"><label>*Confirm Password</label></div>
-			<input id="confirmPasswordRegEle" type="password" required class="form-control" placeholder="Confirm Password" oninput="this.classList.remove('input-error');$('#confirmPasswordRegEleError').hide();">
+			<div style="display: flex;"><input id="confirmPasswordRegEle" style="width: 90%;" type="password" required class="form-control" placeholder="Confirm Password" oninput="this.classList.remove('input-error');$('#confirmPasswordRegEleError').hide();"><div onclick="showPasswordRegister()"><i id="showConfirmPasswordRegEye" class="fa fa-eye" style="color: black;margin:10"aria-hidden="true"></i></div></div>
 			<div id="confirmPasswordRegEleError" class="input-error-div">Enter matching password</div>
 			<div style="color:black;text-align: left"><label>*Farmer Name</label></div>
 			<input id="firstNameRegEle" type="text" required class="form-control" placeholder="Farmer Name" oninput="this.classList.remove('input-error');$('#firstNameRegEleError').hide();">
@@ -168,10 +168,10 @@
 			<div id="emailForgetEleError" class="input-error-div">Enter a valid E-mail ID</div>
 			<div id="forgetForm" style="display: none;">
 			<div style="color:black;text-align: left"><label>*New Password</label></div>
-			<input id="passWordForgetEle" type="password" required class="form-control" placeholder="Password" oninput="this.classList.remove('input-error');$('#passWordRegEleError').hide();">
+			<div style="display: flex;"><input id="passWordForgetEle" style="width: 90%;" type="password" required class="form-control" placeholder="Password" oninput="this.classList.remove('input-error');$('#passWordRegEleError').hide();"><div onclick="showPasswordForgot()"><i id="showPasswordResetEye" class="fa fa-eye" style="color: black;margin:10"aria-hidden="true"></i></div></div>
 			<div id="passWordForgetEleError" class="input-error-div">Enter valid password</div>
 			<div style="color:black;text-align: left"><label>*Confirm Password</label></div>
-			<input id="confirmPasswordForgetEle" type="password" required class="form-control" placeholder="Confirm Password" oninput="this.classList.remove('input-error');$('#confirmPasswordRegEleError').hide();">
+			<div style="display: flex;"><input id="confirmPasswordForgetEle" style="width: 90%;" type="password" required class="form-control" placeholder="Confirm Password" oninput="this.classList.remove('input-error');$('#confirmPasswordRegEleError').hide();"><div onclick="showPasswordForgot()"><i id="showConfirmPasswordResetEye" class="fa fa-eye" style="color: black;margin:10"aria-hidden="true"></i></div></div>
 			<div id="confirmPasswordForgetEleError" class="input-error-div">Enter matching password</div>
 			</div>
 			<div id="errorMsgForgetPwd" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
@@ -393,6 +393,21 @@ function openBlackDropForAddCrop(){
 	}
 }
 function closeBlackDrop(){
+	document.getElementById("passWordLoginEle").type="password";
+	document.getElementById("passWordForgetEle").type="password";
+	document.getElementById("confirmPasswordForgetEle").type="password";
+	document.getElementById("passWordRegEle").type="password";
+	document.getElementById("confirmPasswordRegEle").type="password";
+	document.getElementById("showPasswordLoginEye").classList.add("fa-eye");
+		document.getElementById("showPasswordLoginEye").classList.remove("fa-eye-slash");
+		document.getElementById("showPasswordRegEye").classList.add("fa-eye");
+		document.getElementById("showPasswordRegEye").classList.remove("fa-eye-slash");
+		document.getElementById("showConfirmPasswordRegEye").classList.add("fa-eye");
+		document.getElementById("showConfirmPasswordRegEye").classList.remove("fa-eye-slash");
+		document.getElementById("showPasswordResetEye").classList.add("fa-eye");
+		document.getElementById("showPasswordResetEye").classList.remove("fa-eye-slash");
+		document.getElementById("showConfirmPasswordResetEye").classList.add("fa-eye");
+		document.getElementById("showConfirmPasswordResetEye").classList.remove("fa-eye-slash");
 	$("#consentForm").hide();
 	$("#completeReg").attr("disabled",true);
 	$("#blackDrop").hide();
@@ -992,6 +1007,59 @@ function populateDataList(){
 		}
 		populated=true;
 	}
+}
+
+function showPasswordLogin(){
+	var element = document.getElementById("passWordLoginEle");
+	if(element.type=="password"){
+		element.type="text";
+		document.getElementById("showPasswordLoginEye").classList.remove("fa-eye");
+		document.getElementById("showPasswordLoginEye").classList.add("fa-eye-slash");
+	}else if(element.type=="text"){
+		element.type="password";
+		document.getElementById("showPasswordLoginEye").classList.add("fa-eye");
+		document.getElementById("showPasswordLoginEye").classList.remove("fa-eye-slash");
+	}	
+}
+
+function showPasswordRegister(){
+	var element = document.getElementById("passWordRegEle");
+	var element2 = document.getElementById("confirmPasswordRegEle");
+	if(element.type=="password" && element2.type=="password"){
+		element.type="text";
+		element2.type="text";
+		document.getElementById("showPasswordRegEye").classList.remove("fa-eye");
+		document.getElementById("showPasswordRegEye").classList.add("fa-eye-slash");
+		document.getElementById("showConfirmPasswordRegEye").classList.remove("fa-eye");
+		document.getElementById("showConfirmPasswordRegEye").classList.add("fa-eye-slash");
+	}else if(element.type=="text" && element2.type=="text"){
+		element.type="password";
+		element2.type="password";
+		document.getElementById("showPasswordRegEye").classList.add("fa-eye");
+		document.getElementById("showPasswordRegEye").classList.remove("fa-eye-slash");
+		document.getElementById("showConfirmPasswordRegEye").classList.add("fa-eye");
+		document.getElementById("showConfirmPasswordRegEye").classList.remove("fa-eye-slash");
+	}	
+}
+
+function showPasswordForgot(){
+	var element = document.getElementById("passWordForgetEle");
+	var element2 = document.getElementById("confirmPasswordForgetEle");
+	if(element.type=="password" && element2.type=="password"){
+		element.type="text";
+		element2.type="text";
+		document.getElementById("showPasswordResetEye").classList.remove("fa-eye");
+		document.getElementById("showPasswordResetEye").classList.add("fa-eye-slash");
+		document.getElementById("showConfirmPasswordResetEye").classList.remove("fa-eye");
+		document.getElementById("showConfirmPasswordResetEye").classList.add("fa-eye-slash");
+	}else if(element.type=="text" && element2.type=="text"){
+		element.type="password";
+		element2.type="password";
+		document.getElementById("showPasswordResetEye").classList.add("fa-eye");
+		document.getElementById("showPasswordResetEye").classList.remove("fa-eye-slash");
+		document.getElementById("showConfirmPasswordResetEye").classList.add("fa-eye");
+		document.getElementById("showConfirmPasswordResetEye").classList.remove("fa-eye-slash");
+	}	
 }
 /*function onSuccess(googleUser) {
 	var googleAccount=googleUser;
