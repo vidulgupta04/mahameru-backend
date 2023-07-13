@@ -13,11 +13,14 @@ import java.util.Set;
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 
+import org.bson.Document;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.CriteriaDefinition;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -156,8 +159,11 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 			}
 		}
 		Collections.reverse(listOfProducts);
+		Query query = new Query();
+		query.with(Sort.by(Sort.Direction.DESC, "submitDate"));
+		query.addCriteria(new Criteria().where("categoryDetails").ne(null));
 		mapOfData.put("UserData", listOfProducts);
-		mapOfData.put("AllData", productDetailsRepo.findAll(Sort.by(Sort.Direction.DESC, "submitDate")));
+		mapOfData.put("AllData",mongoTemplate.find(query,Product.class));
 		mapOfData.put("cropNames",cacheUtil.getCropNames());
 		//listOfProducts.addAll(ProductDetailsMapper.productEntityToDtoListMapper(productDetailsRepo.findAll()));
 		return mapOfData;
@@ -169,13 +175,34 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 		return true;
 	}
 
+	@SuppressWarnings("static-access")
 	@Override
 	public Map<String, Object> getAllProducts() throws Exception {
 		Map<String,Object> mapOfData = new HashMap<>();
 		Query query = new Query();
+		query.addCriteria(new Criteria().where("categoryDetails").ne(null));
 		final Pageable pageableRequest = PageRequest.of(0, 10);
 		query.with(pageableRequest);
 		query.with(Sort.by(Sort.Direction.DESC, "submitDate"));
+		mapOfData.put("AllData",  mongoTemplate.find(query,Product.class));
+		return mapOfData;
+	}
+
+	@Override
+	public void addFeedDetails(ProductDetailsDTO productDetailsDTO) throws Exception {
+		Product newProduct = new Product();
+		newProduct = ProductDetailsMapper.productDtoToEntityMapper(productDetailsDTO);
+		newProduct.setSubmitDate(new Date().getTime());
+		productDetailsRepo.save(newProduct);
+	}
+
+	@SuppressWarnings("static-access")
+	@Override
+	public Map<String, Object> getAllFeeds() throws Exception {
+		Map<String,Object> mapOfData = new HashMap<>();
+		Query query = new Query();
+		query.addCriteria(new Criteria().where("categoryDetails").is(null));
+		//query.with(Sort.by(Sort.Direction.ASC, "submitDate"));
 		mapOfData.put("AllData",  mongoTemplate.find(query,Product.class));
 		return mapOfData;
 	}

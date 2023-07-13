@@ -11,7 +11,7 @@
 	<h4 style="text-align: center;">Browse</h4>
 	<ul style="list-style-type: none;padding-left: 10px">
 	<li style="margin: 10px;"><a class="a-nav" href="/farmbook">Home</a></li>
-	<li style="margin: 10px">Feeds</li>
+	<li style="margin: 10px" onclick="$('#content').hide();$('#navbar').hide();$('#feeds').load('view/feeds.html');$('#feeds').show();">Feeds</li>
 	</ul>
 	</div>
 <div id="google_translate_element" style="margin-left:10px"></div>
@@ -40,7 +40,7 @@ $(document).ready(function(){
 			if(data=!null && data!=""){
 			var content;
 				content = '<div style="height: 30px;width: 30px;border:2px solid black;border-radius: 20px;text-align: center;">' 
-				+'<i class="fa fa-user" style="font-size: 20px;margin:5px;" aria-hidden="true"></i> </div> <div style="padding-left: 10px">'
+				+'<i class="fa fa-user" style="font-size: 20px;margin:2px;" aria-hidden="true"></i> </div> <div style="padding-left: 10px">'
 				+'<h4 id="profileTitle" style="margin: 0px">'+userDataGlobal.firstName +' '+userDataGlobal.lastName+'</h4> <a onclick="editProfile()"><h6 style="margin: 0px"><u>Edit profile</u></h6></a>'
 				+'<div style="padding: 10px;margin: 12px 0px;background: red;box-shadow: 0px 0px 10px 2px gray;font-weight: bold;cursor:pointer;text-align: center;" onclick="logout()">Logout</div></div>';
 				$("#loginRequest").hide();

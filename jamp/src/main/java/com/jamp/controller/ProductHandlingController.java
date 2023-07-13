@@ -43,13 +43,38 @@ public class ProductHandlingController {
 	}
 	
 	@SuppressWarnings({ "rawtypes", "unchecked" })
+	@PostMapping("/addFeeds")
+	public ResponseEntity addFeedDetails(HttpServletRequest request,@RequestBody ProductDetailsDTO productDetailsDTO) {
+		try {
+			productService.addFeedDetails(productDetailsDTO);
+			return new ResponseEntity<HttpStatus>(HttpStatus.OK);
+		}catch(Exception e) {
+			System.out.println("--------------------------------------------------------");
+			System.out.println("[LOG] - {Adding Feeds Details} (error) :"+e.getMessage());
+			System.out.println("--------------------------------------------------------");
+			return new ResponseEntity(e.getMessage(),HttpStatus.BAD_REQUEST);
+		}
+	}
+	@SuppressWarnings({ "rawtypes", "unchecked" })
 	@GetMapping("/getProduct")
 	public ResponseEntity getProductDetails(HttpServletRequest request) {
 		try {
 			return new ResponseEntity(productService.getAllProducts(), HttpStatus.OK);
 		} catch (Exception e) {
 			System.out.println("--------------------------------------------------------");
-			System.out.println("[LOG] - {Getting All Product Details} (error) :"+e.getMessage());
+			System.out.println("[LOG] - {Getting Product Details} (error) :"+e.getMessage());
+			System.out.println("--------------------------------------------------------");
+			return new ResponseEntity(e.getMessage(),HttpStatus.BAD_REQUEST);
+		}
+	}
+	@SuppressWarnings({ "rawtypes", "unchecked" })
+	@GetMapping("/getFeeds")
+	public ResponseEntity getFeedDetails(HttpServletRequest request) {
+		try {
+			return new ResponseEntity(productService.getAllFeeds(), HttpStatus.OK);
+		} catch (Exception e) {
+			System.out.println("--------------------------------------------------------");
+			System.out.println("[LOG] - {Getting Feeds Details} (error) :"+e.getMessage());
 			System.out.println("--------------------------------------------------------");
 			return new ResponseEntity(e.getMessage(),HttpStatus.BAD_REQUEST);
 		}
