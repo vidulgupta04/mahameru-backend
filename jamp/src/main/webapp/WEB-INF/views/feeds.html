@@ -71,10 +71,10 @@ function initiateTable(Tabledata){
 	 $(".feedtable").DataTable( {
 	        data: Tabledata,
 	        destroy: true,
-	        order: [[3, 'desc']],
-	        columnDefs: [{ width: "10px", targets: 0 }],
+	        order: [[2, 'desc']],
+	       // columnDefs: [{ width: "10px", targets: 0 }],
 	        columns: [
-	        	{data: "_id", title:"ID"},
+	        	//{data: "_id", title:"ID"},
 	            { data: "title" , title:"Crop Name" },
 	            { data: "description", title:"Desc.",orderable: false},
 	            { data : "submitDate" ,title:"Posted On", "render": function(data){
