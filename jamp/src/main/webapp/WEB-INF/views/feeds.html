@@ -3,8 +3,8 @@
 
 <div class="row" style="background: white; width: 95%; margin: 5 10;"><input id="feedTitle" type="text" class="form-control" placeholder="Discussion Topic"/></div>
 <div class="row" style="background: white; width: 95%; margin: 5 10;"><textarea id="feedDetails" rows="5" cols="10" type="text" class="form-control" placeholder="Discussion Details.&#10Please mention your problem, or topic of discussion here.&#10Also add your contact details for others for reference." ></textarea></div>
-<div class="row" style="display: flex;margin:0"><div style="background: white; width: 20%; margin: 5 0;"><input id="addFeedBtn" type="button" value="Submit" class="btn btn-success" onclick="addFeeds()"/></div>
-<div id="errorMsgFeed" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:5 0;border:1px solid red;font-size:12px;display: none;width:80%;line-height: 30px;"></div>
+<div class="row" style="display: flex;margin:0;justify-content: space-between;"><div style="background: white; width: 20%; margin: 5 0;"><input id="addFeedBtn" type="button" value="Submit" class="btn btn-success" onclick="addFeeds()"/></div>
+<div id="errorMsgFeed" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:5 0;border:1px solid red;font-size:12px;display: none;width:75%;line-height: 30px;"></div>
 </div></div></div>
 <div id="feedTable" style="padding-bottom: 50px;overflow: auto;border:1px solid black;">
 <div style="color: black; font-size: 14px; text-align: center;">
@@ -18,7 +18,6 @@
 		getFeeds(true);	
 	});
 function getFeeds(refresh){		
-	debugger;
 		var Tabledata;
 		$.ajax({
 			async:false,
@@ -36,7 +35,6 @@ function getFeeds(refresh){
 	}
 	
 function addFeeds(){
-	debugger;
 	var obj = new Object;
 	obj.title=$("#feedTitle").val();
 	obj.description=$("#feedDetails").val();
