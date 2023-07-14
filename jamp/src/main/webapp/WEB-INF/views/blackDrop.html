@@ -91,9 +91,9 @@
 			<input id="addCropColorEle" type="text" class="form-control" placeholder="Yellow Red ....">
 			<div style="color:black;text-align: left"><label>*Specify color of crop</label></div>
 			<div style="color:black;text-align: left"><label>Farm Name/Address</label></div>
-			<input id="addCropAddressEle" type="text" class="form-control" placeholder="Farm Name & Address" list="addresses" onchange="this.classList.remove('input-error');$('#addCropAddressEleError').hide();">
-			<datalist id="addresses">
-			</datalist>
+			<select id="addCropAddressEle" class="form-control" placeholder="Farm Name & Address" list="addresses" onchange="this.classList.remove('input-error');$('#addCropAddressEleError').hide();"></select>
+<!--			<datalist id="addresses">-->
+<!--			</datalist>-->
 			<div id="addCropAddressEleError" class="input-error-div">Select a farm address, or add them in your profile</div>
 			<div style="color:black;text-align: left"><label>*Size of Plantation</label></div>
 			<div style="width: 100%;display: flex;"><input id="addCropSizeEle" type="number" class="form-control" style="width:80%" placeholder="1200 1600 ..." oninput="this.classList.remove('input-error');$('#addCropSizeEleError').hide();"><div style="color:black;text-align: center;width: 20%"><label>Sq. Ft.</label></div></div>
@@ -386,10 +386,10 @@ function openBlackDropForAddCrop(){
 	var options = '';
 	if(addresses!=[]){
 		for (var i = 0; i < addresses.length; i++) {
-		  options += '<option value="' + addresses[i].name + '" >'+addresses[i].addressLane1+' '+addresses[i].addressLane2+','+addresses[i].city+','+addresses[i].state+' '+addresses[i].pinCode+'</option>';
+		  options += '<option value="' + addresses[i].name + '" >'+ addresses[i].name+ ' - ' +addresses[i].addressLane1+' '+addresses[i].addressLane2+','+addresses[i].city+','+addresses[i].state+' '+addresses[i].pinCode+'</option>';
 		}
 	
-		$("#addresses")[0].innerHTML=options;
+		$("#addCropAddressEle")[0].innerHTML=options;
 	}
 }
 function closeBlackDrop(){
