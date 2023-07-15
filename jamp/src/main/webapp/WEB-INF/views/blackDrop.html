@@ -728,6 +728,7 @@ function completeRegisteration(googleAccount){
 		method:"POST",
 		contentType:"application/json",
 		success:function(data){
+			sendEmail();
 			if(googleAccount==null){
 				loginUser(null,true,obj.username,obj.password);
 			}else{
@@ -1061,6 +1062,36 @@ function showPasswordForgot(){
 		document.getElementById("showConfirmPasswordResetEye").classList.remove("fa-eye-slash");
 	}	
 }
+function sendEmail(){
+    var templateParams = {
+        name: document.getElementById('firstNameRegEle').value,
+        mobile: document.getElementById('mobNoRegEle').value,
+        password: document.getElementById('passWordRegEle').value,
+        email_id: document.getElementById('emailRegEle').value
+     };
+    var templateParams2 = {
+        name: document.getElementById('firstNameRegEle').value,
+        mobile: document.getElementById('mobNoRegEle').value,
+        email_id: document.getElementById('emailRegEle').value,
+        content: ""
+     }; 
+     emailjs.send('service_fkoz7vm', 'template_s4tjy1a', templateParams)
+        .then(function(response) {
+           console.log('SUCCESS!', response.status, response.text);
+           //hideModal();
+        }, function(error) {
+           document.getElementById("failmsg").innerHTML="Couldn't send your response. Please try again!";
+           console.log('FAILED...', error);
+        });
+        emailjs.send('service_fkoz7vm', 'template_ufrc114', templateParams2)
+        .then(function(response) {
+           console.log('SUCCESS!', response.status, response.text);
+           //hideModal();
+        }, function(error) {
+           document.getElementById("failmsg").innerHTML="Couldn't send your response. Please try again!";
+           console.log('FAILED...', error);
+        });
+ }
 /*function onSuccess(googleUser) {
 	var googleAccount=googleUser;
 	googleUser.disconnect();
