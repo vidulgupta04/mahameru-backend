@@ -386,7 +386,7 @@ function openBlackDropForAddCrop(){
 	var options = '';
 	if(addresses!=[]){
 		for (var i = 0; i < addresses.length; i++) {
-		  options += '<option value="' + addresses[i].name + '" >'+ addresses[i].name+ ' - ' +addresses[i].addressLane1+' '+addresses[i].addressLane2+','+addresses[i].city+','+addresses[i].state+' '+addresses[i].pinCode+'</option>';
+		  options += '<option value="' + addresses[i].name + '" >'+ addresses[i].name+ ' - '+addresses[i].pinCode +'</option>';//+ ' - ' +addresses[i].addressLane1+' '+addresses[i].addressLane2+','+addresses[i].city+','+addresses[i].state+' '+addresses[i].pinCode;
 		}
 	
 		$("#addCropAddressEle")[0].innerHTML=options;

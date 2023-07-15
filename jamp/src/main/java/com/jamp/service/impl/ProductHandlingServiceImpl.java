@@ -74,7 +74,8 @@ public class ProductHandlingServiceImpl implements ProductHandlingService{
 			newProduct.setSubmitDate(new Date().getTime());
 			newProduct.setUpdatedDate(new Date().getTime());
 		}
-		else {
+		else if(productDetailsRepo.findById(newProduct.get_id()).isPresent()){
+			newProduct.setSubmitDate(productDetailsRepo.findById(newProduct.get_id()).get().getSubmitDate());
 			newProduct.setUpdatedDate(new Date().getTime());
 		}
 			
