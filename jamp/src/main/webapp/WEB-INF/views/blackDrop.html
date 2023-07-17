@@ -18,7 +18,7 @@
 			<div id="passWordLoginEleError" class="input-error-div">Enter valid password</div>
 			<div id="errorMsgLogin" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
 			<div style="display: inline-flex;">
-			<input type="button" class="btn btn-success" style="margin: 20px" onclick="loginUser()" value="Login"/>
+			<input id="submitBtnLogin" type="button" class="btn btn-success" style="margin: 20px" onclick="loginUser()" value="Login"/>
 			</div>
 			<div style="margin-bottom: 5px;color: #007bff;" onclick="openBlackDropForResetPwd()">Forgot Password?</div>
 		</form>
@@ -70,15 +70,14 @@
 			<input id="completeReg" class="btn btn-success" type="button" style="margin: 20px;display: none" onclick="completeRegisteration()" value="Register" disabled/>
 			<input id="initiatReg" class="btn btn-success" type="button" style="margin: 20px" onclick="registerUser()" value="Register"/>
 		</form>
-		<form id="filterForm" style="display: none;margin-bottom: 0px">
-		<h2 style="color:black">Filters</h2>
-			<div style="color:black;text-align: left"><label>Crop Name</label></div>
-			<input id="filterCropNameEle" type="text" class="form-control" placeholder="Crop Name">
-			<div style="color:black;text-align: left"><label>Pin Code</label></div>
-			<input id="filterPincodeEle" type="number" class="form-control" placeholder="Pin Code">
-			<div id="errorMsgFilter" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
-			<input id="applyFilterEle" class="btn btn-success" type="button" style="margin: 20px" onclick="registerUser()" value="Filter"/>
-		</form>
+<!--		<h2 style="color:black">Filters</h2>-->
+<!--			<div style="color:black;text-align: left"><label>Crop Name</label></div>-->
+<!--			<input id="filterCropNameEle" type="text" class="form-control" placeholder="Crop Name">-->
+<!--			<div style="color:black;text-align: left"><label>Pin Code</label></div>-->
+<!--			<input id="filterPincodeEle" type="number" class="form-control" placeholder="Pin Code">-->
+<!--			<div id="errorMsgFilter" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>-->
+<!--			<input id="applyFilterEle" class="btn btn-success" type="button" style="margin: 20px" onclick="registerUser()" value="Filter"/>-->
+<!--		</form>-->
 		<form id="addCropForm" style="display: none;max-width: 868px;text-align: center;justify-content: center; margin: auto;" autocomplete="off">
 		<h2 style="color:black">Add Your Crop</h2>
 			<div style="color:black;text-align: left"><label>*Crop Name</label></div>
@@ -164,14 +163,14 @@
 			<input id="mobNoForgetEle" type="tel" class="form-control" required placeholder="Mobile No." oninput="this.classList.remove('input-error');$('#mobNoForgetEleError').hide();">
 			<div id="mobNoForgetEleError" class="input-error-div">Enter a valid mobile number</div>
 			<div style="color:black;text-align: left"><label>*Email ID</label></div>
-			<input id="emailForgetEle" type="text" class="form-control" placeholder="Email ID" oninput="this.classList.remove('input-error');$('#emailEditProfileEleError').hide();">
+			<input id="emailForgetEle" type="text" class="form-control" placeholder="Email ID" oninput="this.classList.remove('input-error');$('#emailForgetEleError').hide();">
 			<div id="emailForgetEleError" class="input-error-div">Enter a valid E-mail ID</div>
 			<div id="forgetForm" style="display: none;">
 			<div style="color:black;text-align: left"><label>*New Password</label></div>
-			<div style="display: flex;"><input id="passWordForgetEle" style="width: 90%;" type="password" required class="form-control" placeholder="Password" oninput="this.classList.remove('input-error');$('#passWordRegEleError').hide();"><div onclick="showPasswordForgot()"><i id="showPasswordResetEye" class="fa fa-eye" style="color: black;margin:10"aria-hidden="true"></i></div></div>
+			<div style="display: flex;"><input id="passWordForgetEle" style="width: 90%;" type="password" required class="form-control" placeholder="Password" oninput="this.classList.remove('input-error');$('#passWordForgetEleError').hide();"><div onclick="showPasswordForgot()"><i id="showPasswordResetEye" class="fa fa-eye" style="color: black;margin:10"aria-hidden="true"></i></div></div>
 			<div id="passWordForgetEleError" class="input-error-div">Enter valid password</div>
 			<div style="color:black;text-align: left"><label>*Confirm Password</label></div>
-			<div style="display: flex;"><input id="confirmPasswordForgetEle" style="width: 90%;" type="password" required class="form-control" placeholder="Confirm Password" oninput="this.classList.remove('input-error');$('#confirmPasswordRegEleError').hide();"><div onclick="showPasswordForgot()"><i id="showConfirmPasswordResetEye" class="fa fa-eye" style="color: black;margin:10"aria-hidden="true"></i></div></div>
+			<div style="display: flex;"><input id="confirmPasswordForgetEle" style="width: 90%;" type="password" required class="form-control" placeholder="Confirm Password" oninput="this.classList.remove('input-error');$('#confirmPasswordForgetEleError').hide();"><div onclick="showPasswordForgot()"><i id="showConfirmPasswordResetEye" class="fa fa-eye" style="color: black;margin:10"aria-hidden="true"></i></div></div>
 			<div id="confirmPasswordForgetEleError" class="input-error-div">Enter matching password</div>
 			</div>
 			<div id="errorMsgForgetPwd" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
@@ -413,11 +412,13 @@ function closeBlackDrop(){
 	$("#blackDrop").hide();
 }
 function loginUser(googleAccount,registerLogin,userName,password){
+	$('#submitBtnLogin').prop('disabled', true);
 	var obj = new Object;
 	if(googleAccount==null && registerLogin==null){
 		if(!$("#mobNoLoginEle").intlTelInput("isValidNumber")){
 			$("#mobNoLoginEle")[0].classList.add("input-error");
 			$("#mobNoLoginEleError").slideDown(1000);
+			$('#submitBtnLogin').prop('disabled', false);
 			return;
 		}
 		obj.mobileNo=$("#mobNoLoginEle").intlTelInput("getNumber");
@@ -431,6 +432,7 @@ function loginUser(googleAccount,registerLogin,userName,password){
 		if(obj.password==""){
 			$("#passWordLoginEle")[0].classList.add("input-error");
 			$("#passWordLoginEleError").slideDown(1000);
+			$('#submitBtnLogin').prop('disabled', false);
 			return;
 		}
 	}else if(googleAccount==null && registerLogin){
@@ -469,17 +471,20 @@ function loginUser(googleAccount,registerLogin,userName,password){
 			$("#errorMsgLogin").html("Login Failed. Please check your username and password");
 			$("#errorMsgLogin").slideDown(1000);
 			setTimeout(function(){ $("#errorMsgLogin").slideUp(1000); }, 4000);
-			return;
+			$('#submitBtnLogin').prop('disabled', false);
 			userAuthGlobal=false;
+			return;
 		}
 	})
 }
 
 function registerUser(){
+	$('#initiatReg').prop('disabled', true);
 	var obj = new Object;
 	if(!$("#mobNoRegEle").intlTelInput("isValidNumber")){
 			$("#mobNoRegEle")[0].classList.add("input-error");
 			$("#mobNoRegEleError").slideDown(1000);
+			$('#initiatReg').prop('disabled', false);
 			return;
 	}
 	obj.mobileNo=$("#mobNoRegEle").intlTelInput("getNumber");
@@ -489,17 +494,20 @@ function registerUser(){
 	/*if(obj.username==""){
 		$("#userNameRegEle")[0].classList.add("input-error");
 		$("#userNameRegEleError").slideDown(1000);
+		$('#initiatReg').prop('disabled', false);
 		return;
 	}*/
 	if(obj.password==""){
 		$("#passWordRegEle")[0].classList.add("input-error");
 		$("#passWordRegEleError").slideDown(1000);
+		$('#initiatReg').prop('disabled', false);
 		return;
 	}
 	/*if(obj.username.trim().split(" ").length>1){
 		$("#userNameRegEle")[0].classList.add("input-error");
 		$("#userNameRegEleError")[0].innerHTML="Please provide valid username. Remove space in between";
 		$("#userNameRegEleError").slideDown(1000);
+		$('#initiatReg').prop('disabled', false);
 		return;
 	}*/
 	if(verifyUserName(obj.username)){
@@ -507,10 +515,12 @@ function registerUser(){
 		$("#initiatReg").hide();
 		$("#completeReg").show();
 		$("#consentForm").show();
+		$('#initiatReg').prop('disabled', false);
 	}else{
 		$("#mobNoRegEle")[0].classList.add("input-error");
 		$("#mobNoRegEleError")[0].innerHTML="Phone Number already exists.";
 		$("#mobNoRegEleError").slideDown(1000);
+		$('#initiatReg').prop('disabled', false);
 		return;
 	}
 	
@@ -541,6 +551,7 @@ function verifyUserName(username){
 }
 
 function completeRegisteration(googleAccount){
+	$('#completeReg').prop('disabled', true);
 	var obj = new Object;
 	if(googleAccount==null){
 		//obj.username=$("#userNameRegEle").val();
@@ -552,37 +563,44 @@ function completeRegisteration(googleAccount){
 			$("#confirmPasswordRegEle")[0].classList.add("input-error");
 			$(window).scrollTop($('#confirmPasswordRegEle').position().top);
 			$("#confirmPasswordRegEleError").slideDown(1000);
+			$('#completeReg').prop('disabled', false);
 			return;
 		}else if(obj.password != obj.confirmPassword){
 			$("#confirmPasswordRegEle")[0].classList.add("input-error");
 			$("#confirmPasswordRegEleError")[0].innerHTML="Password doesn't match";
 			$("#confirmPasswordRegEleError").slideDown(1000);
+			$('#completeReg').prop('disabled', false);
 			return;
 		}
 		if($("#firstNameRegEle").val()==""){
 			$("#firstNameRegEle")[0].classList.add("input-error");
 			$("#firstNameRegEleError").slideDown(1000);
+			$('#completeReg').prop('disabled', false);
 			return;
 		}
 		if($("#companyNameRegEle").val()!=""){
 			if($("#addressLane1RegEle").val()==""){
 				$("#addressLane1RegEle")[0].classList.add("input-error");
 				$("#addressLane1RegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			if($("#addressCityRegEle").val()==""){
 				$("#addressCityRegEle")[0].classList.add("input-error");
 				$("#addressCityRegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			if($("#addressStateRegEle").val()==""){
 				$("#addressStateRegEle")[0].classList.add("input-error");
 				$("#addressStateRegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			if($("#addressPinCodeRegEle").val()==""){
 				$("#addressPinCodeRegEle")[0].classList.add("input-error");
 				$("#addressPinCodeRegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			
@@ -591,21 +609,25 @@ function completeRegisteration(googleAccount){
 			if($("#companyNameRegEle").val()==""){
 				$("#companyNameRegEle")[0].classList.add("input-error");
 				$("#companyNameRegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			if($("#addressCityRegEle").val()==""){
 				$("#addressCityRegEle")[0].classList.add("input-error");
 				$("#addressCityRegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			if($("#addressStateRegEle").val()==""){
 				$("#addressStateRegEle")[0].classList.add("input-error");
 				$("#addressStateRegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			if($("#addressPinCodeRegEle").val()==""){
 				$("#addressPinCodeRegEle")[0].classList.add("input-error");
 				$("#addressPinCodeRegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			
@@ -614,21 +636,25 @@ function completeRegisteration(googleAccount){
 			if($("#companyNameRegEle").val()==""){
 				$("#companyNameRegEle")[0].classList.add("input-error");
 				$("#companyNameRegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			if($("#addressLane1RegEle").val()==""){
 				$("#addressLane1RegEle")[0].classList.add("input-error");
 				$("#addressLane1RegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			if($("#addressStateRegEle").val()==""){
 				$("#addressStateRegEle")[0].classList.add("input-error");
 				$("#addressStateRegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			if($("#addressPinCodeRegEle").val()==""){
 				$("#addressPinCodeRegEle")[0].classList.add("input-error");
 				$("#addressPinCodeRegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			
@@ -637,21 +663,25 @@ function completeRegisteration(googleAccount){
 			if($("#companyNameRegEle").val()==""){
 				$("#companyNameRegEle")[0].classList.add("input-error");
 				$("#companyNameRegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			if($("#addressLane1RegEle").val()==""){
 				$("#addressLane1RegEle")[0].classList.add("input-error");
 				$("#addressLane1RegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			if($("#addressCityRegEle").val()==""){
 				$("#addressCityRegEle")[0].classList.add("input-error");
 				$("#addressCityRegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			if($("#addressPinCodeRegEle").val()==""){
 				$("#addressPinCodeRegEle")[0].classList.add("input-error");
 				$("#addressPinCodeRegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			
@@ -660,21 +690,25 @@ function completeRegisteration(googleAccount){
 			if($("#companyNameRegEle").val()==""){
 				$("#companyNameRegEle")[0].classList.add("input-error");
 				$("#companyNameRegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			if($("#addressLane1RegEle").val()==""){
 				$("#addressLane1RegEle")[0].classList.add("input-error");
 				$("#addressLane1RegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			if($("#addressCityRegEle").val()==""){
 				$("#addressCityRegEle")[0].classList.add("input-error");
 				$("#addressCityRegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			if($("#addressStateRegEle").val()==""){
 				$("#addressStateRegEle")[0].classList.add("input-error");
 				$("#addressStateRegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			
@@ -684,6 +718,7 @@ function completeRegisteration(googleAccount){
 			if($("#addressPinCodeRegEle").val().match(regex) == null){
 				$("#addressPinCodeRegEle")[0].classList.add("input-error");
 				$("#addressPinCodeRegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 		}
@@ -708,6 +743,7 @@ function completeRegisteration(googleAccount){
 		if($("#emailRegEle").val().match(regex) == null){
 			$("#emailRegEle")[0].classList.add("input-error");
 			$("#emailRegEleError").slideDown(1000);
+			$('#completeReg').prop('disabled', false);
 			return;
 		}
 		obj.email=$("#emailRegEle").val();
@@ -727,6 +763,7 @@ function completeRegisteration(googleAccount){
 		url:"register",
 		method:"POST",
 		contentType:"application/json",
+		async: false,
 		success:function(data){
 			sendEmail();
 			if(googleAccount==null){
@@ -739,27 +776,32 @@ function completeRegisteration(googleAccount){
 			if(xhr.responseText == "Email already used"){
 				$("#emailRegEle")[0].classList.add("input-error");
 				$("#emailRegEleError").slideDown(1000);
+				$('#completeReg').prop('disabled', false);
 				return;
 			}
 			else{
 				$("#errorMsgReg").html("Error in registration. Please try again later.");
 				$("#errorMsgReg").slideDown(1000);
 				setTimeout(function(){ $("#errorMsgReg").slideUp(1000);window.location.reload(); }, 3000);
+				$('#completeReg').prop('disabled', false);
 			}
 		}
 	})
 }
 
 function addProduct(id){
+	$('#addCropButton').prop('disabled', true);
 	if($("#addCropNameEle").val()==""){
 		$("#addCropNameEle")[0].classList.add("input-error");
 		$(window).scrollTop($('#addCropNameEle').position().top);
 		$("#addCropNameEleError").slideDown(1000);
+		$('#addCropButton').prop('disabled', false);
 		return;
 	}
 	if($("#addCropAddressEle").val()==""){
 		$("#addCropAddressEle")[0].classList.add("input-error");
 		$("#addCropAddressEleError").slideDown(1000);
+		$('#addCropButton').prop('disabled', false);
 		return;
 	}
 	var pinCode=null;
@@ -771,6 +813,7 @@ function addProduct(id){
 	if(pinCode==null){
 		$("#addCropAddressEle")[0].classList.add("input-error");
 		$("#addCropAddressEleError").slideDown(1000);
+		$('#addCropButton').prop('disabled', false);
 		return;
 	}
 /* 	var a = /(^[1-9][0-9]{5}$)/;  
@@ -779,38 +822,45 @@ function addProduct(id){
     	$("#errorMsgProd").html("Please provide valid Pin code");
 		$("#errorMsgProd").slideDown(1000);
 		setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 3000);
+		$('#addCropButton').prop('disabled', false);
 		return;
     }  */
 	if($("#addCropSizeEle").val()==""){
 		$("#addCropSizeEle")[0].classList.add("input-error");
 		$(window).scrollTop($('#addCropSizeEle').position().top);
 		$("#addCropSizeEleError").slideDown(1000);
+		$('#addCropButton').prop('disabled', false);
 		return;
 	}
     if($("#addCropYieldEle").val()==""){
 		$("#addCropYieldEle")[0].classList.add("input-error");
 		$("#addCropYieldEleError").slideDown(1000);
+		$('#addCropButton').prop('disabled', false);
 		return;
 	}
 	if($("#addCropGrowSpecsEle").val()=="Select"){
 		$("#addCropGrowSpecsEle")[0].classList.add("input-error");
 		$("#addCropGrowSpecsEleError").slideDown(1000);
+		$('#addCropButton').prop('disabled', false);
 		return;
 	}
 	if($("#addCropSowDateEle").val()==""){
 		$("#addCropSowDateEle")[0].classList.add("input-error");
 		$("#addCropSowDateEleError").slideDown(1000);
+		$('#addCropButton').prop('disabled', false);
 		return;
 	}
 	if($("#addCropHarvestDateEle").val()==""){
 		$("#addCropHarvestDateEle")[0].classList.add("input-error");
 		$("#addCropHarvestDateEleError").slideDown(1000);
+		$('#addCropButton').prop('disabled', false);
 		return;
 	}
-	if(new Date($("#addCropHarvestDateEle").val()).getTime() < new Date($("#addCropSowDateEle").val()).getTime()){
+	if(new Date($("#addCropHarvestDateEle").val()).getTime() <= new Date($("#addCropSowDateEle").val()).getTime()){
 		$("#addCropHarvestDateEle")[0].classList.add("input-error");
-		$("#addCropHarvestDateEleError")[0].innerHTML="Harvesting date cannot be before sowing date";
+		$("#addCropHarvestDateEleError")[0].innerHTML="Harvesting date cannot be same or before sowing date";
 		$("#addCropHarvestDateEleError").slideDown(1000);
+		$('#addCropButton').prop('disabled', false);
 		return;
 	}
 	var category = {
@@ -844,41 +894,49 @@ function addProduct(id){
 			$("#errorMsgProd").html("Error in adding your crop. Please contact Administrator. Or try again later");
 			$("#errorMsgProd").slideDown(1000);
 			setTimeout(function(){ $("#errorMsgProd").slideUp(1000); }, 4000);
+			$('#addCropButton').prop('disabled', false);
 			return;
 		}
 	}) 
 }
 
 function addAddress(){
+	$('#addAddressBtn').prop('disabled', true);
 	if($("#addressFormFarmNameEle").val()==""){
 		$("#addressFormFarmNameEle")[0].classList.add("input-error");
 		$("#addressFormFarmNameEleError").slideDown(1000);
+		$('#addAddressBtn').prop('disabled', false);
 		return;
 	}
 		if($("#addressFormLane1Ele").val()==""){
 			$("#addressFormLane1Ele")[0].classList.add("input-error");
 			$("#addressFormLane1EleError").slideDown(1000);
+			$('#addAddressBtn').prop('disabled', false);
 			return;
 		}
 		if($("#addressFormCityEle").val()==""){
 			$("#addressFormCityEle")[0].classList.add("input-error");
 			$("#addressFormCityEleError").slideDown(1000);
+			$('#addAddressBtn').prop('disabled', false);
 			return;
 		}
 		if($("#addressFormStateEle").val()==""){
 			$("#addressFormStateEle")[0].classList.add("input-error");
 			$("#addressFormStateEleError").slideDown(1000);
+			$('#addAddressBtn').prop('disabled', false);
 			return;
 		}
 		if($("#addressFormPinCodeEle").val()==""){
 			$("#addressFormPinCodeEle")[0].classList.add("input-error");
 			$("#addressFormPinCodeEleError").slideDown(1000);
+			$('#addAddressBtn').prop('disabled', false);
 			return;
 		}		
 		var regex="^[1-9][0-9]{5}$";
 		if($("#addressFormPinCodeEle").val().match(regex) == null){
 			$("#addressFormPinCodeEle")[0].classList.add("input-error");
 			$("#addressFormPinCodeEleError").slideDown(1000);
+			$('#addAddressBtn').prop('disabled', false);
 			return;
 		}
 		var objAddress = new Object();
@@ -902,31 +960,37 @@ function addAddress(){
 				$("#errorMsgAddAddress").html("Error in adding your Address. Please contact Administrator. Or try again later");
 				$("#errorMsgAddAddress").slideDown(1000);
 				setTimeout(function(){ $("#errorMsgAddAddress").slideUp(1000); }, 4000);
+				$('#addAddressBtn').prop('disabled', false);
 				return;
 			}
 		})
 }
 
 function resetPwd(){
+	$('#resetPwdBtn').prop('disabled', true);
 	if(!$("#mobNoForgetEle").intlTelInput("isValidNumber")){
 			$("#mobNoForgetEle")[0].classList.add("input-error");
 			$("#mobNoForgetEleError").slideDown(1000);
+			$('#resetPwdBtn').prop('disabled', false);
 			return;
 	}
 	/*if($("#userNameForgetEle").val()==""){
 		$("#userNameForgetEle")[0].classList.add("input-error");
 		$("#userNameForgetEleError").slideDown(1000);
+		$('#resetPwdBtn').prop('disabled', false);
 		return;
 	}*/
 	if($("#emailForgetEle").val()==""){
 		$("#emailForgetEle")[0].classList.add("input-error");
 		$("#emailForgetEleError").slideDown(1000);
+		$('#resetPwdBtn').prop('disabled', false);
 		return;
 	}
 	var regex="^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$";
 	if($("#emailForgetEle").val().match(regex) == null){
 		$("#emailForgetEle")[0].classList.add("input-error");
 		$("#emailForgetEleError").slideDown(1000);
+		$('#resetPwdBtn').prop('disabled', false);
 		return;
 	}
 	var objUserProfile = new Object();
@@ -945,6 +1009,7 @@ function resetPwd(){
 				$("#cnfResetPwdBtn").show();
 				$("#resetPwdBtn").hide();
 				$("#forgetForm").slideDown(1000);
+				$('#resetPwdBtn').prop('disabled', false);
 				userGlobalId=data;
 			}
 		},
@@ -952,12 +1017,14 @@ function resetPwd(){
 			$("#errorMsgForgetPwd").html("Provided details doesn't match. Please contact administrator.");
 			$("#errorMsgForgetPwd").slideDown(1000);
 			setTimeout(function(){ $("#errorMsgForgetPwd").slideUp(1000); }, 4000);
+			$('#resetPwdBtn').prop('disabled', false);
 			return;
 		}
 	})
 }
 
 function confirmResetPwd(){
+	$('#cnfResetPwdBtn').prop('disabled', true);
 	var obj= new Object();
 	obj._id=userGlobalId;
 	obj.username = $("#mobNoForgetEle").intlTelInput("getNumber");
@@ -967,18 +1034,21 @@ function confirmResetPwd(){
 	if(obj.password=="" || obj.password == null){
 		$("#passWordForgetEle")[0].classList.add("input-error");
 		$("#passWordForgetEleError").slideDown(1000);
+		$('#cnfResetPwdBtn').prop('disabled', false);
 		return;
 	}
 	if(obj.confirmPassword=="" || obj.confirmPassword == null){
 		$("#confirmPasswordForgetEle")[0].classList.add("input-error");
 		$("#confirmPasswordForgetEleError")[0].innerHTML="Re-Enter Password";
 		$("#confirmPasswordForgetEleError").slideDown(1000);
+		$('#cnfResetPwdBtn').prop('disabled', false);
 		return;
 	}
 	if(obj.password != obj.confirmPassword){
 		$("#confirmPasswordForgetEle")[0].classList.add("input-error");
 		$("#confirmPasswordForgetEleError")[0].innerHTML="Password doesn't match";
 		$("#confirmPasswordForgetEleError").slideDown(1000);
+		$('#cnfResetPwdBtn').prop('disabled', false);
 		return;
 	}
 	$.ajax({
@@ -996,6 +1066,7 @@ function confirmResetPwd(){
 			$("#errorMsgForgetPwd").html("Something went wrong. Please contact administrator.");
 			$("#errorMsgForgetPwd").slideDown(1000);
 			setTimeout(function(){ $("#errorMsgForgetPwd").slideUp(1000); }, 4000);
+			$('#cnfResetPwdBtn').prop('disabled', false);
 			return;
 		}
 	})
@@ -1065,13 +1136,13 @@ function showPasswordForgot(){
 function sendEmail(){
     var templateParams = {
         name: document.getElementById('firstNameRegEle').value,
-        mobile: document.getElementById('mobNoRegEle').value,
+        mobile: '+' + $("#mobNoRegEle").intlTelInput("getSelectedCountryData").dialCode + '-' + document.getElementById('mobNoRegEle').value,
         password: document.getElementById('passWordRegEle').value,
         email_id: document.getElementById('emailRegEle').value
      };
     var templateParams2 = {
         name: document.getElementById('firstNameRegEle').value,
-        mobile: document.getElementById('mobNoRegEle').value,
+        mobile: '+' + $("#mobNoRegEle").intlTelInput("getSelectedCountryData").dialCode + '-' + document.getElementById('mobNoRegEle').value,
         email_id: document.getElementById('emailRegEle').value,
         content: ""
      }; 

@@ -59,17 +59,20 @@ function enableElement(element){
 	$("#updateProfileBtn").attr("disabled",false);
 }
 function confirmEdit(){
+	$('#saveProfileBtn').prop('disabled', true);
 	var obj = new Object();
 	obj.firstName=$("#firstNameEditProfileEle").val();
 	//obj.lastName=$("#lastNameEditEle").val();
 	if(obj.firstName==""){
 		$("#firstNameEditProfileEle")[0].classList.add("input-error");
 		$("#firstNameEditProfileEleError").slideDown(1000);
+		$('#saveProfileBtn').prop('disabled', false);
 		return;
 	}
 	if(!$("#mobNoEditProfileEle").intlTelInput("isValidNumber")){
 		$("#mobNoEditProfileEle")[0].classList.add("input-error");
 		$("#mobNoEditProfileEleError").slideDown(1000);
+		$('#saveProfileBtn').prop('disabled', false);
 		return;
 	}
 	obj.mobileNo=$("#mobNoEditProfileEle").intlTelInput("getNumber");
@@ -77,6 +80,7 @@ function confirmEdit(){
 	if($("#emailEditProfileEle").val().match(regex) == null){
 		$("#emailEditProfileEle")[0].classList.add("input-error");
 		$("#emailEditProfileEleError").slideDown(1000);
+		$('#saveProfileBtn').prop('disabled', false);
 		return;
 	}
 	obj.email=$("#emailEditProfileEle").val();
@@ -93,11 +97,13 @@ function confirmEdit(){
 			if(xhr.responseText == "Email already used"){
 				$("#emailEditProfileEle")[0].classList.add("input-error");
 				$("#emailEditProfileEleError").slideDown(1000);
+				$('#saveProfileBtn').prop('disabled', false);
 				return;
 			}else{
 				$("#errorMsgEditProfile").html("Couldn't update your profile details. Please connect with administrator");
 				$("#errorMsgEditProfile").slideDown(1000);
 				setTimeout(function(){ $("#errorMsgEditProfile").slideUp(1000); }, 3000);
+				$('#saveProfileBtn').prop('disabled', false);
 				return;
 		}
 		}
@@ -192,35 +198,42 @@ function deleteAddressDecline(){
 	$("#deleteBoxAddress").hide();
 }
 function updateAddress(){
+	$('#editAddressBtn').prop('disabled', true);
 	if($("#addressFormFarmNameEle").val()==""){
 		$("#addressFormFarmNameEle")[0].classList.add("input-error");
 		$("#addressFormFarmNameEleError").slideDown(1000);
+		$('#editAddressBtn').prop('disabled', false);
 		return;
 	}
 		if($("#addressFormLane1Ele").val()==""){
 			$("#addressFormLane1Ele")[0].classList.add("input-error");
 			$("#addressFormLane1EleError").slideDown(1000);
+			$('#editAddressBtn').prop('disabled', false);
 			return;
 		}
 		if($("#addressFormCityEle").val()==""){
 			$("#addressFormCityEle")[0].classList.add("input-error");
 			$("#addressFormCityEleError").slideDown(1000);
+			$('#editAddressBtn').prop('disabled', false);
 			return;
 		}
 		if($("#addressFormStateEle").val()==""){
 			$("#addressFormStateEle")[0].classList.add("input-error");
 			$("#addressFormStateEleError").slideDown(1000);
+			$('#editAddressBtn').prop('disabled', false);
 			return;
 		}
 		if($("#addressFormPinCodeEle").val()==""){
 			$("#addressFormPinCodeEle")[0].classList.add("input-error");
 			$("#addressFormPinCodeEleError").slideDown(1000);
+			$('#editAddressBtn').prop('disabled', false);
 			return;
 		}
 		var regex="^[1-9][0-9]{5}$";
 		if($("#addressFormPinCodeEle").val().match(regex) == null){
 			$("#addressFormPinCodeEle")[0].classList.add("input-error");
 			$("#addressFormPinCodeEleError").slideDown(1000);
+			$('#editAddressBtn').prop('disabled', false);
 			return;
 		}
 		var objAddress = new Object();
@@ -244,6 +257,7 @@ function updateAddress(){
 				$("#errorMsgAddAddress").html("Error in adding your Address. Please contact Administrator. Or try again later");
 				$("#errorMsgAddAddress").slideDown(1000);
 				setTimeout(function(){ $("#errorMsgAddAddress").slideUp(1000); }, 4000);
+				$('#editAddressBtn').prop('disabled', false);
 				return;
 			}
 		})
