@@ -27,6 +27,8 @@
 <div id="headerDiv" style="height: 40px"></div>
 <div id="navbarDiv"></div>
 <div id="content"></div>
+<div id="privacyLoad" style="display: none;color: black;"></div>
+<div id="tandcLoad" style="display: none;color: black;"></div>
 <div id="feeds" style="display: none;"></div>
 <script type="text/javascript">
 function showNavbar(){
@@ -41,6 +43,10 @@ $(function(){
     $("#headerDiv").load("view/header.html");
     $("#navbarDiv").load("view/navbar.html");
     $("#content").load("view/content.html");
+    $("#privacyLoad").load("view/privacy.html");
+    $("#tandcLoad").load("view/termandcondition.html");
+    
+    
 });
 $(document).click(function() {
     var container = $("#navbar");
@@ -52,6 +58,21 @@ $(document).click(function() {
     }
 });
 
+function closePrivacy(){
+	$("#privacyLoad").html("<div style='width:100%;text-align:right;' onclick='changeViewPrivacy()'><i class='fa fa-times' style='font-size: 40px;'></i></div>"+$("#privacy").html());
+}
+function changeViewPrivacy(){
+$("#content").show();
+$("#privacyLoad").hide();	
+}
+function closeTandC(){
+	$("#tandcLoad").html("<div style='width:100%;text-align:right;' onclick='changeView()'><i class='fa fa-times' style='font-size: 40px;'></i></div>"+$("#tandc").html());
+}
+function changeView(){
+$("#content").show();
+$("#blackDrop").show();
+$("#tandcLoad").hide();	
+}
 var cropNames;
 var addresses=[];
 var userDataGlobal;

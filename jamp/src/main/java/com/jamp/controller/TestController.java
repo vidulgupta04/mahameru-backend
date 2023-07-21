@@ -96,6 +96,19 @@ public class TestController {
 		return modelView;
 	}
 
+	@GetMapping("/privacy")
+	public ModelAndView getPrivacyPolicy() {
+		ModelAndView modelView = new ModelAndView();
+		modelView.setViewName("privacy");
+		return modelView;
+	}
+	
+	@GetMapping("/termCond")
+	public ModelAndView getTermCond() {
+		ModelAndView modelView = new ModelAndView();
+		modelView.setViewName("termandcondition");
+		return modelView;
+	}
 	@PutMapping("/admin/{category}")
 	private void getAll(@RequestBody SoniFVInner innerProduct,@PathVariable String category) {
 		/*

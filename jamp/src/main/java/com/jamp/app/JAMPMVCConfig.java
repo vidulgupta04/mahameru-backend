@@ -55,6 +55,8 @@ public class JAMPMVCConfig implements WebMvcConfigurer {
 		.excludePathPatterns("/resetPassword")
 		.excludePathPatterns("/confirmResetPassword")
 		.excludePathPatterns("/register")
+		.excludePathPatterns("/privacy")
+		.excludePathPatterns("/termCond")
 		.excludePathPatterns("/resources/**")
 		.excludePathPatterns("/view/**")
 		.excludePathPatterns("/favicon.ico");
