@@ -46,6 +46,7 @@ public class JAMPMVCConfig implements WebMvcConfigurer {
 		.excludePathPatterns("/getProduct")
 		.excludePathPatterns("/getFeeds")
 		.excludePathPatterns("/addFeeds")
+		//.excludePathPatterns("/sendEmail")
 		.excludePathPatterns("/soniFVADD")
 		.excludePathPatterns("/soniFVGET")
 		.excludePathPatterns("/getGuestDetails")

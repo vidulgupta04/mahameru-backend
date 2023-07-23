@@ -45,8 +45,6 @@ $(function(){
     $("#content").load("view/content.html");
     $("#privacyLoad").load("view/privacy.html");
     $("#tandcLoad").load("view/termandcondition.html");
-    
-    
 });
 $(document).click(function() {
     var container = $("#navbar");
@@ -59,19 +57,23 @@ $(document).click(function() {
 });
 
 function closePrivacy(){
-	$("#privacyLoad").html("<div style='width:100%;text-align:right;' onclick='changeViewPrivacy()'><i class='fa fa-times' style='font-size: 40px;'></i></div>"+$("#privacy").html());
+	if($("#privacyLoad")[0].children[0].id=="privacy"){
+		$("#privacyLoad").html("<div style='width:100%;text-align:right;' onclick='changeViewPrivacy()'><i class='fa fa-times' style='font-size: 40px;'></i></div>"+$("#privacy").html());
+	}
 }
 function changeViewPrivacy(){
 $("#content").show();
 $("#privacyLoad").hide();	
 }
 function closeTandC(){
-	$("#tandcLoad").html("<div style='width:100%;text-align:right;' onclick='changeView()'><i class='fa fa-times' style='font-size: 40px;'></i></div>"+$("#tandc").html());
+	if($("#tandcLoad")[0].children[0].id=="tandc"){
+		$("#tandcLoad").html("<div style='width:100%;text-align:right;' onclick='changeView()'><i class='fa fa-times' style='font-size: 40px;'></i></div>"+$("#tandc").html());
+	}
 }
 function changeView(){
 $("#content").show();
 $("#blackDrop").show();
-$("#tandcLoad").hide();	
+$("#tandcLoad").hide();
 }
 var cropNames;
 var addresses=[];
@@ -83,7 +85,7 @@ var userGlobalId="";
         <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/js/intlTelInput.min.js" integrity="sha256-QQRUO4QtEKgzJoMMdtkBecbAQkssGCNGBnniwoShRCQ=" crossorigin="anonymous"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/js/utils.min.js" integrity="sha256-ExU5Nn6loL4heLikw79Dc3sUnDaOpg0Kox8NJWXeveQ=" crossorigin="anonymous"></script>
 <footer style="width:100%; height: 28px;background: #6eaf31;text-align: center;color: white;">
-Copyright <a href="https://vidulgupta.netlify.app">VG STUDIO</a>
+Proudly Made in INDIA &#129505 By <a href="https://vidulgupta.netlify.app">VG STUDIO</a>
 </footer>
 
 <!--Start of Tawk.to Script-->

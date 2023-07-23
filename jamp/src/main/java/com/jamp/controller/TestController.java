@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import javax.mail.MessagingException;
 import javax.websocket.server.PathParam;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,6 +35,7 @@ import com.jamp.repository.ProfileRepository;
 import com.jamp.repository.RoleRepository;
 import com.jamp.repository.SoniFVRepository;
 import com.jamp.repository.UserRepository;
+import com.jamp.utility.MailService;
 
 @RestController
 public class TestController {
@@ -74,6 +76,9 @@ public class TestController {
 
 	@Autowired
 	GuestRepository guestRepo;
+	
+	@Autowired
+	MailService mailService;
 	
 	@GetMapping("/")
 	public ModelAndView getHome() {
@@ -231,5 +236,16 @@ public class TestController {
 	@PutMapping("/updateGuestDetails")
 	private ResponseEntity updateGuestDetails(@RequestBody Guest guest) {
 		return new ResponseEntity(guestRepo.save(guest), HttpStatus.OK);
+	}
+	
+	@GetMapping("/sendEmail")
+	private String sendEmail() {
+		
+		try {
+            mailService.sendEmail("vidul.gupta@gmail.com", "Test Email", "This is a test email from Java.");
+            return "Email sent successfully!";
+        } catch (MessagingException e) {
+            return "Failed to send email: " + e.getMessage();
+        }
 	}
 }
