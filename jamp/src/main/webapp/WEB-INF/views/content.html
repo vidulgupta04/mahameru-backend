@@ -134,13 +134,7 @@ $(document).ready(function(){
 	            { data: "description", title:"Desc.",orderable: false},
 	            { data: "categoryDetails.color", title:"Color" },
 	            { data: "categoryDetails.pinCode", title:"PIN Code" },
-	            { data: "categoryDetails.poly_house", title:"Poly Housed","render": function ( data ) {
-	                if(data=="true"){
-	                	return "Yes";
-	                }else{
-	                	return "No";
-	                }
-	            } },
+	            { data: "categoryDetails.poly_house", title:"Growing Method"},
 	            { data: "categoryDetails.size" , title:"Field Size (Sq.Ft.)"},
 	            { data: "categoryDetails.yield", title:"Approx Yield (Kgs.)" },
 	            { data : "submitDate" ,title:"Posted On", "render": function(data){

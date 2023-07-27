@@ -101,13 +101,15 @@
 			<div style="color:black;text-align: left"><label>*Approx. Yield</label></div>
 			<div style="width: 100%;display: flex;"><input id="addCropYieldEle" type="number" class="form-control" style="width:80%" placeholder="20 30 ..." oninput="this.classList.remove('input-error');$('#addCropYieldEleError').hide();"><div style="color:black;text-align: center;width: 20%"><label>Kgs.</label></div></div>
 			<div id="addCropYieldEleError" class="input-error-div">Specify approx. yield</div>
-			<div style="color:black;text-align: left"><label>*Poly-housed?</label></div>
+			<div style="color:black;text-align: left"><label>*Growing Method</label></div>
 			<select id="addCropGrowSpecsEle" class="form-control" onchange="this.classList.remove('input-error');$('#addCropGrowSpecsEleError').hide();">
 			<option hidden='true' selected>Select</option>
-				<option value=true>Yes</option>
-				<option value=false>No</option>
+				<option value="Soil Bed">Soil Bed</option>
+				<option value="Polyhoused">Polyhoused</option>
+				<option value="Hydroponics">Hydroponics</option>
+				<option value="Aeroponics">Aeroponics</option>
 			</select>
-			<div id="addCropGrowSpecsEleError" class="input-error-div">Please specify whether you are growing in polyhouse or not</div>
+			<div id="addCropGrowSpecsEleError" class="input-error-div">Please specify the growing method of the crop</div>
 			<div style="color:black;text-align: left"><label>*Date of Sowing</label></div>
 			<input id="addCropSowDateEle" onkeydown="return false" type="date" class="form-control" oninput="this.classList.remove('input-error');$('#addCropSowDateEleError').hide();">
 			<div id="addCropSowDateEleError" class="input-error-div">Specify date of sowing</div>
