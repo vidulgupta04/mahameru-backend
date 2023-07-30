@@ -64,7 +64,7 @@
 			<div id="errorMsgReg" style="text-align: center;color: black;background: #ff000036;border-radius: 5px;margin:20px;border:1px solid red;display: none;font-size:12px;"></div>
 			<div id="consentForm" style="text-align: center; color: black; border-radius: 5px; margin: 20px; font-size: 12px;display: none;">
 				<input type="checkbox" style="float: left;" onchange="enableRegisterButton()">
-				<p> I hearby acknowledge and authorise Farmbook to use my person and my farm related details for analysis and data mining. I have also read the <a onclick="$('#content').hide();$('#blackDrop').hide();$('#tandcLoad').show();closeTandC();">terms & conditions.</a>
+				<p> I hearby acknowledge and authorise Farmbook to use my person and my farm related details for analysis and data mining. I have also read the <a onclick="$('#content').hide();$('#blackDrop').hide();$('#tandcLoad').show();closeTandC();" style="color: blue;">terms & conditions.</a>
 				
 				</div>
 			<input id="completeReg" class="btn btn-success" type="button" style="margin: 20px;display: none" onclick="completeRegisteration()" value="Register" disabled/>
@@ -352,6 +352,10 @@ function openBlackDropForAddress(){
 	document.getElementById("addressForm").reset();
 }
 function openBlackDropForAddCrop(){
+	if(addresses.length==0){
+		$("#addCropPrompt").show();
+		return;
+	}
 	$("#blackDrop").show();
 	$("#registerForm").hide();
 	$("#loginForm").hide();
