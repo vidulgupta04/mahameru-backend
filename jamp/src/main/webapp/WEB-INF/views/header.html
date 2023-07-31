@@ -1,7 +1,7 @@
 <div id="header" style="width: 100%;position:fixed;top:0px;background: #6eaf31;display: inline-flex;text-align: center;z-index: 90;justify-content: space-between">
 <div><img alt="logo" src="resources/images/farmbook.png" height="40px"></div>
 <div style="position: absolute;left:180;top:10;"><a href="/farmbook" style="cursor: pointer;"><i class="fa fa-home" style="font-size: 20px;color: black"></i></a></div>
-<div style="position: absolute;left:250;top:10;" onclick="$('#content').hide();$('#navbar').hide();$('#feeds').load('view/feeds.html');$('#feeds').show();"><i class="fa fa-comments" style="font-size: 20px;color: black"></i></div>
+<div style="position: absolute;left:250;top:10;" onclick="$('#content').hide();$('#navbar').hide();$('#addCropPrompt').hide();$('#feeds').load('view/feeds.html');$('#feeds').show();"><i class="fa fa-comments" style="font-size: 20px;color: black"></i></div>
 <div style="position: absolute;right: 10px;bottom: 10;" onclick="showNavbar()"><i class="fa fa-bars" style="font-size: 20px;color: black"></i></div>
 </div>
 <div id="deleteBoxAddress" style="width: 250; height: 150px; border: 1px solid black; position: fixed; top: 70px; left: 20%;  display: none;  background: white; z-index: 89;">
@@ -54,7 +54,7 @@
 <div id="addCropPrompt" style="width: 250; height: 185px; border: 1px solid black; position: fixed; top: 70px; left: 20%;  display: none;  background: white; z-index: 89;">
 <div style="width: 244; height: 180; border: 1px solid black; position: absolute; top: 1; left: 2;">
 <div style="color: black; text-align: center; margin: 10px;"> Please add address in profile first to add crop. From the right panel, edit profile to add address.</div>
-<div style="display: flex; /* border: 1px solid black; */ height: 70px; margin: 10 10 10 10; justify-content: space-evenly; padding: 10;">
+<div style="display: flex;height: 60px;margin: 0 10 10 10;justify-content: space-evenly;padding: 0 10 10 10;">
 <input id="okCropPrompt" type="button" value="Ok" class="btn btn-success" onclick='document.getElementById("addCropPrompt").style.display="none"'/>
 </div>
 </div>
